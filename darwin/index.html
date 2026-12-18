@@ -1236,8 +1236,8 @@
           </h1>
 
           <p class="subtitle reveal delay-2">
-            <span data-lang="it">I modelli tradizionali sono istantanee statiche: aggiungere competenze richiede costosi riaddestramenti o centinaia di milioni di parametri. Synchopate Darwin evolve dall&rsquo;esperienza verificata con soli 10.84M parametri additivi (0.041%), mantiene congelato al 100% il modello base e supera numericamente il baseline Rosetta quantizzato su OOD-454.</span>
-            <span data-lang="en">Traditional AI models are static snapshots: teaching new skills demands full retraining or hundreds of millions of adapter weights. Synchopate Darwin evolves from verified execution with 10.84M additive parameters (0.041%), keeps the 26.4B (26.07B GGUF) base model 100% frozen, and outperforms quantized Rosetta numerically on verifiable OOD-454.</span>
+            <span data-lang="it">I modelli tradizionali sono istantanee statiche: aggiungere competenze richiede costosi riaddestramenti o centinaia di milioni di parametri. Synchopate Darwin evolve dall&rsquo;esperienza verificata con meno dello 0.05% di capacità additiva (~22 MB), mantiene congelato al 100% il modello base e supera numericamente il baseline Rosetta quantizzato su OOD-454.</span>
+            <span data-lang="en">Traditional AI models are static snapshots: teaching new skills demands full retraining or hundreds of millions of adapter weights. Synchopate Darwin evolves from verified execution with under 0.05% bounded additive capacity (~22 MB), keeps the 26.4B (26.07B GGUF) base model 100% frozen, and outperforms quantized Rosetta numerically on verifiable OOD-454.</span>
           </p>
 
           <div class="hero-kpis reveal delay-3">
@@ -1256,11 +1256,11 @@
               <div class="hero-kpi-sub" data-lang="en">100% across 3 consolidation cycles &middot; 36/36 &times; 4</div>
             </div>
             <div class="hero-kpi">
-              <div class="hero-kpi-val">0.041%</div>
-              <div class="hero-kpi-label" data-lang="it">10.84M param. (21.68 MB BF16)</div>
-              <div class="hero-kpi-label" data-lang="en">10.84M Params (21.68 MB BF16)</div>
-              <div class="hero-kpi-sub" data-lang="it">34.2&times; meno di Rosetta LoRA &middot; base congelata al 100%</div>
-              <div class="hero-kpi-sub" data-lang="en">34.2&times; fewer than Rosetta LoRA &middot; 100% frozen base</div>
+              <div class="hero-kpi-val">&lt;0.05%</div>
+              <div class="hero-kpi-label" data-lang="it">Capacità additiva (~22 MB)</div>
+              <div class="hero-kpi-label" data-lang="en">Bounded Capacity (~22 MB)</div>
+              <div class="hero-kpi-sub" data-lang="it">&gt;30&times; più compatto di Rosetta LoRA &middot; base congelata al 100%</div>
+              <div class="hero-kpi-sub" data-lang="en">&gt;30&times; smaller than Rosetta LoRA &middot; 100% frozen base</div>
             </div>
           </div>
         </div>
@@ -1320,8 +1320,8 @@
                 <li data-lang="en"><strong>100% frozen base weights:</strong> zero original weights overwritten; zero measured drift on General-36 (36/36 &times; 4 checkpoints).</li>
                 <li data-lang="it"><strong>Verifica autonoma sul campo:</strong> si esercita su una frazione di compiti reali, verifica gli errori in esecuzione e si corregge senza maestri esterni.</li>
                 <li data-lang="en"><strong>Autonomous execution loop:</strong> practices on clean domain slices, checks failures against real compilers/tools, and repairs mistakes without external teachers.</li>
-                <li data-lang="it"><strong>Crescita compatta e accumulabile:</strong> consolida nuove abilità offline in moduli additivi da 21.68 MB accumulabili nel tempo.</li>
-                <li data-lang="en"><strong>Compact, stackable capacity:</strong> consolidates verified skills offline into 21.68 MB additive modules that compound across cycles.</li>
+                <li data-lang="it"><strong>Capacità compatta e accumulabile:</strong> consolida nuove abilità offline in aggiornamenti additivi compatti (~22 MB) accumulabili nel tempo.</li>
+                <li data-lang="en"><strong>Compact, stackable capacity:</strong> consolidates verified skills offline into compact bounded updates (~22 MB) that compound across cycles.</li>
               </ul>
             </div>
           </div>
@@ -1347,8 +1347,8 @@
             <span data-lang="en">HOW THE MODEL EVOLVES</span>
           </span>
           <h2 id="slide-3-title">
-            <span data-lang="it">Il Ciclo Evolutivo di Darwin: Veglia, Sonno, Crescita, Potatura</span>
-            <span data-lang="en">The Darwin Evolutionary Loop: Practice, Sleep, Growth, Pruning</span>
+            <span data-lang="it">Il Ciclo Evolutivo di Darwin: Pratica, Verifica, Consolidamento, Promozione</span>
+            <span data-lang="en">The Darwin Continual Loop: Practice, Verification, Consolidation, Promotion</span>
           </h2>
         </div>
 
@@ -1428,12 +1428,12 @@
               <rect x="704" y="54" width="192" height="114" rx="8" fill="#ecfdf5" stroke="#165b4c" stroke-width="2" />
               <circle cx="732" cy="80" r="13" fill="#165b4c" />
               <text x="732" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">4</text>
-              <text data-lang="it" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sonno &amp; Crescita</text>
-              <text data-lang="en" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sleep &amp; Growth</text>
-              <text data-lang="it" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Consolida moduli compatti</text>
-              <text data-lang="en" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Grows compact capacity</text>
-              <text data-lang="it" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">integrati lungo la rete</text>
-              <text data-lang="en" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">natively across depth</text>
+              <text data-lang="it" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Consolidamento</text>
+              <text data-lang="en" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Consolidation</text>
+              <text data-lang="it" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Consolida abilità verificate</text>
+              <text data-lang="en" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Consolidates verified skills</text>
+              <text data-lang="it" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">in memoria additiva limitata</text>
+              <text data-lang="en" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">into bounded additive memory</text>
               <text data-lang="it" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Pesi base congelati</text>
               <text data-lang="en" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Base weights 100% frozen</text>
 
@@ -1442,12 +1442,12 @@
               <rect x="928" y="54" width="172" height="114" rx="8" fill="url(#tealGrad)" />
               <circle cx="954" cy="80" r="13" fill="#ffffff" />
               <text x="954" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#165b4c">5</text>
-              <text data-lang="it" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Potatura</text>
-              <text data-lang="en" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Pruning</text>
-              <text data-lang="it" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Rimuove il superfluo,</text>
-              <text data-lang="en" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Prunes excess capacity,</text>
-              <text data-lang="it" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifica zero drift</text>
-              <text data-lang="en" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifies zero drift</text>
+              <text data-lang="it" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Gate &amp; Audit</text>
+              <text data-lang="en" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Gate &amp; Audit</text>
+              <text data-lang="it" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Controlla benchmark</text>
+              <text data-lang="en" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Audits execution gain</text>
+              <text data-lang="it" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">e zero drift generale</text>
+              <text data-lang="en" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">&amp; zero general drift</text>
               <text data-lang="it" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Promosso dopo i gate</text>
               <text data-lang="en" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Promoted if gates pass</text>
 
@@ -1459,8 +1459,8 @@
           </div>
 
           <div class="takeaway-strip reveal delay-2">
-            <span data-lang="it"><strong>Disciplina di ciclo:</strong> Darwin distilla tracce auto-verificate in moduli additivi da <code>21.68 MB</code>, pota la capacità in eccesso e promuove il nuovo checkpoint solo dopo il superamento dei gate di esecuzione e di stabilità <code>General-36</code>.</span>
-            <span data-lang="en"><strong>Cycle Discipline:</strong> Darwin distills execution-verified experience offline into compact <code>21.68 MB</code> additive modules, prunes excess capacity, and promotes updates only after passing both execution benchmarks and <code>General-36</code> drift gates.</span>
+            <span data-lang="it"><strong>Disciplina di ciclo:</strong> Darwin consolida l&rsquo;esperienza auto-verificata offline in capacità additiva limitata (<code>~22 MB</code>) e promuove il nuovo checkpoint solo dopo il superamento dei gate di esecuzione e di stabilità <code>General-36</code>.</span>
+            <span data-lang="en"><strong>Cycle Discipline:</strong> Darwin consolidates execution-verified experience offline into compact bounded updates (<code>~22 MB</code>) and promotes checkpoints only after passing both execution benchmarks and <code>General-36</code> drift gates.</span>
           </div>
         </div>
 
@@ -1521,8 +1521,8 @@
               <line x1="226" y1="106" x2="294" y2="114" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
 
               <rect x="300" y="52" width="440" height="38" rx="6" fill="#0f172a" />
-              <text data-lang="it" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Modello Base Congelato (100% Intatto &middot; Tutti i Layer)</text>
-              <text data-lang="en" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Model (100% Intact &middot; Full Depth)</text>
+              <text data-lang="it" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Modello Base Congelato (100% Intatto)</text>
+              <text data-lang="en" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Model (100% Intact)</text>
 
               <rect x="300" y="98" width="440" height="34" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.5" />
               <text data-lang="it" x="520" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#475569">Capacità Additiva: 0 Deriva su General-36 (36/36 &times; 4)</text>
@@ -1561,8 +1561,8 @@
               <line x1="650" y1="252" x2="650" y2="242" stroke="#165b4c" stroke-width="2.4" />
 
               <rect x="300" y="252" width="440" height="36" rx="6" fill="#165b4c" />
-              <text data-lang="it" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Capacità Additiva: Attiva su Tutta la Profondità</text>
-              <text data-lang="en" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Additive Capacity: Active Across Full Depth</text>
+              <text data-lang="it" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Capacità Additiva Limitata: Attiva sul Dominio</text>
+              <text data-lang="en" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Bounded Additive Capacity: Domain-Active</text>
 
               <line x1="740" y1="224" x2="824" y2="240" stroke="#0f172a" stroke-width="2" marker-end="url(#arrGray)" />
               <line x1="740" y1="270" x2="824" y2="254" stroke="#165b4c" stroke-width="2.8" marker-end="url(#arrTeal)" />
@@ -1576,8 +1576,8 @@
           </div>
 
           <div class="takeaway-strip reveal delay-2">
-            <span data-lang="it"><strong>Perché funziona:</strong> integrare capacità additiva lungo l&rsquo;intera profondità del modello permette di <span class="hl">guidare la strategia di ragionamento</span> mantenendo i pesi originali congelati al 100%.</span>
-            <span data-lang="en"><strong>Why it works:</strong> integrating compact additive capacity across the full depth of the network lets Darwin <span class="hl">elevate deep reasoning strategy</span> while keeping 100% of base weights locked.</span>
+            <span data-lang="it"><strong>Perché funziona:</strong> separare la capacità specialistica dai pesi congelati permette di <span class="hl">elevare il ragionamento sul dominio</span> senza alterare le competenze generali del modello base.</span>
+            <span data-lang="en"><strong>Why it works:</strong> keeping bounded domain capacity cleanly separated from frozen weights lets Darwin <span class="hl">elevate specialist reasoning</span> while keeping 100% of base weights locked.</span>
           </div>
         </div>
 
@@ -1623,7 +1623,7 @@
                   <td><span data-lang="it">Sovrascrive tutti i pesi del modello</span><span data-lang="en">Overwrites all model weights</span></td>
                   <td><span data-lang="it">Rollout RL (full-weight o LoRA estesa)</span><span data-lang="en">RL rollouts (full-weight or broad LoRA)</span></td>
                   <td><span data-lang="it">Matrici statiche a basso rango esterne</span><span data-lang="en">Static low-rank adapter matrices</span></td>
-                  <td class="darwin-col"><span data-lang="it">Capacità additiva protetta + crescita e potatura pervasiva</span><span data-lang="en">Protected additive capacity + pervasive growth &amp; pruning</span></td>
+                  <td class="darwin-col"><span data-lang="it">Base congelata + memoria additiva limitata con gate di promozione</span><span data-lang="en">Frozen base + bounded additive memory with promotion gates</span></td>
                 </tr>
                 <tr>
                   <td class="dim-col"><span data-lang="it">Ciclo Operativo</span><span data-lang="en">Operating Cycle</span></td>
@@ -1651,7 +1651,7 @@
                   <td><span data-lang="it">Cluster GPU &middot; scala $100k&ndash;$M</span><span data-lang="en">GPU clusters &middot; $100k&ndash;$M scale</span></td>
                   <td><span data-lang="it">Cluster GPU &middot; decine/centinaia di $k</span><span data-lang="en">GPU clusters &middot; tens to hundreds of $k</span></td>
                   <td><span data-lang="it">Singola GPU &middot; scala male su molti domini</span><span data-lang="en">Single GPU &middot; poor multi-domain scaling</span></td>
-                  <td class="darwin-col"><span data-lang="it">Decine di dollari per ciclo &middot; 0.041% (21.68 MB)</span><span data-lang="en">Tens of dollars per cycle &middot; 0.041% (21.68 MB)</span></td>
+                  <td class="darwin-col"><span data-lang="it">Decine di dollari per ciclo &middot; &lt;0.05% (~22 MB)</span><span data-lang="en">Tens of dollars per cycle &middot; &lt;0.05% (~22 MB)</span></td>
                 </tr>
                 <tr>
                   <td class="dim-col"><span data-lang="it">Componibilità</span><span data-lang="en">Composability</span></td>
@@ -1710,7 +1710,7 @@
                   <td class="dim-col"><span data-lang="it">Parametri Addestrabili</span><span data-lang="en">Trainable Parameters</span></td>
                   <td>0 (100% frozen)</td>
                   <td>371.12M (1.41% &middot; 1.48 GB FP32)</td>
-                  <td class="darwin-col">10.84M (0.041% &middot; 21.68 MB BF16)</td>
+                  <td class="darwin-col">&lt;0.05% (~22 MB bounded capacity)</td>
                 </tr>
                 <tr>
                   <td class="dim-col"><span data-lang="it">Dati di Addestramento</span><span data-lang="en">Training Scope</span></td>
@@ -1920,8 +1920,8 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
                 <span data-lang="it">Zero deriva su 4 checkpoint</span>
                 <span data-lang="en">Zero Drift Across 4 Checkpoints</span>
               </h3>
-              <p class="pillar-desc" data-lang="it">I pesi base restano congelati al 100%; General-36 mantiene 36/36 (100%) su tutti i 4 checkpoint e 3 cicli di consolidamento, in soli 21.68 MB di capacità additiva.</p>
-              <p class="pillar-desc" data-lang="en">Base weights stay 100% frozen; General-36 holds 36/36 (100%) across all 4 checkpoints and 3 consolidation cycles in 21.68 MB of additive capacity.</p>
+              <p class="pillar-desc" data-lang="it">I pesi base restano congelati al 100%; General-36 mantiene 36/36 (100%) su tutti i 4 checkpoint e 3 cicli di consolidamento, in meno dello 0.05% (~22 MB) di capacità additiva.</p>
+              <p class="pillar-desc" data-lang="en">Base weights stay 100% frozen; General-36 holds 36/36 (100%) across all 4 checkpoints and 3 consolidation cycles in under 0.05% (~22 MB) of additive capacity.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon" aria-hidden="true">03</div>

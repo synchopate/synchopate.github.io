@@ -62,8 +62,8 @@
           <div class="kpi-lbl">Darwin v7.1 on unseen binary reverse engineering, beating Rosetta Q5 (429/454) with 36/36 General Knowledge preserved</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">21.7 MB Add-On</div>
-          <div class="kpi-lbl">Just 0.041% additive capacity on a 100% frozen 26B base, 34&times; fewer trainable parameters than Rosetta LoRA</div>
+          <div class="kpi-val">&lt;0.05% Add-On</div>
+          <div class="kpi-lbl">Compact ~22 MB bounded additive capacity on a 100% frozen 26B base, &gt;30&times; smaller than Rosetta LoRA</div>
         </div>
         <div class="kpi">
           <div class="kpi-val green">15.6 to 22.0 tok/s</div>
@@ -105,7 +105,7 @@
             <tr>
               <td><strong>Synchopate Darwin v7.1</strong><br><small>Continual Post-Deployment Learning</small></td>
               <td>Frozen-Weight Adaptation</td>
-              <td>Learns after deployment with <code>10.8M</code> additive parameters (<code>21.7 MB</code>, <code>0.041%</code>) on a 100% frozen 26.4B base: <code>434/454</code> blind repair vs <code>429/454</code> Rosetta rank-32 LoRA GRPO (<code>p = 0.3593</code>), <code>36/36</code> General Knowledge (<a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 scorecard &amp; SHA-256 verifier</a>, <a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF">Darwin Reverse Engineering (Frozen) GGUF</a>).</td>
+              <td>Learns after deployment with <code>&lt;0.05%</code> bounded additive capacity (<code>~22 MB</code>) on a 100% frozen 26.4B base: <code>434/454</code> blind repair vs <code>429/454</code> Rosetta rank-32 LoRA GRPO (<code>p = 0.3593</code>), <code>36/36</code> General Knowledge (<a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 scorecard &amp; SHA-256 verifier</a>, <a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF">Darwin Reverse Engineering (Frozen) GGUF</a>).</td>
               <td><span class="tag std">Public Frozen GGUF</span><br><small>Engine &amp; code private</small></td>
             </tr>
             <tr>
@@ -170,8 +170,8 @@
               <td>4</td>
             </tr>
             <tr>
-              <td><strong>Synchopate Darwin v7.1</strong><br><small>Frozen base + 21.7 MB add-on</small></td>
-              <td><strong>10.8M params (0.041%, 34&times; smaller than Rosetta LoRA, 952 tasks, no teacher)</strong></td>
+              <td><strong>Synchopate Darwin v7.1</strong><br><small>Frozen base + ~22 MB add-on</small></td>
+              <td><strong>&lt;0.05% bounded capacity (&gt;30&times; smaller than Rosetta LoRA, 952 tasks, no teacher)</strong></td>
               <td><strong>36/36 (100%)</strong></td>
               <td>383/454 (84.4%)</td>
               <td><strong>434/454 (95.6%)</strong><br><small><strong>200/219</strong> programs (91.3%)</small></td>

@@ -105,13 +105,13 @@
             <tr>
               <td><strong>Synchopate Darwin v7.1</strong><br><small>Continual Post-Deployment Learning</small></td>
               <td>Frozen-Weight Adaptation</td>
-              <td>Learns after deployment with <code>10.8M</code> additive parameters (<code>21.7 MB</code>, <code>0.041%</code>) on a 100% frozen 26.4B base: <code>434/454</code> blind repair vs <code>429/454</code> Rosetta rank-32 LoRA GRPO (<code>p = 0.3593</code>), <code>36/36</code> General Knowledge (<a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 scorecard &amp; SHA-256 verifier</a>, <a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF">compiled stock GGUF on Hugging Face</a>).</td>
-              <td><span class="tag std">Public Compiled GGUF</span><br><small>Engine &amp; code private</small></td>
+              <td>Learns after deployment with <code>10.8M</code> additive parameters (<code>21.7 MB</code>, <code>0.041%</code>) on a 100% frozen 26.4B base: <code>434/454</code> blind repair vs <code>429/454</code> Rosetta rank-32 LoRA GRPO (<code>p = 0.3593</code>), <code>36/36</code> General Knowledge (<a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 scorecard &amp; SHA-256 verifier</a>, <a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF">Darwin Reverse Engineering (Frozen) GGUF</a>).</td>
+              <td><span class="tag std">Public Frozen GGUF</span><br><small>Engine &amp; code private</small></td>
             </tr>
             <tr>
               <td><strong>Model Engineering &amp; Compression</strong><br><small>Monza &amp; MaxQ GGUF Releases</small></td>
               <td>Reproducible Model Results</td>
-              <td>Monza behavioral post-training and MaxQ extreme quantization published as 18 verifiable GGUF checkpoints on <a href="https://huggingface.co/Synchopate">Hugging Face</a> (<a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF"><code>Monza-RS v3</code></a> Apache 2.0, <a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF"><code>Monza+Darwin v7.1</code></a>, <a href="https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF"><code>Qwen4-35B</code></a>, <a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF"><code>Qwen3.8-176B</code></a>, <a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF"><code>Nemotron-30B</code></a>) with SHA-256s, blind PPL/KLD, and <a href="#benchmarks">CPU benchmarks</a>.</td>
+              <td>Monza behavioral post-training and MaxQ extreme quantization published as 18 verifiable GGUF checkpoints on <a href="https://huggingface.co/Synchopate">Hugging Face</a> (<a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF"><code>Monza-RS v3</code></a> Apache 2.0, <a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF"><code>Darwin Reverse Engineering (Frozen)</code></a>, <a href="https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF"><code>Qwen4-35B</code></a>, <a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF"><code>Qwen3.8-176B</code></a>, <a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF"><code>Nemotron-30B</code></a>) with SHA-256s, blind PPL/KLD, and <a href="#benchmarks">CPU benchmarks</a>.</td>
               <td><span class="tag std">Public Weights</span><br><small>Private tooling</small></td>
             </tr>
             <tr>
@@ -187,14 +187,15 @@
         and zero Pass-1 regressions. Rosetta still leads single-shot Pass 1 (397 vs 383).
       </p>
       <p class="section-takeaway">
-        <strong>Compiled Stock GGUF Release (Apache 2.0, Zero Custom Hooks):</strong> A compiled 100% standard GGUF v3
-        build of Darwin v7.1 on <code>Inkling-2-Mini-Monza-RS-v3</code> (<code>18.20 GiB</code>, smaller than Rosetta Q5_K_M)
-        is now public on <a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF">Hugging Face</a>
+        <strong>Darwin Reverse Engineering (Frozen) (Apache 2.0, Zero Custom Hooks):</strong> A compiled, frozen 100% standard GGUF v3
+        snapshot of Darwin v7.1 (<code>18.20 GiB</code>, smaller than Rosetta Q5_K_M)
+        is now public on <a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF">Hugging Face</a>
+        with a working <a href="https://colab.research.google.com/github/synchopate/llama-modchip/blob/main/notebooks/darwin_re_frozen_colab.ipynb">Google Colab notebook</a>,
         and runs drop-in on unmodified <code>llama.cpp</code>, Ollama, LM Studio, and <code>llama-modchip v4.2.0</code>.
         Directly measured on stock <code>llama-server</code> with zero hooks: <strong>36/36 General-36</strong> and
         <strong>15/21 blind repair</strong> across all 21 discordant OOD-454 tasks (matching raw Darwin v7.1 15/21 and +9 over
         Monza Base 6/21; single-shot Pass 1: <strong>12/21</strong> vs 8/21 raw hook and 3/21 base). We did not repeat the full
-        454-task run on the compiled build; independent testing on full OOD-454 and discrepancy reports are welcome.
+        454-task run on the frozen compiled build; independent testing on full OOD-454 and discrepancy reports are welcome.
         Darwin&rsquo;s continual-learning engine, training pipeline, and compiler remain private.
       </p>
       <details class="disclosure">
@@ -446,7 +447,7 @@ cd llama-modchip
             </tr>
             <tr>
               <td><strong>24&ndash;32 GB</strong></td>
-              <td><a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF">Inkling-2-Mini Monza-RS v3 + Darwin v7.1</a><br><small>Compiled stock GGUF of Darwin v7.1 &middot; 0 runtime hooks &middot; Apache 2.0</small></td>
+              <td><a href="https://huggingface.co/Synchopate/Darwin-Reverse-Engineering-Frozen-GGUF">Darwin Reverse Engineering (Frozen)</a><br><small>Frozen stock GGUF of Darwin v7.1 &middot; 0 hooks &middot; Apache 2.0 &middot; <a href="https://colab.research.google.com/github/synchopate/llama-modchip/blob/main/notebooks/darwin_re_frozen_colab.ipynb">Colab</a></small></td>
               <td><span class="tag std">100% Std GGUF (Q8_0)</span><br><small>Stock llama.cpp / modchip v4.2.0</small></td>
               <td>18.20 GiB<br><small>19.54 GB (&lt; Rosetta Q5_K_M)</small></td>
               <td><strong>36/36 Gen &middot; 15/21 Discordant</strong><br><small>12/21 Pass 1 vs 3/21 Base (full 454 open)</small></td>

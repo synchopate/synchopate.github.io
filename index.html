@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synchopate | Continual AI Learning and Zero-GPU CPU Inference</title>
-  <meta name="description" content="Synchopate builds Darwin v7.1 for continual post-deployment learning on frozen weights and llama-modchip, an open-source runtime for large AI models on standard CPUs.">
+  <meta name="description" content="Personal independent AI systems research by Paolo Colombo: Darwin v7.1 continual learning on frozen weights and llama-modchip v4.2.0 open-source CPU/hybrid runtime.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,11 +26,16 @@
 
   <main id="main" tabindex="-1">
     <header class="hero">
-      <div class="eyebrow">Synchopate &middot; Darwin v7.1 &middot; llama-modchip v4.2.0 &middot; Apache 2.0</div>
+      <div class="eyebrow">Paolo Colombo (Synchopate) &middot; Darwin v7.1 &middot; llama-modchip v4.2.0 &middot; Apache 2.0</div>
       <h1>AI That Keeps Learning After Deployment, and Runs on Standard CPUs.</h1>
       <p class="lead">
-        We build continual learning systems that adapt deployed models on frozen base weights,
-        paired with an open-source runtime that runs large open-weight models on standard CPUs without GPUs.
+        Personal independent AI systems research by <strong>Paolo Colombo</strong>. I build continual learning systems
+        that adapt deployed models on frozen base weights, paired with an open-source runtime that runs large
+        open-weight models on standard CPUs without GPUs.
+      </p>
+      <p class="lead" style="font-size:0.9rem;opacity:0.86;margin-top:-0.5rem;">
+        Independent personal project conducted outside working hours. Opinions, benchmarks, and code here are strictly
+        my own and are not affiliated with or endorsed by my employer.
       </p>
 
       <div class="cta-paths" aria-label="Choose your path">
@@ -71,46 +76,43 @@
     </header>
 
     <section id="capabilities">
-      <h2>Products &amp; R&amp;D Capabilities</h2>
+      <h2>Core Research Tracks &amp; Public Evidence</h2>
       <p>
-        Synchopate builds continual learning, behavioral post-training, and ultra-low-bit compression under private R&amp;D
-        (available under NDA), while publishing the open-source <code>llama-modchip</code> inference runtime (Apache 2.0)
-        and SHA-256 verified benchmark scorecards for independent replication.
+        Synchopate focuses on two research tracks backed by public verifiable evidence:
+        <strong>Synchopate Darwin</strong> (frozen-weight continual learning with a public SHA-256 benchmark scorecard)
+        and <strong><code>llama-modchip</code></strong> (an Apache 2.0 CPU and hybrid inference runtime).
+        Publicly downloadable quantized and post-trained model checkpoints are also published on
+        <a href="https://huggingface.co/Synchopate">Hugging Face</a> so anyone can inspect and verify resulting accuracy,
+        perplexity, and throughput directly without exposing private training recipes.
       </p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Products and R&amp;D capabilities">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Core research tracks and public evidence">
         <table>
           <thead>
             <tr>
-              <th>Product / Capability</th>
+              <th>Research Track</th>
               <th>Focus</th>
-              <th>Verified Public Evidence</th>
-              <th>Availability</th>
+              <th>Public Verifiable Evidence</th>
+              <th>License / Access</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Synchopate Darwin</strong><br><small>Continual Post-Deployment Learning</small></td>
-              <td>Continual Learning</td>
-              <td>Self-verified domain mastery on 100% frozen base weights using <code>0.041%</code> compact additive capacity (<code>21.68 MB</code> BF16), verified on <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454</a> (<code>434/454</code> Retrial, <code>36/36 &times; 4</code> General-36).</td>
-              <td><span class="tag mod">Proprietary Core</span><br><small>Public SHA-256 scorecard</small></td>
-            </tr>
-            <tr>
-              <td><strong>Post-Training &amp; Alignment</strong><br><small>Behavioral Refinement</small></td>
-              <td>Reasoning &amp; Policy Control</td>
-              <td>Reasoning discipline, truncation suppression, and controlled policy calibration for enterprise and defensive security workflows without full retraining (public checkpoint: <a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF"><code>Monza-RS v3</code></a>).</td>
-              <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
-            </tr>
-            <tr>
-              <td><strong>Ultra-Low-Bit MoE Compression</strong><br><small>Frontier Model Density</small></td>
-              <td>Model Compression</td>
-              <td>Sensitivity-guided mixed-precision bit allocation and single-pass error-compensated quantization fitting <code>26B&ndash;284B</code> MoEs into <code>16 / 32 / 64 GB</code> RAM tiers (<a href="#benchmarks">CPU Fleet Benchmarks</a>).</td>
-              <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
+              <td>Frozen-Weight Adaptation</td>
+              <td>Self-verified domain mastery on 100% frozen base weights using <code>0.041%</code> compact additive capacity (<code>21.68 MB</code> BF16), verified on <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454</a> (<code>434/454</code> blind repair, <code>36/36 &times; 4</code> General Knowledge).</td>
+              <td><span class="tag mod">Public Scorecard</span><br><small>Proprietary core</small></td>
             </tr>
             <tr>
               <td><strong><code>llama-modchip</code> Runtime</strong><br><small><code>v4.2.0</code> release &middot; 763B on 64 GB CPU</small></td>
-              <td>CPU &amp; Multi-Node Inference</td>
+              <td>CPU &amp; Hybrid Inference</td>
               <td>Apache 2.0 engine uniting the 0-GPU CPU-RAM MoE Cache (763.2B in &lt;64 GB RAM), <code>RouteCrack 2.0</code>, baked EOS-pinned <code>SF1Bit</code>, <code>SealKV</code>, <code>--sparse-relu2</code>, multi-node <code>./modchip cluster</code>, and portable <code>v4.2.0</code> binaries (<a href="https://github.com/synchopate/llama-modchip">GitHub</a>).</td>
               <td><span class="tag std">Open Source</span><br><small>Apache 2.0</small></td>
+            </tr>
+            <tr>
+              <td><strong>Public Model Checkpoints</strong><br><small>Open-Weight GGUF Releases</small></td>
+              <td>Reproducible Model Results</td>
+              <td>Public checkpoints on <a href="https://huggingface.co/Synchopate">Hugging Face</a> (<a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF"><code>Monza-RS v3</code></a> Apache 2.0, <a href="https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF"><code>Qwen4-35B</code></a>, <a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF"><code>Qwen3.8-176B</code></a>, <a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF"><code>Nemotron-30B</code></a>) with published SHA-256s, blind PPL/KLD, and <a href="#benchmarks">CPU benchmarks</a>.</td>
+              <td><span class="tag std">Public Weights</span><br><small>Private tooling</small></td>
             </tr>
           </tbody>
         </table>
@@ -386,14 +388,6 @@ cd llama-modchip
               <td><strong>7.79 agg / 12.31 W1 t/s</strong><br><small>Uncapped 74G host (6.80 N=1)</small></td>
             </tr>
             <tr>
-              <td><strong>64 GB</strong><br><small>Opt-In Security</small></td>
-              <td><a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-MaxQ-64GB-Abliterated-GGUF">Nemotron-3.5-Super-VL-120B</a><br><small>120B total &middot; 12B active &middot; Vision+MTP (opt-in)</small></td>
-              <td><span class="tag std">Std ggml &le;39</span><br><small>Upstream + modchip (<code>main</code> EOS-pin w/ SF1Bit)</small></td>
-              <td>54.27 GiB<br><small>+0.90 mmproj + 2.11 MTP (64.1G @ 256K)</small></td>
-              <td><strong>0.2525 KLD</strong> vs Q8_0<br><small>85.7% top-1 &middot; 10/10 Cyber-Active</small></td>
-              <td><strong>9.8&ndash;13.4 tg t/s</strong> (14.7 peak)<br><small><code>--sparse-relu2 down</code> + MTP-6 + SF1Bit</small></td>
-            </tr>
-            <tr>
               <td><strong>74 GB+</strong></td>
               <td><a href="https://github.com/synchopate/llama-modchip/blob/main/benchmarks/results/v410_l3_ocb_slim_trunk.json">GLM-5.3-Flash 194B</a><br><small>194.2B GGUF &middot; SF1Bit-OCB + Smart-L3</small></td>
               <td><span class="tag std">modchip v4.1.0+</span><br><small>L3-resident OCB (<code>M=1024</code>)</small></td>
@@ -528,23 +522,25 @@ cd llama-modchip
     <section id="contact">
       <h2>Contact &amp; Collaboration</h2>
       <p>
-        Independent AI systems research. All <code>llama-modchip</code> runtime patches, kernels, and evaluation
-        harnesses are published under Apache 2.0 on <a href="https://github.com/synchopate/llama-modchip">GitHub</a>, and
-        verifiable Darwin v7.1 OOD-454 scorecards are published on <a href="https://github.com/synchopate/darwin-ood454-scorecard">GitHub</a>.
-        For research compute grants, hardware benchmark collaboration, or technical due diligence:
+        Personal independent AI systems research by <strong>Paolo Colombo</strong> (independent personal project, not affiliated with or endorsed by my employer).
+        All <code>llama-modchip</code> runtime patches, kernels, and evaluation harnesses are published under Apache 2.0 on
+        <a href="https://github.com/synchopate/llama-modchip">GitHub</a>, and verifiable Darwin v7.1 OOD-454 scorecards
+        are published on <a href="https://github.com/synchopate/darwin-ood454-scorecard">GitHub</a>.
+        For research collaboration, academic peer review, compute grants, or hardware benchmarking:
       </p>
       <p>
         <code>synchopate@gmail.com</code> &middot;
         <a href="https://github.com/synchopate/darwin-ood454-scorecard">darwin-ood454-scorecard</a> &middot;
         <a href="https://github.com/synchopate/llama-modchip">llama-modchip</a> &middot;
+        <a href="https://huggingface.co/Synchopate">Hugging Face</a> &middot;
         <a href="darwin/">darwin deck</a>
       </p>
     </section>
   </main>
 
   <footer>
-    <span>Synchopate &middot; Darwin v7.1 &amp; Zero-GPU Frontier Inference</span>
-    <span>Runtime: Apache 2.0 (v4.1.1 / main) &middot; OOD-454 Scorecard: SHA-256 Verified</span>
+    <span>Paolo Colombo (Synchopate) &middot; Personal Independent AI Systems Research</span>
+    <span>Runtime: Apache 2.0 (v4.2.0) &middot; OOD-454 Scorecard: SHA-256 Verified</span>
   </footer>
 </div>
 <script>

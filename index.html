@@ -18,7 +18,7 @@
       <a href="darwin/">Darwin Deck</a>
       <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 Scorecard</a>
       <a href="#benchmarks">CPU Benchmarks</a>
-      <a href="https://github.com/synchopate/llama-modchip">Runtime v4.1.1</a>
+      <a href="https://github.com/synchopate/llama-modchip">Runtime v4.2.0</a>
       <a href="#hardware">Wanted Silicon</a>
       <a href="#contact">Contact</a>
     </div>
@@ -26,7 +26,7 @@
 
   <main id="main" tabindex="-1">
     <header class="hero">
-      <div class="eyebrow">Synchopate &middot; Darwin v7.1 &middot; llama-modchip v4.1.1 &middot; Apache 2.0</div>
+      <div class="eyebrow">Synchopate &middot; Darwin v7.1 &middot; llama-modchip v4.2.0 &middot; Apache 2.0</div>
       <h1>AI That Keeps Learning After Deployment, and Runs on Standard CPUs.</h1>
       <p class="lead">
         We build continual learning systems that adapt deployed models on frozen base weights,
@@ -44,7 +44,7 @@
         <div class="cta-group">
           <span class="cta-label">For Systems Engineers</span>
           <div class="cta-row">
-            <a class="btn" href="#quickstart">Quickstart (v4.1.1 / main)</a>
+            <a class="btn" href="#quickstart">Quickstart (v4.2.0)</a>
             <a class="btn" href="https://github.com/synchopate/llama-modchip">llama-modchip on GitHub</a>
           </div>
         </div>
@@ -107,9 +107,9 @@
               <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
             </tr>
             <tr>
-              <td><strong><code>llama-modchip</code> Runtime</strong><br><small><code>v4.1.1</code> release &middot; cluster on <code>main</code></small></td>
+              <td><strong><code>llama-modchip</code> Runtime</strong><br><small><code>v4.2.0</code> release &middot; 763B on 64 GB CPU</small></td>
               <td>CPU &amp; Multi-Node Inference</td>
-              <td>Apache 2.0 engine uniting <code>RouteCrack 2.0</code>, <code>SF1Bit</code> LM-Head, <code>SealKV</code>, and AVX-512/NEON/Metal kernels (<code>v4.1.0</code> portable binaries in <code>v4.1.1</code>; hardened <code>./modchip cluster</code> on <a href="https://github.com/synchopate/llama-modchip"><code>main</code></a>).</td>
+              <td>Apache 2.0 engine uniting the 0-GPU CPU-RAM MoE Cache (763.2B in &lt;64 GB RAM), <code>RouteCrack 2.0</code>, baked EOS-pinned <code>SF1Bit</code>, <code>SealKV</code>, <code>--sparse-relu2</code>, multi-node <code>./modchip cluster</code>, and portable <code>v4.2.0</code> binaries (<a href="https://github.com/synchopate/llama-modchip">GitHub</a>).</td>
               <td><span class="tag std">Open Source</span><br><small>Apache 2.0</small></td>
             </tr>
           </tbody>
@@ -307,21 +307,18 @@
     </section>
 
     <section id="quickstart">
-      <h2>60-Second Verification (<code>llama-modchip v4.1.1</code> &amp; <code>main</code>)</h2>
+      <h2>60-Second Verification (<code>llama-modchip v4.2.0</code>)</h2>
       <p>
-        Release <strong><code>v4.1.1</code></strong> ships security-hardened launchers (fail-closed non-loopback SSE gateway auth, GGUF metadata sanitization,
-        <code>trust_remote_code=False</code> AST gate, Nix <code>flake.lock</code> guard) paired with <code>v4.1.0</code> static-<code>libgomp</code> portable binaries.
-        For multi-node clustering (<code>./modchip cluster</code>) and <code>patches/modchip-sf1bit-eos-pin.patch</code> (for Nemotron-120B <code>--sf1bit-lmhead both</code>),
-        clone <code>main</code> instead of <code>--branch v4.1.1</code>.
+        Release <strong><code>v4.2.0</code></strong> rebases onto <code>llama.cpp b13449</code> with the hardened 0-GPU CPU-RAM MoE Cache
+        (running 763.2B <code>DeepSeek-V4.1-Flash-1214</code> inside 64 GB RAM with zero swap), natively baked <code>SF1Bit</code> EOS/EOM pinning,
+        multi-node clustering (<code>./modchip cluster</code>), and portable static-<code>libgomp</code> Linux binaries (<code>GLIBC &le; 2.30</code>).
       </p>
-<pre tabindex="0" role="region" aria-label="llama-modchip v4.1.1 single-node setup and benchmark commands"><code># Hardened single-node release (v4.1.1 scripts + v4.1.0 portable binaries):
-git clone --branch v4.1.1 --depth 1 https://github.com/synchopate/llama-modchip.git
+<pre tabindex="0" role="region" aria-label="llama-modchip v4.2.0 single-node setup and benchmark commands"><code># Single-node release (v4.2.0 scripts + portable Linux binaries):
+git clone --branch v4.2.0 --depth 1 https://github.com/synchopate/llama-modchip.git
 cd llama-modchip
 ./modchip setup    # Auto-detects 16/32/64 GB RAM + CPU ISA, verifies SHA-256
 ./modchip bench    # Runs reproducible 2-stage CPU &amp; RouteCrack 2.0 scorecard</code></pre>
-<pre tabindex="0" role="region" aria-label="llama-modchip main multi-node cluster and EOS-pin patch setup"><code># Multi-node cluster (./modchip cluster) &amp; patches/modchip-sf1bit-eos-pin.patch (on main):
-git clone --depth 1 https://github.com/synchopate/llama-modchip.git
-cd llama-modchip
+<pre tabindex="0" role="region" aria-label="llama-modchip v4.2.0 multi-node cluster setup"><code># Multi-node RAM pooling across LAN or SSH (included in v4.2.0):
 ./modchip cluster doctor</code></pre>
     </section>
 
@@ -364,6 +361,14 @@ cd llama-modchip
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>64 GB</strong><br><small>0-GPU MoE Cache</small></td>
+              <td><a href="https://github.com/synchopate/llama-modchip/blob/v4.2.0/benchmarks/results/dsv41_763b_cpu_moe_cache_v42.json">DeepSeek-V4.1-Flash-1214 (763.2B)</a><br><small>763.2B total &middot; 40L, 384 experts &middot; <code>--moe-cache-cpu-mib</code></small></td>
+              <td><span class="tag std">modchip v4.2.0</span><br><small>O_DIRECT + classlru + SF1Bit</small></td>
+              <td>213.45 GiB disk<br><small><strong>59.08&ndash;61.57 GiB</strong> VmHWM (0 B swap)</small></td>
+              <td><strong>3/3 SHA-256</strong><br><small>100% bit-exact vs exact Q6_K</small></td>
+              <td><strong>5.87 t/s RC2 / 6.44 DSpark</strong><br><small>6.88 / <strong>8.16 t/s</strong> 3s peak; 95.51% cache hit</small></td>
+            </tr>
             <tr>
               <td><strong>64 GB</strong></td>
               <td><a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF">Qwen3.8-Flash-Next-64GB</a><br><small>176.5B total &middot; 5B active &middot; blk.48 MTP (<a href="https://github.com/synchopate/llama-modchip#presets"><code>qwen38-64gb</code></a>)</small></td>

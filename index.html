@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synchopate — Continual AI Evolution (Darwin v7.1) &amp; Zero-GPU Frontier Inference (llama-modchip v4.1.1)</title>
-  <meta name="description" content="Synchopate Darwin v7.1 continual post-deployment AI evolution (434/454 = 95.59% on OOD-454, 36/36 General Culture across 4 cycles, 0.041% compact additive capacity) and llama-modchip v4.1.1 Apache 2.0 Zero-GPU frontier inference engine.">
+  <meta name="description" content="Synchopate Darwin v7.1 continual post-deployment AI evolution (434/454 = 95.59% on OOD-454, 36/36 General Knowledge across 4 checkpoints, 0.041% additive capacity) and llama-modchip v4.1.1 Apache 2.0 Zero-GPU frontier inference engine.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
-  <nav>
+  <nav aria-label="Primary navigation">
     <a class="brand" href="./">synchopate<span>.github.io</span></a>
     <div class="nav-links">
-      <a href="#pillars">4-Pillar Stack</a>
-      <a href="#darwin" style="color: #38bdf8; font-weight: 600;">Darwin v7.1</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#darwin" class="nav-highlight">Darwin v7.1</a>
       <a href="darwin/">Darwin Deck</a>
       <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454 Scorecard</a>
       <a href="#benchmarks">CPU Benchmarks</a>
@@ -23,472 +24,535 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="eyebrow">Synchopate Darwin v7.1 &middot; llama-modchip v4.1.1 &middot; Apache 2.0 &middot; Independent AI Systems Research</div>
-    <h1>Continual AI Evolution &amp; Frontier 26B&ndash;284B MoE Inference on CPUs.</h1>
-    <p class="lead">
-      Two complementary systems pillars: <strong>Synchopate Darwin v7.1</strong>, a continual post-deployment learning
-      architecture that keeps the 26.4B base model 100% frozen while adding <code>0.041%</code> compact additive capacity
-      (<code>10.84M</code> params / <code>21.68 MB</code> BF16 &mdash; <code>34.2&times;</code> fewer trainable parameters than Rosetta&rsquo;s rank-32 LoRA),
-      reaching <code>434/454 = 95.59%</code> on matched quantized OOD-454 binary reverse engineering with <code>36/36</code> General Culture
-      preservation across 4 consecutive checkpoints; and <strong><code>llama-modchip v4.1.1</code></strong>, a security-hardened Apache 2.0 CPU/hybrid
-      inference runtime uniting <code>RouteCrack 2.0</code> (832-byte L1 SIMD Micro-Arbiter), multi-ISA AVX-512/NEON/Metal
-      kernels, fail-closed SSE gateway, and cryptographically pinned release bootstrap.
-    </p>
-    <div class="cta-row">
-      <a class="btn primary" href="https://github.com/synchopate/darwin-ood454-scorecard">Verify OOD-454 Scorecard (GitHub)</a>
-      <a class="btn" href="darwin/">Darwin Presentation (IT / EN)</a>
-      <a class="btn" href="https://github.com/synchopate/llama-modchip">llama-modchip v4.1.1 (GitHub)</a>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-val green">434 / 454 (95.59%)</div>
-        <div class="kpi-lbl">Darwin v7.1 on matched quantized OOD-454 Retrial &middot; <strong>+5 tasks / -20% errors</strong> vs Rosetta Q5_K_M (429/454, <code>p=0.3593</code>) &middot; <strong>36/36</strong> General Culture</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">0.041% Capacity</div>
-        <div class="kpi-lbl">Darwin v7.1 adds <code>10.84M</code> params (<code>21.68 MB</code> BF16) on a <strong>100% frozen</strong> 26.4B base: <code>34.2&times;</code> fewer trainable params than Rosetta LoRA (<code>371.1M</code>) &amp; <code>~2,434&times;</code> vs full-weight RL</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val green">15.64 / 22.00 t/s</div>
-        <div class="kpi-lbl">176.5B Qwen3.8 cold 60 GiB cgroup on 16C Zen 5 with <strong>0 GPU</strong> (<code>pgsteal=0</code>, <code>Swap=0</code>)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">832 Bytes</div>
-        <div class="kpi-lbl">RouteCrack 2.0 L1 Micro-Arbiter (13 cache lines, AVX-512/NEON) in <code>llama-modchip v4.1.1</code></div>
-      </div>
-    </div>
-  </header>
-
-  <section id="pillars">
-    <h2>4-Pillar Systems Architecture (Decoupled Intelligence &amp; Physical Efficiency)</h2>
-    <p>
-      Synchopate separates <strong>Intelligence &amp; Precision (Axis 1)</strong> from <strong>Physical Efficiency &amp; Silicon Acceleration (Axis 2)</strong>,
-      united by a cross-cutting verification seal (objective compiler, fuzzer, and Cgroup v2 harnesses with SHA-256 manifests).
-      Each axis is deployable independently or end-to-end; core training, alignment, and compression engines remain proprietary R&amp;D available under NDA,
-      while the runtime and benchmark scorecards are open for independent audit.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Pillar</th>
-            <th>Axis</th>
-            <th>Black-Box Capability &amp; Public Evidence</th>
-            <th>Availability</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Continual Post-Deployment Learning</strong><br><small>Synchopate Darwin</small></td>
-            <td>Intelligence (Axis 1)</td>
-            <td>Self-verified domain mastery on 100% frozen base weights using <code>0.041%</code> compact additive capacity (<code>21.68 MB</code> BF16), verified on <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454</a> (<code>434/454</code> Retrial, <code>36/36 &times; 4</code> General-36).</td>
-            <td><span class="tag mod">Proprietary Core</span><br><small>Public SHA-256 scorecard</small></td>
-          </tr>
-          <tr>
-            <td><strong>2. Behavioral Refinement &amp; Domain Alignment</strong><br><small>Post-Training Precision</small></td>
-            <td>Intelligence (Axis 1)</td>
-            <td>Reasoning discipline, truncation suppression, structural MoE trimming, and controlled domain/policy calibration for authorized enterprise and defensive security workflows without full retraining (public output: <code>Monza-RS v3</code>).</td>
-            <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
-          </tr>
-          <tr>
-            <td><strong>3. Sensitivity-Guided Ultra-Low-Bit Compression</strong><br><small>Frontier Model Density</small></td>
-            <td>Physical Efficiency (Axis 2)</td>
-            <td>Global sensitivity-guided mixed-precision bit allocation and single-pass error-compensated quantization fitting <code>26B&ndash;284B</code> frontier MoEs cleanly into <code>16 / 32 / 64 GB</code> RAM tiers (<a href="#benchmarks">CPU Fleet Benchmarks</a>).</td>
-            <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
-          </tr>
-          <tr>
-            <td><strong>4. Zero-GPU &amp; Multi-Node Inference Runtime</strong><br><small><code>llama-modchip v4.1.1+</code></small></td>
-            <td>Physical Efficiency (Axis 2)</td>
-            <td>Apache 2.0 CPU/hybrid inference engine uniting <code>RouteCrack 2.0</code>, multi-ISA AVX-512/NEON/Metal fused kernels, <code>SF1Bit</code> LM-Head, and hardened Multi-Node Cluster (<code>./modchip cluster</code> on <a href="https://github.com/synchopate/llama-modchip">GitHub</a>).</td>
-            <td><span class="tag std">Open Source</span><br><small>Apache 2.0</small></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="darwin">
-    <h2>Synchopate Darwin v7.1 &mdash; Verifiable OOD-454 Results</h2>
-    <p>
-      <strong>Synchopate Darwin v7.1</strong> investigates whether an open-weights model (<code>Inkling-2-Mini</code>, 26.4B total / 3.4B active)
-      can acquire hard domain skills after deployment through self-verified execution traces &mdash; with <strong>zero privileged teacher stage</strong>,
-      <strong>zero base weight modification</strong>, and <strong>zero measured forgetting on General-36</strong> (36/36 across 4 checkpoints). We evaluate on the official
-      <strong>OOD-454</strong> binary reverse-engineering suite created by Chandelkar (2026,
-      <a href="https://arxiv.org/abs/2612.12500"><code>arXiv:2612.12500</code></a>,
-      <a href="https://github.com/HACKE-RC/rosetta"><code>rexion-ai/rosetta</code></a>). Every per-task result
-      (<code>454/454</code> tasks across <code>219</code> unique C programs on x86_64 and ARM64), General-36 answer log,
-      4-wave streaming log, SHA-256 manifest, and a standalone zero-dependency verifier (<code>python3 verify_scorecard.py</code>)
-      are publicly archived in
-      <a href="https://github.com/synchopate/darwin-ood454-scorecard"><code>synchopate/darwin-ood454-scorecard</code></a>.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Model (Matched Quantized GGUF Harness)</th>
-            <th>Trainable Params &amp; Adaptation Scope</th>
-            <th>General-36</th>
-            <th>OOD-454 Pass 1</th>
-            <th>OOD-454 Retrial (2-Turn Blind CEGAR)</th>
-            <th>CEGAR Rescue Rate</th>
-            <th>T0 Passes Lost</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Monza Base</strong><br><small><code>Monza-RS-v3-Ultimate.gguf</code></small></td>
-            <td>Frozen unmodified base (<code>0</code> delta params)</td>
-            <td>36/36 (100%)</td>
-            <td>384/454 (84.58%)</td>
-            <td>425/454 (93.61%)<br><small>192/219 programs</small></td>
-            <td>42/70 (60.00%)</td>
-            <td>1</td>
-          </tr>
-          <tr>
-            <td><strong>Rosetta Baseline</strong><br><small><code>rosetta-baseline-q5km</code> (Chandelkar 2026)</small></td>
-            <td>Rank-32 PEFT LoRA RL: <code>371.12M</code> params (<code>1.406%</code> of 26.4B; <code>1,484.5 MB</code> FP32 / <code>742.2 MB</code> BF16), 4-stage RL incl. privileged-teacher Stage 2 on 5,908 tasks</td>
-            <td>36/36 (100%)</td>
-            <td><strong>397/454 (87.44%)</strong></td>
-            <td>429/454 (94.49%)<br><small>196/219 programs</small></td>
-            <td>36/57 (63.16%)</td>
-            <td>4</td>
-          </tr>
-          <tr>
-            <td><strong>Synchopate Darwin v7.1</strong><br><small><code>Monza-RS-v3-Ultimate.gguf</code> + BF16 adapter</small></td>
-            <td><strong>100% frozen base + <code>0.041%</code> additive capacity</strong> (<code>10.84M</code> params / <code>21.68 MB</code> BF16): <code>34.2&times;</code> fewer params than Rosetta LoRA, <code>68.4&times;</code> smaller artifact vs FP32, <code>~2,434&times;</code> vs full-weight RL; 952 clean tasks, zero teacher stage</td>
-            <td><strong>36/36 (100%)</strong></td>
-            <td>383/454 (84.36%)</td>
-            <td><strong>434/454 (95.59%)</strong><br><small><strong>200/219</strong> programs (91.32%)</small></td>
-            <td><strong>51/71 (71.83%)</strong></td>
-            <td><strong>0</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size: 0.88rem; color: var(--muted); margin-top: 8px;">
-      <strong>Statistical, Protocol &amp; Parity Disclosure:</strong> Evaluated under identical CUDA <code>llama-server</code> parity
-      (<code>16,384</code> ctx/slot, <code>effort=0.35 / 0.20</code>, greedy <code>temperature=0.0</code>, 2-turn blind compiler/runtime diagnostics only,
-      zero ground-truth C code). Note quantization &amp; upstream scope: Darwin v7.1 runs as a BF16 additive adapter on
-      <code>Monza-RS-v3-Ultimate.gguf</code> against merged <code>rosetta-baseline-q5km</code>; Rosetta&rsquo;s own README
-      (<code>rexion-ai/rosetta</code>) reports <code>95.59% (434/454)</code> unquantized with 3-turn <code>Rosetta-Repair</code>
-      and <code>91.41%</code> Pass 1 at <code>effort=0.95</code>. On matched 2-turn quantized Retrial, Darwin v7.1 scores
-      <code>434/454</code> vs Rosetta <code>429/454</code> (12 wins / 7 losses, exact two-sided McNemar <code>p = 0.3593</code> &mdash;
-      statistical parity / +5 numerical lead at <code>34.2&times;</code> fewer trainable parameters than Rosetta&rsquo;s rank-32 LoRA)
-      and vs Monza Base <code>425/454</code> (15 wins / 6 losses, <code>p = 0.0784</code>; program-level <code>N=219</code>:
-      <code>200/219</code> vs Rosetta <code>196/219</code> and Base <code>192/219</code>). On single-shot Pass 1, Rosetta leads
-      (<code>397</code> vs <code>383</code>, <code>p = 0.0980</code>), while Darwin v7.1 achieves <code>100.0%</code> on
-      <code>crash_parity</code> (60/60) and <code>96.11%</code> on <code>arm64_cross_isa</code> (173/180) with zero Turn-0 regressions.
-      High-throughput CUDA <code>-np 16</code> continuous batching introduces small run-to-run floating-point variance (1&ndash;3 tasks
-      across identical checkpoints), fully documented in
-      <a href="https://github.com/synchopate/darwin-ood454-scorecard/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a>.
-      See the interactive overview at <a href="darwin/"><code>synchopate.github.io/darwin/</code></a> or run
-      <code>verify_scorecard.py</code> in <a href="https://github.com/synchopate/darwin-ood454-scorecard"><code>darwin-ood454-scorecard</code></a>.
-    </p>
-
-    <h3 style="margin-top: 24px;">4-Wave Strictly Disjoint Continual Streaming (W1 &rarr; S1 &rarr; W2 &rarr; S2 &rarr; W3 &rarr; S3 &rarr; W4)</h3>
-    <p style="font-size: 0.9rem; color: var(--muted);">
-      OOD-454 was partitioned into 4 semantically disjoint waves (<code>0</code> cross-wave <code>task_id</code>/<code>base_id</code> overlap,
-      max 3-gram Jaccard <code>0.2239</code>). Starting from Darwin v7.1, after each wave the system consolidated strictly blind
-      binary-verified execution traces from past waves only before evaluation on strictly unseen future waves &mdash; outperforming
-      quantized Rosetta <strong>3-for-3</strong> on every post-consolidation unseen wave (post-cycle total <code>324/340</code> vs
-      <code>319/340</code> for both Rosetta and Monza Base, <code>p = 0.3323</code>; <code>+1</code> vs static v7.1 <code>p = 1.0000</code>;
-      note on Wave 4 alone Monza Base scored <code>103/114</code> vs Darwin <code>101/114</code> and Rosetta <code>100/114</code>) while
-      preserving <strong>36/36 (100%)</strong> General Culture across all 4 consecutive checkpoints (3 consolidation cycles, <code>144/144</code> checks on the same 36-item probe).
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Wave (Unseen Tasks)</th>
-            <th>Model Stage</th>
-            <th>General-36</th>
-            <th>Stream Pass 1</th>
-            <th>Stream Retrial</th>
-            <th>Rosetta Retrial</th>
-            <th>Monza Base Retrial</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Wave 1 (114)</td>
-            <td>Initial (Darwin v7.1)</td>
-            <td>36/36</td>
-            <td>94/114 (82.46%)</td>
-            <td>106/114 (92.98%)</td>
-            <td>110/114 (96.49%)</td>
-            <td>106/114 (92.98%)</td>
-          </tr>
-          <tr>
-            <td><strong>Wave 2 (112)</strong></td>
-            <td><strong>After Cycle 1</strong></td>
-            <td><strong>36/36</strong></td>
-            <td><strong>105/112 (93.75%)</strong></td>
-            <td><strong>110/112 (98.21%)</strong></td>
-            <td>108/112 (96.43%)</td>
-            <td>105/112 (93.75%)</td>
-          </tr>
-          <tr>
-            <td><strong>Wave 3 (114)</strong></td>
-            <td><strong>After Cycle 2</strong></td>
-            <td><strong>36/36</strong></td>
-            <td>94/114 (82.46%)</td>
-            <td><strong>113/114 (99.12%)</strong></td>
-            <td>111/114 (97.37%)</td>
-            <td>111/114 (97.37%)</td>
-          </tr>
-          <tr>
-            <td><strong>Wave 4 (114)</strong></td>
-            <td><strong>After Cycle 3</strong></td>
-            <td><strong>36/36</strong></td>
-            <td><strong>97/114 (85.09%)</strong></td>
-            <td><strong>101/114 (88.60%)</strong></td>
-            <td>100/114 (87.72%)</td>
-            <td>103/114 (90.35%)</td>
-          </tr>
-          <tr>
-            <td><strong>Post-Cycle Total (340)</strong></td>
-            <td><strong>3 Consecutive Cycles</strong></td>
-            <td><strong>36/36 &times; 3</strong></td>
-            <td><strong>296/340 (87.06%)</strong></td>
-            <td><strong>324/340 (95.29%)</strong></td>
-            <td>319/340 (93.82%)</td>
-            <td>319/340 (93.82%)</td>
-          </tr>
-          <tr>
-            <td><strong>Full 4-Wave Stream (454)</strong></td>
-            <td><strong>Prequential Total</strong></td>
-            <td><strong>36/36 &times; 4</strong></td>
-            <td><strong>390/454 (85.90%)</strong></td>
-            <td><strong>430/454 (94.71%)</strong></td>
-            <td>429/454 (94.49%)</td>
-            <td>425/454 (93.61%)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
-      <strong>Continual Audit Notes:</strong> Across the 4-wave prequential stream, overall Pass 1 rose from <code>383/454</code>
-      to <code>390/454</code> (+7 tasks). Same-GPU Wave 4 ablation improved from <code>Pass 1: 95/114, Retrial: 100/114</code>
-      (pre-Cycle-3; Wave 4 pre-Cycle-3 ablation resumed from a pod checkpoint with
-      <code>wall_s=118.1</code> on the final tail, both pre/post ablations logged on identical GPU) to <code>Pass 1: 97/114, Retrial: 101/114</code> (post-Cycle-3). Post-cycle unseen performance
-      reached <code>324/340</code> vs Rosetta <code>319/340</code> (+5 tasks, <code>p = 0.3323</code>) and static v7.1
-      <code>323/340</code> (+1, <code>p = 1.0000</code>). Wave 1 static (<code>111/114</code>) vs streaming (<code>106/114</code>)
-      reflects CUDA <code>-np 16</code> continuous-batching variance documented in <code>METHODOLOGY.md</code>. All per-wave JSONs
-      are independently verified by <code>verify_scorecard.py</code>.
-    </p>
-  </section>
-
-  <section id="zero-gpu-demo">
-    <h2>Live Zero-GPU 176.5B MoE Inference Demo (<code>llama-modchip</code>)</h2>
-    <div style="margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface);">
-      <video controls autoplay muted loop playsinline poster="assets/zero_gpu_live_poster.png" style="width: 100%; display: block;">
-        <source src="assets/zero_gpu_live_demo.mp4" type="video/mp4">
-      </video>
-      <p style="margin: 0; padding: 10px 14px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border);">
-        <strong>Live 1.0&times; Uncut 4-Pane Linux Terminal Capture (0 GPU, Post-26.5 s Cold Load into 60 GiB Cgroup v2):</strong>
-        Stock <code>top -c -p</code> (<code>1602% CPU</code>, <code>45.5g RES</code>, <code>MiB Swap: 0.0</code>), raw
-        <code>/sys/fs/cgroup</code> counters (<code>45.68 GiB &le; 60.00 GiB</code> peak, <code>pgsteal=0</code>,
-        <code>refault=0</code>), live <code>llama-server</code> stderr, and interactive <code>root</code> bash
-        (<code>nvidia-smi</code> absent, <code>llama-server --list-devices</code> = <code>(none)</code>)
-        streaming a greenfield 360-token C11 lock-free SPSC ring buffer from 176.5B <code>Qwen3.8-64GB</code>
-        (<code>--spec-type routecrack2</code>): 73-token prefill @ 46.14 tok/s (1.58 s) + 360-token decode @
-        <strong>12.97 tok/s</strong> (<code>tg_3s</code> up to 16.08 tok/s; 259/329 = <strong>78.7%</strong> draft
-        acceptance, mean len 3.59, <code>truncated=0</code>).
+  <main id="main" tabindex="-1">
+    <header class="hero">
+      <div class="eyebrow">Synchopate Darwin v7.1 &middot; llama-modchip v4.1.1 &middot; Apache 2.0 &middot; Independent AI Systems Research</div>
+      <h1>Continual AI Evolution &amp; Frontier 26B&ndash;284B MoE Inference on CPUs.</h1>
+      <p class="lead">
+        Synchopate builds continual post-deployment AI that learns without forgetting on frozen base weights,
+        alongside an Apache 2.0 inference runtime running 26B&ndash;284B frontier models on commodity CPUs with zero GPUs.
       </p>
-    </div>
-  </section>
 
-  <section id="quickstart">
-    <h2>60-Second Verification (<code>llama-modchip v4.1.1</code>)</h2>
-    <p>
-      <code>llama-modchip v4.1.1</code> ships security-hardened releases: fail-closed SSE gateway when exposed without
-      an API key, strict shell-injection prevention on GGUF metadata, <code>trust_remote_code=False</code> enforced by CI
-      AST gate, coherent Nix <code>flake.lock</code> preflight guard, and cryptographically pinned immutable bootstrap.
-      All benchmark JSON logs and preset definitions are archived on
-      <a href="https://github.com/synchopate/llama-modchip"><code>synchopate/llama-modchip</code></a>.
-    </p>
-<pre><code>git clone --branch v4.1.1 --depth 1 https://github.com/synchopate/llama-modchip.git
+      <div class="cta-paths" aria-label="Choose your path">
+        <div class="cta-group">
+          <span class="cta-label">For Executives &amp; Evaluators</span>
+          <div class="cta-row">
+            <a class="btn primary" href="darwin/">Darwin Presentation (IT / EN)</a>
+            <a class="btn" href="https://github.com/synchopate/darwin-ood454-scorecard">Verify OOD-454 Scorecard</a>
+          </div>
+        </div>
+        <div class="cta-group">
+          <span class="cta-label">For Systems Engineers</span>
+          <div class="cta-row">
+            <a class="btn" href="#quickstart">Quickstart (v4.1.1 / main)</a>
+            <a class="btn" href="https://github.com/synchopate/llama-modchip">llama-modchip on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val green">434 / 454 (95.59%)</div>
+          <div class="kpi-lbl">Darwin v7.1 on matched quantized OOD-454 Retrial &middot; <strong>+5 tasks / -20% errors</strong> vs Rosetta Q5_K_M (429/454, <code>p=0.3593</code>) &middot; <strong>36/36</strong> General Knowledge</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.041% Capacity</div>
+          <div class="kpi-lbl">Darwin v7.1 adds <code>10.84M</code> params (<code>21.68 MB</code> BF16) on a <strong>100% frozen</strong> 26.4B (26.07B GGUF) base: <code>34.2&times;</code> fewer than Rosetta LoRA (<code>371.1M</code>)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val green">15.64 / 22.00 t/s</div>
+          <div class="kpi-lbl">176.5B Qwen3.8 cold 60 GiB cgroup on 16C Zen 5 with <strong>0 GPU</strong> (<code>pgsteal=0</code>, <code>Swap=0</code>)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">25.95 / 33.77 t/s</div>
+          <div class="kpi-lbl"><code>Qwen4-35B-A3B Q8-Smart</code> weighted &amp; coding decode on CPU via Smart-L3 (<code>11.43 t/s</code> coding on <code>GLM-5.3 194B</code>)</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="capabilities">
+      <h2>Products &amp; R&amp;D Capabilities</h2>
+      <p>
+        Synchopate builds continual learning, behavioral post-training, and ultra-low-bit compression under private R&amp;D
+        (available under NDA), while publishing the open-source <code>llama-modchip</code> inference runtime (Apache 2.0)
+        and SHA-256 verified benchmark scorecards for independent replication.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Products and R&amp;D capabilities">
+        <table>
+          <thead>
+            <tr>
+              <th>Product / Capability</th>
+              <th>Focus</th>
+              <th>Verified Public Evidence</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Synchopate Darwin</strong><br><small>Continual Post-Deployment Learning</small></td>
+              <td>Continual Learning</td>
+              <td>Self-verified domain mastery on 100% frozen base weights using <code>0.041%</code> compact additive capacity (<code>21.68 MB</code> BF16), verified on <a href="https://github.com/synchopate/darwin-ood454-scorecard">OOD-454</a> (<code>434/454</code> Retrial, <code>36/36 &times; 4</code> General-36).</td>
+              <td><span class="tag mod">Proprietary Core</span><br><small>Public SHA-256 scorecard</small></td>
+            </tr>
+            <tr>
+              <td><strong>Post-Training &amp; Alignment</strong><br><small>Behavioral Refinement</small></td>
+              <td>Reasoning &amp; Policy Control</td>
+              <td>Reasoning discipline, truncation suppression, and controlled policy calibration for enterprise and defensive security workflows without full retraining (public checkpoint: <a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF"><code>Monza-RS v3</code></a>).</td>
+              <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
+            </tr>
+            <tr>
+              <td><strong>Ultra-Low-Bit MoE Compression</strong><br><small>Frontier Model Density</small></td>
+              <td>Model Compression</td>
+              <td>Sensitivity-guided mixed-precision bit allocation and single-pass error-compensated quantization fitting <code>26B&ndash;284B</code> MoEs into <code>16 / 32 / 64 GB</code> RAM tiers (<a href="#benchmarks">CPU Fleet Benchmarks</a>).</td>
+              <td><span class="tag mod">Proprietary R&amp;D</span><br><small>Available under NDA</small></td>
+            </tr>
+            <tr>
+              <td><strong><code>llama-modchip</code> Runtime</strong><br><small><code>v4.1.1</code> release &middot; cluster on <code>main</code></small></td>
+              <td>CPU &amp; Multi-Node Inference</td>
+              <td>Apache 2.0 engine uniting <code>RouteCrack 2.0</code>, <code>SF1Bit</code> LM-Head, <code>SealKV</code>, and AVX-512/NEON/Metal kernels (<code>v4.1.0</code> portable binaries in <code>v4.1.1</code>; hardened <code>./modchip cluster</code> on <a href="https://github.com/synchopate/llama-modchip"><code>main</code></a>).</td>
+              <td><span class="tag std">Open Source</span><br><small>Apache 2.0</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="darwin">
+      <h2>Synchopate Darwin v7.1 &mdash; Verifiable OOD-454 Results</h2>
+      <p>
+        <strong>Synchopate Darwin v7.1</strong> tests whether an open-weights model (<code>Inkling-2-Mini</code>, <code>26.4B total (26.07B GGUF)</code> / 3.4B active)
+        can acquire hard domain skills after deployment through self-verified execution traces &mdash; with <strong>zero privileged teacher stage</strong>,
+        <strong>zero base weight modification</strong>, and <strong>zero measured forgetting on General-36</strong> (36/36 General Knowledge across 4 checkpoints). We evaluate on
+        <strong>OOD-454</strong> by Chandelkar (2026,
+        <a href="https://arxiv.org/abs/2612.12500"><code>arXiv:2612.12500</code></a>,
+        <a href="https://github.com/HACKE-RC/rosetta"><code>github.com/HACKE-RC/rosetta</code></a>, listed in paper as <code>rexion-ai/rosetta</code>).
+        Every per-task result (<code>454/454</code> tasks across <code>219</code> C programs on x86_64 and ARM64), General-36 log, 4-wave JSON, SHA-256 manifest, and
+        <code>python3 verify_scorecard.py</code> are archived in
+        <a href="https://github.com/synchopate/darwin-ood454-scorecard"><code>synchopate/darwin-ood454-scorecard</code></a>.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Darwin v7.1 static OOD-454 scorecard comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Model (Matched Quantized GGUF Harness)</th>
+              <th>Trainable Params &amp; Adaptation Scope</th>
+              <th>General-36</th>
+              <th>OOD-454 Pass 1</th>
+              <th>OOD-454 Retrial (2-Turn Blind CEGAR)</th>
+              <th>CEGAR Rescue Rate</th>
+              <th>T0 Passes Lost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monza Base</strong><br><small><code>Monza-RS-v3-Ultimate.gguf</code></small></td>
+              <td>Frozen unmodified base (<code>0</code> delta params)</td>
+              <td>36/36 (100%)</td>
+              <td>384/454 (84.58%)</td>
+              <td>425/454 (93.61%)<br><small>192/219 programs</small></td>
+              <td>42/70 (60.00%)</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td><strong>Rosetta Baseline</strong><br><small><code>rosetta-baseline-q5km</code> (Chandelkar 2026)</small></td>
+              <td>Rank-32 PEFT LoRA RL: <code>371.12M</code> params (<code>1.406%</code> of 26.4B; <code>1,484.5 MB</code> FP32 / <code>742.2 MB</code> BF16), 4-stage RL incl. privileged-teacher Stage 2 on 5,908 tasks</td>
+              <td>36/36 (100%)</td>
+              <td><strong>397/454 (87.44%)</strong></td>
+              <td>429/454 (94.49%)<br><small>196/219 programs</small></td>
+              <td>36/57 (63.16%)</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td><strong>Synchopate Darwin v7.1</strong><br><small><code>Monza-RS-v3-Ultimate.gguf</code> + BF16 adapter</small></td>
+              <td><strong>100% frozen base + <code>0.041%</code> additive capacity</strong> (<code>10.84M</code> params / <code>21.68 MB</code> BF16): <code>34.2&times;</code> fewer params than Rosetta LoRA, <code>68.4&times;</code> smaller artifact vs FP32, <code>~2,434&times;</code> vs full-weight RL; 952 clean tasks, zero teacher stage</td>
+              <td><strong>36/36 (100%)</strong></td>
+              <td>383/454 (84.36%)</td>
+              <td><strong>434/454 (95.59%)</strong><br><small><strong>200/219</strong> programs (91.32%)</small></td>
+              <td><strong>51/71 (71.83%)</strong></td>
+              <td><strong>0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-takeaway">
+        <strong>Key Takeaway:</strong> On matched 2-turn quantized Retrial, Darwin v7.1 reaches <code>434/454</code> vs Rosetta <code>429/454</code>
+        (exact McNemar <code>p = 0.3593</code>, statistical parity / +5 tasks at <code>34.2&times;</code> fewer params) with <code>100.0%</code> on <code>crash_parity</code> (60/60)
+        and zero Turn-0 regressions; Rosetta leads single-shot Pass 1 (<code>397</code> vs <code>383</code>, <code>p = 0.0980</code>).
+      </p>
+      <details class="disclosure">
+        <summary>Statistical, Protocol &amp; Parity Disclosure (METHODOLOGY.md)</summary>
+        <div class="disclosure-body">
+          <p>
+            Evaluated under identical CUDA <code>llama-server</code> parity (<code>16,384</code> ctx/slot, <code>effort=0.35 / 0.20</code>,
+            greedy <code>temperature=0.0</code>, 2-turn blind compiler/runtime diagnostics only, zero ground-truth C code).
+            Darwin v7.1 runs as a BF16 additive adapter on <code>Monza-RS-v3-Ultimate.gguf</code> against merged <code>rosetta-baseline-q5km</code>;
+            Rosetta&rsquo;s upstream repository (<a href="https://github.com/HACKE-RC/rosetta"><code>github.com/HACKE-RC/rosetta</code></a>, cited in <code>arXiv:2612.12500</code> as <code>rexion-ai/rosetta</code>)
+            reports <code>95.59% (434/454)</code> unquantized with 3-turn <code>Rosetta-Repair</code> and <code>91.41%</code> Pass 1 at <code>effort=0.95</code>.
+          </p>
+          <p>
+            On Retrial vs Monza Base (<code>425/454</code>), Darwin wins 15 vs 6 (<code>p = 0.0784</code>); program-level <code>N=219</code> is <code>200/219</code> vs Rosetta <code>196/219</code>
+            and Base <code>192/219</code>. On <code>arm64_cross_isa</code>, Darwin scores <code>96.11%</code> (173/180). High-throughput CUDA <code>-np 16</code> continuous batching
+            introduces small run-to-run floating-point variance (1&ndash;3 tasks across identical checkpoints), documented in
+            <a href="https://github.com/synchopate/darwin-ood454-scorecard/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a>.
+          </p>
+        </div>
+      </details>
+
+      <h3 class="subsection-title">4-Wave Strictly Disjoint Continual Streaming (W1 &rarr; S1 &rarr; W2 &rarr; S2 &rarr; W3 &rarr; S3 &rarr; W4)</h3>
+      <p class="section-takeaway">
+        <strong>Key Takeaway:</strong> Across 4 semantically disjoint waves (<code>0</code> overlap, max Jaccard <code>0.2239</code>), Darwin outperformed quantized Rosetta
+        <strong>3-for-3</strong> on unseen post-consolidation waves (<code>324/340</code> vs <code>319/340</code>, <code>p = 0.3323</code>) while preserving <strong>36/36</strong> General Knowledge across all 4 checkpoints.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="4-wave disjoint continual streaming results">
+        <table>
+          <thead>
+            <tr>
+              <th>Wave (Unseen Tasks)</th>
+              <th>Model Stage</th>
+              <th>General-36</th>
+              <th>Stream Pass 1</th>
+              <th>Stream Retrial</th>
+              <th>Rosetta Retrial</th>
+              <th>Monza Base Retrial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wave 1 (114)</td>
+              <td>Initial (Darwin v7.1)</td>
+              <td>36/36</td>
+              <td>94/114 (82.46%)</td>
+              <td>106/114 (92.98%)</td>
+              <td>110/114 (96.49%)</td>
+              <td>106/114 (92.98%)</td>
+            </tr>
+            <tr>
+              <td><strong>Wave 2 (112)</strong></td>
+              <td><strong>After Cycle 1</strong></td>
+              <td><strong>36/36</strong></td>
+              <td><strong>105/112 (93.75%)</strong></td>
+              <td><strong>110/112 (98.21%)</strong></td>
+              <td>108/112 (96.43%)</td>
+              <td>105/112 (93.75%)</td>
+            </tr>
+            <tr>
+              <td><strong>Wave 3 (114)</strong></td>
+              <td><strong>After Cycle 2</strong></td>
+              <td><strong>36/36</strong></td>
+              <td>94/114 (82.46%)</td>
+              <td><strong>113/114 (99.12%)</strong></td>
+              <td>111/114 (97.37%)</td>
+              <td>111/114 (97.37%)</td>
+            </tr>
+            <tr>
+              <td><strong>Wave 4 (114)</strong></td>
+              <td><strong>After Cycle 3</strong></td>
+              <td><strong>36/36</strong></td>
+              <td><strong>97/114 (85.09%)</strong></td>
+              <td><strong>101/114 (88.60%)</strong></td>
+              <td>100/114 (87.72%)</td>
+              <td>103/114 (90.35%)</td>
+            </tr>
+            <tr>
+              <td><strong>Post-Cycle Total (340)</strong></td>
+              <td><strong>3 Consecutive Cycles</strong></td>
+              <td><strong>36/36 &times; 3</strong></td>
+              <td><strong>296/340 (87.06%)</strong></td>
+              <td><strong>324/340 (95.29%)</strong></td>
+              <td>319/340 (93.82%)</td>
+              <td>319/340 (93.82%)</td>
+            </tr>
+            <tr>
+              <td><strong>Full 4-Wave Stream (454)</strong></td>
+              <td><strong>Prequential Total</strong></td>
+              <td><strong>36/36 &times; 4</strong></td>
+              <td><strong>390/454 (85.90%)</strong></td>
+              <td><strong>430/454 (94.71%)</strong></td>
+              <td>429/454 (94.49%)</td>
+              <td>425/454 (93.61%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="disclosure">
+        <summary>Continual Protocol, Variance &amp; Same-GPU Ablation Notes (METHODOLOGY.md)</summary>
+        <div class="disclosure-body">
+          <p>
+            After each wave, Darwin consolidated strictly blind binary-verified execution traces from prior waves only before evaluating unseen waves.
+            Post-cycle unseen total reached <code>324/340</code> vs Rosetta and Base <code>319/340</code> (<code>p = 0.3323</code>) and static v7.1 <code>323/340</code>
+            (<code>+1</code>, <code>p = 1.0000</code>). On Wave 4 alone, Monza Base scored <code>103/114</code> vs Darwin <code>101/114</code> and Rosetta <code>100/114</code>;
+            overall prequential Pass 1 rose from <code>383/454</code> to <code>390/454</code> (+7 tasks), with <code>144/144</code> General-36 checks passed.
+          </p>
+          <p>
+            Same-GPU Wave 4 ablation improved from <code>Pass 1: 95/114, Retrial: 100/114</code> (pre-Cycle-3, resumed from a pod checkpoint with
+            <code>wall_s=118.1</code> on the final tail) to <code>Pass 1: 97/114, Retrial: 101/114</code> (post-Cycle-3). Wave 1 static (<code>111/114</code>) vs streaming (<code>106/114</code>)
+            reflects CUDA <code>-np 16</code> batched-GEMM variance documented in
+            <a href="https://github.com/synchopate/darwin-ood454-scorecard/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a> and verified by <code>verify_scorecard.py</code>.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <section id="zero-gpu-demo">
+      <h2>Live Zero-GPU 176.5B MoE Inference Demo (<code>llama-modchip</code>)</h2>
+      <figure class="video-figure">
+        <video controls autoplay muted loop playsinline poster="assets/zero_gpu_live_poster.png" aria-describedby="demo-caption">
+          <source src="assets/zero_gpu_live_demo.mp4" type="video/mp4">
+        </video>
+        <figcaption id="demo-caption">
+          <strong>Live 1.0&times; Uncut 4-Pane Linux Terminal Capture (0 GPU, Post-26.5 s Cold Load into 60 GiB Cgroup v2):</strong>
+          Stock <code>top -c -p</code> (<code>1602% CPU</code>, <code>45.5g RES</code>, <code>MiB Swap: 0.0</code>), raw
+          <code>/sys/fs/cgroup</code> counters (<code>45.68 GiB &le; 60.00 GiB</code> peak, <code>pgsteal=0</code>,
+          <code>refault=0</code>), live <code>llama-server</code> stderr, and interactive <code>root</code> bash
+          (<code>nvidia-smi</code> absent, <code>llama-server --list-devices</code> = <code>(none)</code>)
+          streaming a greenfield 360-token C11 lock-free SPSC ring buffer from 176.5B <code>Qwen3.8-64GB</code>
+          (<code>--spec-type routecrack2</code>): 73-token prefill @ 46.14 tok/s (1.58 s) + 360-token decode @
+          <strong>12.97 tok/s</strong> (<code>tg_3s</code> up to 16.08 tok/s; 259/329 = <strong>78.7%</strong> draft
+          acceptance, mean len 3.59, <code>truncated=0</code>).
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="quickstart">
+      <h2>60-Second Verification (<code>llama-modchip v4.1.1</code> &amp; <code>main</code>)</h2>
+      <p>
+        Release <strong><code>v4.1.1</code></strong> ships security-hardened launchers (fail-closed non-loopback SSE gateway auth, GGUF metadata sanitization,
+        <code>trust_remote_code=False</code> AST gate, Nix <code>flake.lock</code> guard) paired with <code>v4.1.0</code> static-<code>libgomp</code> portable binaries.
+        For multi-node clustering (<code>./modchip cluster</code>) and <code>patches/modchip-sf1bit-eos-pin.patch</code> (for Nemotron-120B <code>--sf1bit-lmhead both</code>),
+        clone <code>main</code> instead of <code>--branch v4.1.1</code>.
+      </p>
+<pre tabindex="0" role="region" aria-label="llama-modchip v4.1.1 single-node setup and benchmark commands"><code># Hardened single-node release (v4.1.1 scripts + v4.1.0 portable binaries):
+git clone --branch v4.1.1 --depth 1 https://github.com/synchopate/llama-modchip.git
 cd llama-modchip
 ./modchip setup    # Auto-detects 16/32/64 GB RAM + CPU ISA, verifies SHA-256
 ./modchip bench    # Runs reproducible 2-stage CPU &amp; RouteCrack 2.0 scorecard</code></pre>
-  </section>
+<pre tabindex="0" role="region" aria-label="llama-modchip main multi-node cluster and EOS-pin patch setup"><code># Multi-node cluster (./modchip cluster) &amp; patches/modchip-sf1bit-eos-pin.patch (on main):
+git clone --depth 1 https://github.com/synchopate/llama-modchip.git
+cd llama-modchip
+./modchip cluster doctor</code></pre>
+    </section>
 
-  <section id="benchmarks">
-    <h2>Three-Tier Aligned CPU Fleet (16 GB &middot; 32 GB &middot; 64 GB)</h2>
-    <p style="font-size: 0.9rem; color: var(--muted);">
-      <strong>Host &amp; Cold-Cache Cgroup v2 Results (Swap=0, oom_kill=0):</strong> Reference Zen 5 runs execute on a
-      16-core AMD Ryzen 9 9955HX Linux container (<strong>74.0 GiB RAM</strong>, <code>Swap=0</code>, <code>0 GPU</code>).
-      All four flagships were tested after hypervisor <code>drop_caches=3</code> + <code>POSIX_FADV_DONTNEED</code>
-      (guest <code>Cached = 0.3 GiB</code> at start) over <code>n = 3</code> independent cold server restarts per config
-      at <code>-c 32768</code> (<code>MemoryAccounting=yes</code>, <code>MemorySwapMax=0</code>):
-      <strong>Verified strictly below cgroup cap (<code>pgsteal=0</code>, <code>refault=0</code>):</strong>
-      <code>Qwen3.8-64GB</code> (<code>60.0 GiB</code> cap: <code>48.35 GiB</code> cg.peak,
-      <code>15.64 &plusmn; 0.05 t/s</code> RC2 vs <code>8.78 &plusmn; 0.02</code> N=1) and
-      <code>Qwen3.8-32GB</code> (<code>28.5 GiB</code> cap: <code>28.26 GiB</code> cg.peak,
-      <code>14.58 &plusmn; 0.32 t/s</code> RC2 vs <code>10.00 &plusmn; 0.01</code> N=1).
-      <code>DeepSeek-V4 284B</code> (~60.5 GiB working set) requires &ge;61 GiB free RAM for zero-refault bare-metal residency;
-      <code>Nemotron-16GB</code> N=1 (~15.03 GiB) runs at <code>22.64 &plusmn; 0.03 t/s</code> (RC2 requires &ge;16 GiB free RAM).
-    </p>
+    <section id="benchmarks">
+      <h2>Aligned CPU Fleet Benchmarks (8 GB &ndash; 64 GB+ Tiers)</h2>
+      <p class="section-takeaway">
+        <strong>Key Takeaway:</strong> Reference 16C Zen 5 runs execute with <strong>0 GPU</strong> and <code>Swap=0</code>;
+        cold-cache Cgroup v2 checks confirm <code>pgsteal=0</code> for <code>Qwen3.8-64GB</code> (<code>48.35 GiB &le; 60 GiB</code>) and <code>Qwen3.8-32GB</code> (<code>28.26 GiB &le; 28.5 GiB</code>).
+        All presets are documented under <a href="https://github.com/synchopate/llama-modchip#presets"><code>llama-modchip#presets</code></a>.
+      </p>
+      <details class="disclosure">
+        <summary>Cold-Cache Linux Cgroup v2 Harness &amp; Memory Bounds</summary>
+        <div class="disclosure-body">
+          <p>
+            Reference Zen 5 runs execute on a 16-core AMD Ryzen 9 9955HX Linux environment (<strong>74.0 GiB RAM</strong>, <code>Swap=0</code>, <code>0 GPU</code>).
+            Cold-cache Cgroup v2 tests ran after page-cache eviction (<code>drop_caches=3</code> + <code>POSIX_FADV_DONTNEED</code>,
+            guest <code>Cached = 0.3 GiB</code> at start) over <code>n = 3</code> independent cold server restarts per config at <code>-c 32768</code>
+            (<code>MemoryAccounting=yes</code>, <code>MemorySwapMax=0</code>).
+          </p>
+          <p>
+            <code>Qwen3.8-64GB</code> (<code>60.0 GiB</code> cap: <code>48.35 GiB</code> cg.peak, <code>15.64 &plusmn; 0.05 t/s</code> RC2 vs <code>8.78 &plusmn; 0.02</code> N=1) and
+            <code>Qwen3.8-32GB</code> (<code>28.5 GiB</code> cap: <code>28.26 GiB</code> cg.peak, <code>14.58 &plusmn; 0.32 t/s</code> RC2 vs <code>10.00 &plusmn; 0.01</code> N=1)
+            run with <code>pgsteal=0, refault=0</code>. <code>DeepSeek-V4 284B</code> (~60.5 GiB working set) needs &ge;61 GiB free RAM for zero-refault residency;
+            <code>Nemotron-16GB</code> N=1 (~15.03 GiB) runs at <code>22.64 &plusmn; 0.03 t/s</code> (RC2 requires &ge;16 GiB free RAM);
+            <code>GLM-5.3-Flash 194B</code> (<code>70.38 GiB</code>) runs inside 74 GiB RAM with <code>0 B</code> swap.
+          </p>
+        </div>
+      </details>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>RAM Tier</th>
-            <th>Aligned Checkpoint (via <code>./modchip setup</code>)</th>
-            <th>Loader / Format</th>
-            <th>Disk / Peak VmHWM</th>
-            <th>Blind PPL / KLD (or Benchmark)</th>
-            <th>Verified Speed (16C Zen 5, 0 GPU)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>64 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">Qwen3.8-Flash-Next-64GB</a><br><small>176.5B total &middot; 5B active &middot; blk.48 MTP</small></td>
-            <td><span class="tag std">Std ggml &le;42</span><br><small>llama-modchip recommended</small></td>
-            <td>53.99 GiB<br><small><strong>48.35 GiB</strong> cold cg (&le;60G, pgsteal=0)</small></td>
-            <td><strong>3.4325</strong><br><small>0.4971 KLD vs BF16</small></td>
-            <td><strong>15.64&plusmn;0.05 / 22.00 W1</strong><br><small>Cold 60G cg (15.34 / 21.38 uncapped)</small></td>
-          </tr>
-          <tr>
-            <td><strong>64 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">DeepSeek-V4-Flash-0731-64GB</a><br><small>284.3B total &middot; 13.2B active</small></td>
-            <td><span class="tag std">Std types + modchip bias</span><br><small>0 custom types; v3.1.1+ loader</small></td>
-            <td>57.99 GiB<br><small>~60.5 GiB WS (needs &ge;61G free)</small></td>
-            <td><strong>6.8592</strong><br><small>0.6485 KLD (51c)</small></td>
-            <td><strong>7.79 agg / 12.31 W1 t/s</strong><br><small>Uncapped 74G host (6.80 N=1)</small></td>
-          </tr>
-          <tr>
-            <td><strong>32 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">Qwen3.8-Flash-Next-32GB</a><br><small>24.98 GiB RAM + 10.73 GiB lazy NVMe PLE</small></td>
-            <td><span class="tag std">Std types + modchip bias</span><br><small>0 custom types; v3.1.1+ loader</small></td>
-            <td>35.71 GiB<br><small><strong>28.26 GiB</strong> cold cg (&le;28.5G, pgsteal=0)</small></td>
-            <td><strong>5.8120</strong><br><small>1.0069 KLD vs BF16</small></td>
-            <td><strong>14.58&plusmn;0.32 / 15.31 W1</strong><br><small>Cold 28.5G cg (10.00 N=1, Swap=0)</small></td>
-          </tr>
-          <tr>
-            <td><strong>16 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">Nemotron-3.5-30B-16GB</a><br><small>30.2B total &middot; 3B active &middot; Mamba-2 + MoE</small></td>
-            <td><span class="tag std">Universal Std ggml</span><br><small>Upstream llama.cpp (Q2_0=42)</small></td>
-            <td>13.39 GiB<br><small>~15.0G N=1 / ~15.8G RC2</small></td>
-            <td><strong>7.3129</strong><br><small>0.1722 vs MXFP4</small></td>
-            <td><strong>22.64 N=1</strong> (15G cg)<br><small>RC2 needs &ge;16G free RAM</small></td>
-          </tr>
-          <tr>
-            <td><strong>16&ndash;24 GB</strong></td>
-            <td><a href="https://github.com/synchopate/darwin-ood454-scorecard">Inkling-2-Mini-Monza-RS-v3</a><br><small>26.4B total (26.07B GGUF) &middot; 3.4B active &middot; Looped MoE</small></td>
-            <td><span class="tag std">Std ggml + Fused AVX-512</span><br><small>Fused Looped-MoE + LoopCD</small></td>
-            <td>14.34 GiB<br><small>15.40 GB (-21.1% vs native NVFP4)</small></td>
-            <td><strong>425/454 Base &rarr; 434/454 Darwin</strong><br><small>OOD-454 binary decompilation</small></td>
-            <td><strong>227.43 prefill / 13.29 decode t/s</strong><br><small>16C Zen 5 fused (13.80 decode at -t 8)</small></td>
-          </tr>
-          <tr>
-            <td><strong>16&ndash;24 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">Nemotron-3.5-30B-Fractal-64</a><br><small>All 46 MoE tensors FRACTAL_64, 0 Q2_0</small></td>
-            <td><span class="tag mod">Modchip Type 44</span><br><small>CPU SIMD + Apple Metal</small></td>
-            <td>14.36 GiB<br><small>15.4&ndash;17.3 GiB RSS</small></td>
-            <td><strong>6.6533</strong> (WT2 7.36)<br><small>0.0688 vs MXFP4 &middot; 0.1254 vs BF16</small></td>
-            <td><strong>25.02 t/s</strong> Served Gate<br><small>78.6 M3 Max Metal (PR #24)</small></td>
-          </tr>
-          <tr>
-            <td><strong>16&ndash;24 GB</strong></td>
-            <td><a href="https://github.com/synchopate/llama-modchip#presets">Nemotron-3.5-30B-VQ3-64</a><br><small>LUT-VQ3-64 + FRACTAL_64 CPU-Turbo</small></td>
-            <td><span class="tag mod">Modchip 44/45</span><br><small>CPU AVX-512 VBMI / AVX2 / NEON</small></td>
-            <td>13.30 GiB<br><small>14.6&ndash;16.04 GiB RSS</small></td>
-            <td><strong>6.7614</strong> (WT2 7.44)<br><small>0.0871 vs MXFP4 &middot; 0.1495 vs BF16</small></td>
-            <td><strong>24.18 t/s</strong> Gate (100/100)<br><small>54.43 TR 9960X (Issue #40)</small></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CPU Fleet benchmark table across RAM tiers">
+        <table>
+          <thead>
+            <tr>
+              <th>RAM Tier</th>
+              <th>Aligned Checkpoint (<a href="https://github.com/synchopate/llama-modchip#presets">Presets</a>)</th>
+              <th>Loader / Format</th>
+              <th>Disk / Peak RSS</th>
+              <th>Blind PPL / KLD (or Eval)</th>
+              <th>Verified Speed (16C Zen 5, 0 GPU)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>64 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-64GB-GGUF">Qwen3.8-Flash-Next-64GB</a><br><small>176.5B total &middot; 5B active &middot; blk.48 MTP (<a href="https://github.com/synchopate/llama-modchip#presets"><code>qwen38-64gb</code></a>)</small></td>
+              <td><span class="tag std">Std ggml &le;42</span><br><small>llama-modchip recommended</small></td>
+              <td>53.99 GiB<br><small><strong>48.35 GiB</strong> cold cg (&le;60G, pgsteal=0)</small></td>
+              <td><strong>3.4325</strong><br><small>0.4971 KLD vs BF16</small></td>
+              <td><strong>15.64&plusmn;0.05 / 22.00 W1</strong><br><small>Cold 60G cg (15.34 / 21.38 uncapped)</small></td>
+            </tr>
+            <tr>
+              <td><strong>64 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/DeepSeek-V4-Flash-0731-MaxQ-v4-64GB-CPU-GGUF">DeepSeek-V4-Flash-0731-64GB</a><br><small>284.3B total &middot; 13.2B active (<a href="https://github.com/synchopate/llama-modchip#presets"><code>dsv4-maxq</code></a>)</small></td>
+              <td><span class="tag std">Std types + modchip bias</span><br><small>0 custom types; v3.1.1+ loader</small></td>
+              <td>57.99 GiB<br><small>~60.5 GiB WS (needs &ge;61G free)</small></td>
+              <td><strong>6.8592</strong><br><small>0.6485 KLD (51c)</small></td>
+              <td><strong>7.79 agg / 12.31 W1 t/s</strong><br><small>Uncapped 74G host (6.80 N=1)</small></td>
+            </tr>
+            <tr>
+              <td><strong>64 GB</strong><br><small>Opt-In Security</small></td>
+              <td><a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-MaxQ-64GB-Abliterated-GGUF">Nemotron-3.5-Super-VL-120B</a><br><small>120B total &middot; 12B active &middot; Vision+MTP (opt-in)</small></td>
+              <td><span class="tag std">Std ggml &le;39</span><br><small>Upstream + modchip (<code>main</code> EOS-pin w/ SF1Bit)</small></td>
+              <td>54.27 GiB<br><small>+0.90 mmproj + 2.11 MTP (64.1G @ 256K)</small></td>
+              <td><strong>0.2525 KLD</strong> vs Q8_0<br><small>85.7% top-1 &middot; 10/10 Cyber-Active</small></td>
+              <td><strong>9.8&ndash;13.4 tg t/s</strong> (14.7 peak)<br><small><code>--sparse-relu2 down</code> + MTP-6 + SF1Bit</small></td>
+            </tr>
+            <tr>
+              <td><strong>74 GB+</strong></td>
+              <td><a href="https://github.com/synchopate/llama-modchip/blob/main/benchmarks/results/v410_l3_ocb_slim_trunk.json">GLM-5.3-Flash 194B</a><br><small>194.2B GGUF &middot; SF1Bit-OCB + Smart-L3</small></td>
+              <td><span class="tag std">modchip v4.1.0+</span><br><small>L3-resident OCB (<code>M=1024</code>)</small></td>
+              <td>70.38 GiB<br><small>Fits 74 GiB RAM (0 B swap)</small></td>
+              <td><strong>42/42 PASS</strong> (6-arm)<br><small>77.6% MTP w/ <code>SLIM_TRUNK=2</code></small></td>
+              <td><strong>9.41 wTG / 11.43 coding t/s</strong><br><small>v4.1.0: 9.88 wTG (12.09 w/ <code>SLIM_TRUNK=1</code>)</small></td>
+            </tr>
+            <tr>
+              <td><strong>24&ndash;64 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/Qwen4-35B-A3B-MaxQ-GGUF">Qwen4-35B-A3B</a><br><small>Q8-Smart (49.11G) &middot; MaxQ-32 (28.81G) &middot; MaxQ-24 (22.06G)</small></td>
+              <td><span class="tag std">Std + --ple Engrams</span><br><small>SealKV + SF1Bit + RouteCrack 2.0</small></td>
+              <td>22.06&ndash;49.11 GB<br><small>18.52&ndash;38.49 GiB VmHWM (10K NIAH)</small></td>
+              <td><strong>6.0275 PPL</strong> (Q8-Smart)<br><small><strong>85.33%</strong> MMLU (300) &middot; 10K NIAH PASS</small></td>
+              <td><strong>25.95 wTG / 33.77 coding</strong> (Q8-Smart)<br><small>28.25 / 31.52 NIAH (24G) &middot; <strong>46.74</strong> (16G)</small></td>
+            </tr>
+            <tr>
+              <td><strong>32 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/Qwen3.8-Flash-Next-MaxQ-32GB-GGUF">Qwen3.8-Flash-Next-32GB</a><br><small>24.98 GiB RAM + 10.73 GiB lazy NVMe PLE (<a href="https://github.com/synchopate/llama-modchip#presets"><code>qwen38-32gb</code></a>)</small></td>
+              <td><span class="tag std">Std types + modchip bias</span><br><small>0 custom types; v3.1.1+ loader</small></td>
+              <td>35.71 GiB<br><small><strong>28.26 GiB</strong> cold cg (&le;28.5G, pgsteal=0)</small></td>
+              <td><strong>5.8120</strong><br><small>1.0069 KLD vs BF16</small></td>
+              <td><strong>14.58&plusmn;0.32 / 15.31 W1</strong><br><small>Cold 28.5G cg (10.00 N=1, Swap=0)</small></td>
+            </tr>
+            <tr>
+              <td><strong>16 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-MaxQ-16GB-GGUF">Nemotron-3.5-30B-16GB</a><br><small>30.2B total &middot; 3B active &middot; Mamba-2 + MoE (<a href="https://github.com/synchopate/llama-modchip#presets"><code>nemotron-maxq-16gb</code></a>)</small></td>
+              <td><span class="tag std">Universal Std ggml</span><br><small>Upstream llama.cpp (Q2_0=42)</small></td>
+              <td>13.39 GiB<br><small>~15.0G N=1 / ~15.8G RC2</small></td>
+              <td><strong>7.3129</strong><br><small>0.1722 vs MXFP4</small></td>
+              <td><strong>22.64 N=1</strong> (15G cg)<br><small>RC2 needs &ge;16G free RAM</small></td>
+            </tr>
+            <tr>
+              <td><strong>16&ndash;24 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-GGUF">Inkling-2-Mini-Monza-RS-v3</a><br><small>26.4B total (26.07B GGUF) &middot; 3.4B active &middot; Looped MoE (<a href="https://github.com/synchopate/llama-modchip#presets"><code>monza</code></a>)</small></td>
+              <td><span class="tag std">Std ggml + Fused AVX-512</span><br><small>Fused Looped-MoE + LoopCD</small></td>
+              <td>14.34 GiB<br><small>15.40 GB (-21.1% vs native NVFP4)</small></td>
+              <td><strong>425/454 Base &rarr; 434/454 Darwin</strong><br><small>OOD-454 binary decompilation</small></td>
+              <td><strong>227.43 pp512 / 13.29 tg128 t/s</strong><br><small><strong>13.87</strong> decode at <code>-t 8 -lm none</code> (pinned)</small></td>
+            </tr>
+            <tr>
+              <td><strong>16&ndash;24 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-Fractal-64-CPU-GGUF">Nemotron-3.5-30B-Fractal-64</a><br><small>All 46 MoE tensors FRACTAL_64, 0 Q2_0 (<a href="https://github.com/synchopate/llama-modchip#presets"><code>nemotron-fractal</code></a>)</small></td>
+              <td><span class="tag mod">Modchip Type 44</span><br><small>CPU SIMD + Apple Metal</small></td>
+              <td>14.36 GiB<br><small>15.4&ndash;17.3 GiB RSS</small></td>
+              <td><strong>6.6533</strong> (WT2 7.36)<br><small>0.0688 vs MXFP4 &middot; 0.1254 vs BF16</small></td>
+              <td><strong>25.02 t/s</strong> Served Gate<br><small>78.6 M3 Max Metal (PR #24)</small></td>
+            </tr>
+            <tr>
+              <td><strong>16&ndash;24 GB</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/NVIDIA-Nemotron-3.5-30B-A3B-VQ3-64-CPU-GGUF">Nemotron-3.5-30B-VQ3-64</a><br><small>LUT-VQ3-64 + FRACTAL_64 CPU-Turbo (<a href="https://github.com/synchopate/llama-modchip#presets"><code>nemotron-vq3</code></a>)</small></td>
+              <td><span class="tag mod">Modchip 44/45</span><br><small>CPU AVX-512 VBMI / AVX2 / NEON</small></td>
+              <td>13.30 GiB<br><small>14.6&ndash;16.04 GiB RSS</small></td>
+              <td><strong>6.7614</strong> (WT2 7.44)<br><small>0.0871 vs MXFP4 &middot; 0.1495 vs BF16</small></td>
+              <td><strong>24.18 t/s</strong> Gate (100/100)<br><small>54.43 TR 9960X (Issue #40)</small></td>
+            </tr>
+            <tr>
+              <td><strong>8 GB+</strong></td>
+              <td><a href="https://huggingface.co/Synchopate/Unlimited-SVG-GGUF">Unlimited-SVG 3.34B</a><br><small>3.34B total &middot; 0.5B active &middot; Vision-to-SVG (<a href="https://github.com/synchopate/llama-modchip#presets"><code>unlimited-svg</code></a>)</small></td>
+              <td><span class="tag std">Std ggml (b12981+)</span><br><small>Baked plain Jinja template</small></td>
+              <td>2.22 GiB + 0.77 mmproj<br><small>4.83&ndash;5.58 GiB VmHWM (-c 16384)</small></td>
+              <td><strong>0.0069 KLD</strong> (MaxQ)<br><small>Valid &lt;svg&gt; output</small></td>
+              <td><strong>85.0&ndash;93.1 t/s</strong> MaxQ<br><small><strong>92.7&ndash;100.3 t/s</strong> MaxQ-4bit (0 GPU)</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <figure>
-      <img src="assets/fig2_pareto_frontier.png" alt="Pareto frontier across Qwen3.8, DeepSeek-V4 284B, and Nemotron-3.5 30B">
-      <figcaption>
-        <strong>Figure 1 &mdash; Disk Footprint vs. Blind Perplexity Pareto Frontier.</strong>
-        Zero-overlap <code>wiki-alt.txt</code> evaluations across all three RAM tiers (16 GB, 32 GB, 64 GB).
-      </figcaption>
-    </figure>
+      <figure class="chart-figure">
+        <img src="assets/fig2_pareto_frontier.png" alt="Pareto frontier across Qwen3.8, DeepSeek-V4 284B, and Nemotron-3.5 30B">
+        <figcaption>
+          <strong>Figure 1 &mdash; Disk Footprint vs. Blind Perplexity Pareto Frontier.</strong>
+          Zero-overlap <code>wiki-alt.txt</code> evaluations across all three RAM tiers (16 GB, 32 GB, 64 GB).
+        </figcaption>
+      </figure>
 
-    <figure>
-      <img src="assets/fig3_routecrack2_speedup.png" alt="RouteCrack 2.0 head-to-head throughput across W1-W4 workloads">
-      <figcaption>
-        <strong>Figure 2 &mdash; RouteCrack 2.0 Speculative Throughput Across 3 Flagship Architectures (16C Zen 5, 0 GPU, T=0).</strong>
-        W1 (152-LOC refactor), W2 (multi-tool JSON), W3 (greenfield C99), W4 (bilingual prose), and aggregate tok/s
-        with honest disclosure of trade-offs in <code>benchmarks/results/</code> on GitHub.
-      </figcaption>
-    </figure>
-  </section>
+      <figure class="chart-figure">
+        <img src="assets/fig3_routecrack2_speedup.png" alt="RouteCrack 2.0 head-to-head throughput across W1-W4 workloads">
+        <figcaption>
+          <strong>Figure 2 &mdash; RouteCrack 2.0 Speculative Throughput Across 3 Flagship Architectures (16C Zen 5, 0 GPU, T=0).</strong>
+          W1 (152-LOC refactor), W2 (multi-tool JSON), W3 (greenfield C99), W4 (bilingual prose), and aggregate tok/s
+          with full trade-offs in <code>benchmarks/results/</code> on GitHub.
+        </figcaption>
+      </figure>
+    </section>
 
-  <section id="hardware">
-    <h2>Wanted Hardware Runs</h2>
-    <p>
-      Community members have verified <code>llama-modchip</code> on Zen 5, Threadripper PRO 7985WX (111.62 t/s on Nemotron-30B <code>Q4_0</code>, Issue #1),
-      Threadripper 9960X (54.43 t/s on Nemotron VQ3-64), Apple Silicon, AWS Graviton3 (44.97 t/s on Nemotron), and Dual
-      Broadwell Xeon. We welcome reproducible <code>./modchip bench</code> scorecards on server/cloud silicon tiers:
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Target Silicon</th><th>Memory / ISA</th><th>Target Workloads</th><th>Submit</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>AMD EPYC 9005 Turin</strong> <span class="tag wanted">Wanted</span></td>
-            <td>64&ndash;192C Zen 5 &middot; AVX-512 VBMI &middot; 12-Ch DDR5-6000</td>
-            <td><code>--preset qwen38-64gb</code> &amp; <code>--preset dsv4-64gb</code></td>
-            <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
-          </tr>
-          <tr>
-            <td><strong>Intel Xeon 6 Granite Rapids</strong> <span class="tag wanted">Wanted</span></td>
-            <td>64&ndash;128C &middot; AVX-512 / AMX &middot; 8&ndash;12-Ch DDR5 / MRDIMM</td>
-            <td><code>--preset qwen38-64gb</code> &amp; <code>--preset dsv4-64gb</code></td>
-            <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
-          </tr>
-          <tr>
-            <td><strong>AWS Graviton4 / AmpereOne</strong> <span class="tag wanted">Wanted</span></td>
-            <td>16&ndash;192C ARM64 Neoverse-V2 / SVE2 &middot; 12-Ch DDR5</td>
-            <td><code>--preset nemotron-vq3</code> &amp; <code>--preset qwen38-64gb</code></td>
-            <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <section id="hardware">
+      <h2>Wanted Hardware Runs</h2>
+      <p>
+        Community members have verified <code>llama-modchip</code> on Zen 5, Threadripper PRO 7985WX (111.62 t/s on Nemotron-30B <code>Q4_0</code>, Issue #1),
+        Threadripper 9960X (54.43 t/s on Nemotron VQ3-64), Apple Silicon, AWS Graviton3 (44.97 t/s on Nemotron), and Dual
+        Broadwell Xeon. We welcome reproducible <code>./modchip bench</code> scorecards on server/cloud silicon tiers:
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Wanted server and cloud hardware benchmarks">
+        <table>
+          <thead>
+            <tr><th>Target Silicon</th><th>Memory / ISA</th><th>Target Workloads</th><th>Submit</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AMD EPYC 9005 Turin</strong> <span class="tag wanted">Wanted</span></td>
+              <td>64&ndash;192C Zen 5 &middot; AVX-512 VBMI &middot; 12-Ch DDR5-6000</td>
+              <td><code>--preset qwen38-64gb</code> &amp; <code>--preset dsv4-maxq</code></td>
+              <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
+            </tr>
+            <tr>
+              <td><strong>Intel Xeon 6 Granite Rapids</strong> <span class="tag wanted">Wanted</span></td>
+              <td>64&ndash;128C &middot; AVX-512 / AMX &middot; 8&ndash;12-Ch DDR5 / MRDIMM</td>
+              <td><code>--preset qwen38-64gb</code> &amp; <code>--preset dsv4-maxq</code></td>
+              <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
+            </tr>
+            <tr>
+              <td><strong>AWS Graviton4 / AmpereOne</strong> <span class="tag wanted">Wanted</span></td>
+              <td>16&ndash;192C ARM64 Neoverse-V2 / SVE2 &middot; 12-Ch DDR5</td>
+              <td><code>--preset nemotron-vq3</code> &amp; <code>--preset qwen38-64gb</code></td>
+              <td><a href="https://github.com/synchopate/llama-modchip/issues/new?template=cpu_benchmark_submission.yml">Submit Scorecard</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section id="open-problems">
-    <h2>Open Research Directions (2026&ndash;2027)</h2>
-    <ul>
-      <li><strong>Continual Post-Deployment Domain Mastery (Synchopate Darwin):</strong> Scaling online self-verified learning across multi-thousand-task disjoint streams while keeping base weights 100% frozen and general-domain capabilities intact.</li>
-      <li><strong>Sub-2-Bit Compression for 500B&ndash;1T MoE on 128 GB CPUs:</strong> Keeping trillion-parameter sparse checkpoints coherent and loop-free on multi-channel DDR5 hosts with zero GPU.</li>
-      <li><strong>Hardware-Adaptive L1 Arbiters for Hybrid SSM + GQA Architectures:</strong> Online calibration of the 832-byte micro-arbiter directly against per-socket DRAM bandwidth counters and active-expert fanout.</li>
-      <li><strong>Zero-Copy PCIe Gen5 Demand-Paged Embeddings &amp; Experts:</strong> Deterministic <code>io_uring</code> prefetching of ultra-large per-layer embedding tables under tight 16&ndash;32 GB Cgroup v2 budgets.</li>
-    </ul>
-  </section>
+    <section id="open-problems">
+      <h2>Open Research Directions (2026&ndash;2027)</h2>
+      <ul>
+        <li><strong>Continual Post-Deployment Domain Mastery (Synchopate Darwin):</strong> Scaling online self-verified learning across multi-thousand-task disjoint streams while keeping base weights 100% frozen and general-domain capabilities intact.</li>
+        <li><strong>Sub-2-Bit Compression for 500B&ndash;1T MoE on 128 GB CPUs:</strong> Keeping trillion-parameter sparse checkpoints coherent and loop-free on multi-channel DDR5 hosts with zero GPU.</li>
+        <li><strong>Hardware-Adaptive L1 Arbiters for Hybrid SSM + GQA Architectures:</strong> Online calibration of the 832-byte micro-arbiter directly against per-socket DRAM bandwidth counters and active-expert fanout.</li>
+        <li><strong>Zero-Copy PCIe Gen5 Demand-Paged Embeddings &amp; Experts:</strong> Deterministic <code>io_uring</code> prefetching of ultra-large per-layer embedding tables under tight 16&ndash;32 GB Cgroup v2 budgets.</li>
+      </ul>
+    </section>
 
-  <section id="contact">
-    <h2>Contact &amp; Collaboration</h2>
-    <p>
-      Independent AI systems research. All <code>llama-modchip</code> runtime patches, kernels, and evaluation
-      harnesses are published under Apache 2.0 on <a href="https://github.com/synchopate/llama-modchip">GitHub</a>, and
-      verifiable Darwin v7.1 OOD-454 scorecards are published on <a href="https://github.com/synchopate/darwin-ood454-scorecard">GitHub</a>.
-      For research compute grants, hardware benchmark collaboration, or technical due diligence:
-    </p>
-    <p>
-      <code>synchopate@gmail.com</code> &middot;
-      <a href="https://github.com/synchopate/darwin-ood454-scorecard">darwin-ood454-scorecard</a> &middot;
-      <a href="https://github.com/synchopate/llama-modchip">llama-modchip</a> &middot;
-      <a href="darwin/">darwin deck</a>
-    </p>
-  </section>
+    <section id="contact">
+      <h2>Contact &amp; Collaboration</h2>
+      <p>
+        Independent AI systems research. All <code>llama-modchip</code> runtime patches, kernels, and evaluation
+        harnesses are published under Apache 2.0 on <a href="https://github.com/synchopate/llama-modchip">GitHub</a>, and
+        verifiable Darwin v7.1 OOD-454 scorecards are published on <a href="https://github.com/synchopate/darwin-ood454-scorecard">GitHub</a>.
+        For research compute grants, hardware benchmark collaboration, or technical due diligence:
+      </p>
+      <p>
+        <code>synchopate@gmail.com</code> &middot;
+        <a href="https://github.com/synchopate/darwin-ood454-scorecard">darwin-ood454-scorecard</a> &middot;
+        <a href="https://github.com/synchopate/llama-modchip">llama-modchip</a> &middot;
+        <a href="darwin/">darwin deck</a>
+      </p>
+    </section>
+  </main>
 
   <footer>
     <span>Synchopate &middot; Darwin v7.1 &amp; Zero-GPU Frontier Inference</span>
-    <span>Runtime: Apache 2.0 (v4.1.1) &middot; OOD-454 Scorecard: SHA-256 Verified</span>
+    <span>Runtime: Apache 2.0 (v4.1.1 / main) &middot; OOD-454 Scorecard: SHA-256 Verified</span>
   </footer>
 </div>
+<script>
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
 </body>
 </html>

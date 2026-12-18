@@ -1,49 +1,58 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Synchopate Darwin — Self-Evolutionary AI</title>
+  <title>Synchopate Darwin — Verifiable Continual AI</title>
 
-  <!-- Distinctive Editorial & Technical Fonts (Plus Jakarta Sans, Instrument Serif, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ===========================================
-       CSS CUSTOM PROPERTIES (SYNCHOPATE EDITORIAL THEME)
-       Matched to the official Synchopate executive deck:
-       Obsidian Slate + Emerald Teal + Swiss Paper Canvas
-       =========================================== */
     :root {
       --bg-canvas: #f3f6f8;
       --bg-slide: #ffffff;
       --bg-subtle: #f8fafc;
       --ink-primary: #0f172a;
-      --ink-secondary: #475569;
-      --ink-muted: #64748b;
-      --border-light: #e2e8f0;
-      --border-med: #cbd5e1;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border-light: #cbd5e1;
+      --border-med: #94a3b8;
+
+      --cover-bg: #0b0d11;
+      --cover-surface: #12161d;
+      --cover-border: #30363d;
+      --cover-text: #e6edf3;
+      --cover-muted: #94a3b8;
+      --cover-green: #3fb950;
+      --cover-accent: #6ee7b7;
 
       --teal-dark: #165b4c;
+      --teal-deep: #115e59;
       --teal-primary: #1e6f5c;
-      --teal-bright: #0d9488;
       --teal-soft: #ecfdf5;
       --teal-tint: #e6f4f1;
-      --teal-border: #a7f3d0;
+      --teal-border: #6ee7b7;
 
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --danger-soft: #fef2f2;
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-soft: #fffbeb;
 
-      --font-display: "Plus Jakarta Sans", sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-mono: "JetBrains Mono", monospace;
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --duration-normal: 0.65s;
+      --duration-normal: 0.55s;
+
+      --title-size: clamp(1.55rem, 4.1vw, 3.8rem);
+      --h2-size: clamp(1.18rem, 2.35vw, 2.3rem);
+      --h3-size: clamp(0.92rem, 1.35vw, 1.28rem);
+      --body-size: clamp(0.76rem, 1.02vw, 1.08rem);
+      --small-size: clamp(0.66rem, 0.84vw, 0.9rem);
+      --slide-padding: clamp(1rem, 2.4vw, 2.6rem);
+      --content-gap: clamp(0.55rem, 1.35vh, 1.25rem);
     }
 
     * {
@@ -52,10 +61,6 @@
       box-sizing: border-box;
     }
 
-    /* ===========================================
-       VIEWPORT FITTING: MANDATORY BASE STYLES
-       (Included in full from viewport-base.css)
-       =========================================== */
     html, body {
       height: 100%;
       overflow-x: hidden;
@@ -70,6 +75,46 @@
       scroll-behavior: smooth;
     }
 
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 10px;
+      z-index: 10001;
+      background: #0b0d11;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 2px solid #58a6ff;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    *:focus-visible {
+      outline: 2px solid #0f172a;
+      box-shadow: 0 0 0 4px #ffffff;
+      outline-offset: 2px;
+    }
+
+    .cover-card *:focus-visible,
+    .case-card *:focus-visible,
+    .top-controls *:focus-visible {
+      outline: 2px solid #58a6ff;
+      box-shadow: 0 0 0 4px #0b0d11;
+      outline-offset: 2px;
+    }
+
+    main:focus {
+      outline: none;
+    }
+
     .slide {
       width: 100vw;
       height: 100vh;
@@ -81,126 +126,21 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: clamp(1.6rem, 3.4vh, 2.5rem) clamp(1rem, 2.6vw, 2.8rem) clamp(1.3rem, 2.8vh, 2.2rem);
-      background:
-        radial-gradient(circle at 88% 12%, rgba(30, 111, 92, 0.07) 0%, transparent 42%),
-        radial-gradient(circle at 10% 88%, rgba(15, 23, 42, 0.04) 0%, transparent 45%),
-        var(--bg-canvas);
+      padding: clamp(2.9rem, 5.2vh, 3.6rem) clamp(1rem, 2.6vw, 2.8rem) clamp(1.1rem, 2.2vh, 1.8rem);
+      background: var(--bg-canvas);
     }
 
-    .slide-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      max-height: 100%;
-      overflow: hidden;
-      padding: var(--slide-padding);
-    }
-
-    :root {
-      --title-size: clamp(1.55rem, 4.3vw, 4.1rem);
-      --h2-size: clamp(1.18rem, 2.45vw, 2.45rem);
-      --h3-size: clamp(0.92rem, 1.45vw, 1.4rem);
-      --body-size: clamp(0.74rem, 1.06vw, 1.14rem);
-      --small-size: clamp(0.62rem, 0.84vw, 0.92rem);
-      --slide-padding: clamp(1.1rem, 2.8vw, 3rem);
-      --content-gap: clamp(0.55rem, 1.5vh, 1.45rem);
-      --element-gap: clamp(0.25rem, 0.8vh, 0.85rem);
-    }
-
-    .card, .container, .content-box {
-      max-width: min(92vw, 1600px);
-      max-height: min(87vh, 900px);
-    }
-
-    .feature-list, .bullet-list {
-      gap: clamp(0.4rem, 1vh, 1rem);
-    }
-
-    .feature-list li, .bullet-list li {
-      font-size: var(--body-size);
-      line-height: 1.4;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-      gap: clamp(0.5rem, 1.5vw, 1rem);
-    }
-
-    img, .image-container {
-      max-width: 100%;
-      max-height: min(50vh, 400px);
-      object-fit: contain;
-    }
-
-    @media (max-height: 700px) {
-      :root {
-        --slide-padding: clamp(0.8rem, 2vw, 1.75rem);
-        --content-gap: clamp(0.4rem, 1vh, 0.85rem);
-        --title-size: clamp(1.35rem, 3.6vw, 2.5rem);
-        --h2-size: clamp(1.05rem, 2.1vw, 1.6rem);
-        --body-size: clamp(0.68rem, 0.95vw, 0.88rem);
-      }
-    }
-
-    @media (max-height: 600px) {
-      :root {
-        --slide-padding: clamp(0.55rem, 1.6vw, 1.25rem);
-        --content-gap: clamp(0.3rem, 0.8vh, 0.65rem);
-        --title-size: clamp(1.15rem, 3.2vw, 2rem);
-        --body-size: clamp(0.64rem, 0.9vw, 0.82rem);
-      }
-      .nav-dots, .keyboard-hint, .decorative {
-        display: none;
-      }
-    }
-
-    @media (max-height: 500px) {
-      :root {
-        --slide-padding: clamp(0.4rem, 1.4vw, 0.9rem);
-        --title-size: clamp(1rem, 2.8vw, 1.5rem);
-        --h2-size: clamp(0.9rem, 1.8vw, 1.25rem);
-        --body-size: clamp(0.6rem, 0.85vw, 0.76rem);
-      }
-    }
-
-    @media (max-width: 600px) {
-      :root {
-        --title-size: clamp(1.3rem, 6.5vw, 2.2rem);
-      }
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.2s !important;
-      }
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    /* ===========================================
-       SLIDE CARD FRAME (MATCHING OFFICIAL DECK)
-       =========================================== */
     .slide-card {
-      width: min(92vw, 1600px);
-      height: min(87vh, 900px);
+      width: min(92vw, 1560px);
+      height: min(86vh, 880px);
       background: var(--bg-slide);
       border: 1px solid var(--border-light);
-      border-radius: clamp(12px, 1.3vw, 22px);
-      box-shadow:
-        0 20px 50px -24px rgba(15, 23, 42, 0.14),
-        0 4px 14px -4px rgba(15, 23, 42, 0.05);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(1.1rem, 2.6vh, 2.6rem) clamp(1.3rem, 3.1vw, 3.4rem);
+      padding: clamp(1rem, 2.3vh, 2.2rem) clamp(1.2rem, 2.9vw, 3rem);
       position: relative;
       overflow: hidden;
     }
@@ -211,53 +151,47 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--ink-primary) 0%, var(--teal-primary) 65%, var(--teal-bright) 100%);
+      height: 3px;
+      background: var(--teal-dark);
     }
 
     .slide-card.cover-card {
-      background:
-        radial-gradient(circle at 86% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 12% 92%, rgba(30, 111, 92, 0.10) 0%, transparent 42%),
-        linear-gradient(155deg, #0b1322 0%, #0f172a 58%, #102a29 100%);
-      color: #f8fafc;
-      border-color: rgba(148, 163, 184, 0.18);
+      background: var(--cover-bg);
+      color: var(--cover-text);
+      border-color: var(--cover-border);
     }
 
     .slide-card.cover-card::before {
-      background: linear-gradient(90deg, #10b981 0%, #14b8a6 55%, #38bdf8 100%);
+      background: var(--cover-green);
     }
 
-    /* ===========================================
-       HEADER, KICKER, FOOTER CHROME
-       =========================================== */
     .slide-header {
       display: flex;
       flex-direction: column;
-      gap: clamp(0.18rem, 0.5vh, 0.38rem);
+      gap: clamp(0.18rem, 0.45vh, 0.35rem);
       flex-shrink: 0;
     }
 
     .kicker {
       font-family: var(--font-mono);
-      font-size: clamp(0.58rem, 0.78vw, 0.74rem);
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--teal-primary);
+      color: var(--teal-dark);
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .cover-card .kicker {
-      color: #5eead4;
+      color: var(--cover-green);
     }
 
     .kicker-dot {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
+      border-radius: 2px;
       background: currentColor;
       display: inline-block;
     }
@@ -267,13 +201,14 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
+      color: var(--cover-text);
     }
 
-    h1 .serif-accent {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-style: italic;
-      color: #5eead4;
+    h1 .headline-accent {
+      display: inline-block;
+      margin-top: 0.15em;
+      font-weight: 600;
+      color: var(--cover-accent);
     }
 
     h2 {
@@ -285,7 +220,7 @@
     }
 
     .subtitle {
-      font-size: clamp(0.78rem, 1.15vw, 1.22rem);
+      font-size: clamp(0.78rem, 1.1vw, 1.14rem);
       color: var(--ink-secondary);
       line-height: 1.45;
       max-width: 82ch;
@@ -293,8 +228,8 @@
 
     .cover-card .subtitle {
       color: #cbd5e1;
-      font-size: clamp(0.86rem, 1.28vw, 1.34rem);
-      max-width: 64ch;
+      font-size: clamp(0.84rem, 1.18vw, 1.24rem);
+      max-width: 68ch;
     }
 
     .slide-body {
@@ -304,8 +239,8 @@
       justify-content: center;
       gap: var(--content-gap);
       min-height: 0;
-      margin: clamp(0.5rem, 1.4vh, 1.1rem) 0;
-      overflow: hidden;
+      margin: clamp(0.45rem, 1.2vh, 1rem) 0;
+      overflow-y: auto;
     }
 
     .slide-footer {
@@ -313,20 +248,21 @@
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--border-light);
-      padding-top: clamp(0.45rem, 1vh, 0.75rem);
+      padding-top: clamp(0.45rem, 0.9vh, 0.7rem);
       font-size: var(--small-size);
       color: var(--ink-muted);
       flex-shrink: 0;
     }
 
     .cover-card .slide-footer {
-      border-top-color: rgba(148, 163, 184, 0.18);
-      color: #94a3b8;
+      border-top-color: var(--cover-border);
+      color: var(--cover-muted);
     }
 
     .brand-mark {
+      font-family: var(--font-mono);
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -335,7 +271,7 @@
     }
 
     .cover-card .brand-mark {
-      color: #e2e8f0;
+      color: var(--cover-text);
     }
 
     .brand-badge {
@@ -343,7 +279,11 @@
       width: 9px;
       height: 9px;
       border-radius: 2px;
-      background: var(--teal-primary);
+      background: var(--teal-dark);
+    }
+
+    .cover-card .brand-badge {
+      background: var(--cover-green);
     }
 
     .slide-num {
@@ -353,16 +293,13 @@
       flex-shrink: 0;
     }
 
-    /* ===========================================
-       KEY TAKEAWAY STRIP (SIGNATURE ELEMENT)
-       =========================================== */
     .takeaway-strip {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-left: 4px solid var(--teal-primary);
-      border-radius: 8px;
-      padding: clamp(0.55rem, 1.15vh, 1.05rem) clamp(0.85rem, 1.5vw, 1.45rem);
-      font-size: clamp(0.7rem, 0.96vw, 1.04rem);
+      border-left: 4px solid var(--teal-dark);
+      border-radius: 6px;
+      padding: clamp(0.55rem, 1.1vh, 0.95rem) clamp(0.85rem, 1.4vw, 1.35rem);
+      font-size: clamp(0.72rem, 0.94vw, 1rem);
       line-height: 1.45;
       color: var(--ink-secondary);
       flex-shrink: 0;
@@ -377,84 +314,77 @@
       font-weight: 700;
     }
 
-    /* ===========================================
-       COVER KPI STRIP
-       =========================================== */
     .hero-kpis {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(0.6rem, 1.4vw, 1.2rem);
-      margin-top: clamp(0.8rem, 2vh, 1.6rem);
+      gap: clamp(0.6rem, 1.3vw, 1.15rem);
+      margin-top: clamp(0.6rem, 1.6vh, 1.3rem);
     }
 
     .hero-kpi {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(94, 234, 212, 0.22);
-      border-radius: 12px;
-      padding: clamp(0.75rem, 1.6vh, 1.25rem) clamp(0.85rem, 1.5vw, 1.35rem);
-      backdrop-filter: blur(8px);
+      background: var(--cover-surface);
+      border: 1px solid var(--cover-border);
+      border-radius: 6px;
+      padding: clamp(0.75rem, 1.5vh, 1.2rem) clamp(0.85rem, 1.4vw, 1.3rem);
     }
 
     .hero-kpi-val {
       font-family: var(--font-mono);
-      font-size: clamp(1.35rem, 2.8vw, 2.85rem);
+      font-size: clamp(1.35rem, 2.65vw, 2.65rem);
       font-weight: 700;
-      color: #5eead4;
+      color: var(--cover-green);
       line-height: 1.1;
     }
 
     .hero-kpi-label {
       margin-top: 0.4rem;
-      font-size: clamp(0.7rem, 0.98vw, 1.02rem);
-      color: #e2e8f0;
+      font-size: clamp(0.72rem, 0.96vw, 1rem);
+      color: var(--cover-text);
       font-weight: 600;
     }
 
     .hero-kpi-sub {
-      margin-top: 0.22rem;
-      font-size: clamp(0.62rem, 0.82vw, 0.86rem);
-      color: #94a3b8;
+      margin-top: 0.25rem;
+      font-size: clamp(0.64rem, 0.82vw, 0.86rem);
+      color: var(--cover-muted);
     }
 
-    /* ===========================================
-       TWO-COLUMN COMPARISON CARDS (SLIDE 2)
-       =========================================== */
     .split-two {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(0.8rem, 1.8vw, 1.5rem);
+      gap: clamp(0.75rem, 1.6vw, 1.4rem);
       align-items: stretch;
     }
 
     .panel-box {
-      border-radius: 12px;
-      padding: clamp(0.85rem, 1.8vh, 1.4rem) clamp(0.95rem, 1.8vw, 1.5rem);
+      border-radius: 6px;
+      padding: clamp(0.8rem, 1.6vh, 1.3rem) clamp(0.9rem, 1.6vw, 1.4rem);
       border: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      gap: clamp(0.45rem, 1vh, 0.8rem);
+      gap: clamp(0.45rem, 0.9vh, 0.75rem);
     }
 
     .panel-box.panel-old {
       background: #fff8f8;
-      border-color: #fecaca;
+      border-color: #fca5a5;
     }
 
     .panel-box.panel-new {
       background: var(--teal-soft);
-      border-color: var(--teal-border);
+      border-color: #6ee7b7;
     }
 
     .panel-tag {
       font-family: var(--font-mono);
-      font-size: clamp(0.6rem, 0.78vw, 0.72rem);
+      font-size: clamp(0.62rem, 0.76vw, 0.72rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       display: inline-block;
       width: fit-content;
       padding: 0.22rem 0.55rem;
-      border-radius: 999px;
+      border-radius: 4px;
     }
 
     .panel-old .panel-tag {
@@ -468,7 +398,7 @@
     }
 
     .panel-title {
-      font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+      font-size: clamp(0.95rem, 1.38vw, 1.22rem);
       font-weight: 800;
       color: var(--ink-primary);
     }
@@ -500,19 +430,16 @@
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--teal-primary);
+      color: var(--teal-dark);
       font-weight: 800;
     }
 
-    /* ===========================================
-       VISUAL EVOLUTION FLOW SVG + STEPS (SLIDE 3)
-       =========================================== */
     .flow-svg-wrap {
       width: 100%;
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: clamp(0.5rem, 1.2vh, 1rem) clamp(0.6rem, 1.2vw, 1.1rem);
+      border-radius: 6px;
+      padding: clamp(0.6rem, 1.4vh, 1.15rem) clamp(0.7rem, 1.4vw, 1.2rem);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -521,66 +448,20 @@
     .flow-svg-wrap svg {
       width: 100%;
       height: auto;
-      max-height: min(39vh, 340px);
+      max-height: min(48vh, 430px);
       display: block;
     }
 
     .flow-svg-wrap.tall svg {
-      max-height: min(46vh, 425px);
+      max-height: min(50vh, 460px);
     }
 
-    .flow-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: clamp(0.45rem, 0.9vw, 0.85rem);
-    }
-
-    .step-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-top: 3px solid var(--teal-primary);
-      border-radius: 10px;
-      padding: clamp(0.5rem, 1vh, 0.8rem) clamp(0.55rem, 0.9vw, 0.85rem);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .step-card.step-cycle {
-      background: var(--teal-soft);
-      border-color: var(--teal-border);
-      border-top-color: var(--teal-dark);
-    }
-
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: clamp(0.58rem, 0.72vw, 0.68rem);
-      font-weight: 700;
-      color: var(--teal-primary);
-      letter-spacing: 0.06em;
-    }
-
-    .step-title {
-      font-size: clamp(0.74rem, 0.96vw, 1.02rem);
-      font-weight: 800;
-      color: var(--ink-primary);
-      line-height: 1.2;
-    }
-
-    .step-desc {
-      font-size: clamp(0.64rem, 0.82vw, 0.88rem);
-      color: var(--ink-secondary);
-      line-height: 1.38;
-    }
-
-    /* ===========================================
-       EXECUTIVE TABLES (EXACT MATCH TO REFERENCE)
-       =========================================== */
     .table-wrap {
       width: 100%;
       border: 1px solid var(--border-light);
-      border-radius: 10px;
-      overflow: hidden;
+      border-radius: 6px;
+      overflow-x: auto;
+      overflow-y: auto;
       background: #ffffff;
     }
 
@@ -593,24 +474,24 @@
     table.exec-table th {
       background: var(--ink-primary);
       color: #f8fafc;
-      font-size: clamp(0.68rem, 0.92vw, 0.98rem);
+      font-size: clamp(0.68rem, 0.9vw, 0.96rem);
       font-weight: 700;
       text-align: left;
-      padding: clamp(0.55rem, 1.2vh, 0.95rem) clamp(0.6rem, 1.1vw, 1.15rem);
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: clamp(0.5rem, 1.05vh, 0.85rem) clamp(0.6rem, 1.1vw, 1.1rem);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     table.exec-table th.darwin-col {
-      background: var(--teal-primary);
+      background: var(--teal-dark);
       color: #ffffff;
     }
 
     table.exec-table td {
-      font-size: clamp(0.66rem, 0.9vw, 0.96rem);
+      font-size: clamp(0.68rem, 0.88vw, 0.94rem);
       line-height: 1.38;
-      padding: clamp(0.5rem, 1.1vh, 0.88rem) clamp(0.6rem, 1.1vw, 1.15rem);
+      padding: clamp(0.48rem, 0.98vh, 0.82rem) clamp(0.6rem, 1.1vw, 1.1rem);
       border-top: 1px solid var(--border-light);
-      border-right: 1px solid #f1f5f9;
+      border-right: 1px solid #e2e8f0;
       color: var(--ink-secondary);
       vertical-align: middle;
     }
@@ -618,14 +499,14 @@
     table.exec-table td.dim-col {
       font-weight: 700;
       color: var(--ink-primary);
-      background: #fcfdfe;
+      background: #f8fafc;
     }
 
     table.exec-table td.darwin-col {
       background: var(--teal-soft);
       color: var(--ink-primary);
       font-weight: 600;
-      border-left: 2px solid rgba(30, 111, 92, 0.25);
+      border-left: 2px solid var(--teal-dark);
     }
 
     table.exec-table td .txt-danger {
@@ -653,25 +534,22 @@
       font-weight: 800;
     }
 
-    /* ===========================================
-       SPLIT BAR CHART + CASE PROOF (SLIDE 7)
-       =========================================== */
     .results-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: clamp(0.8rem, 1.8vw, 1.5rem);
+      grid-template-columns: 1.22fr 0.98fr;
+      gap: clamp(0.75rem, 1.6vw, 1.4rem);
       align-items: stretch;
     }
 
     .chart-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: clamp(0.75rem, 1.5vh, 1.2rem) clamp(0.9rem, 1.5vw, 1.3rem);
+      border-radius: 6px;
+      padding: clamp(0.75rem, 1.4vh, 1.15rem) clamp(0.85rem, 1.4vw, 1.25rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(0.45rem, 1vh, 0.85rem);
+      gap: clamp(0.45rem, 0.95vh, 0.8rem);
     }
 
     .bar-group {
@@ -684,18 +562,18 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: clamp(0.7rem, 0.95vw, 1rem);
+      font-size: clamp(0.7rem, 0.92vw, 0.98rem);
       font-weight: 700;
       color: var(--ink-primary);
     }
 
     .bar-delta {
       font-family: var(--font-mono);
-      font-size: clamp(0.64rem, 0.84vw, 0.88rem);
+      font-size: clamp(0.64rem, 0.82vw, 0.86rem);
       color: var(--teal-dark);
       background: #d1fae5;
       padding: 0.12rem 0.5rem;
-      border-radius: 999px;
+      border-radius: 4px;
     }
 
     .bar-delta.neutral {
@@ -705,25 +583,35 @@
 
     .bar-row {
       display: grid;
-      grid-template-columns: 5.5rem 1fr 4.8rem;
+      grid-template-columns: 5.2rem 1fr 4.8rem;
       align-items: center;
       gap: 0.55rem;
-      font-size: clamp(0.62rem, 0.84vw, 0.88rem);
+      font-size: clamp(0.64rem, 0.84vw, 0.88rem);
+    }
+
+    .bar-name-darwin {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .bar-name-rosetta {
+      color: var(--ink-muted);
+      font-weight: 600;
     }
 
     .bar-track {
-      height: clamp(11px, 1.45vh, 17px);
+      height: clamp(11px, 1.4vh, 16px);
       background: #e2e8f0;
-      border-radius: 999px;
+      border-radius: 4px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 999px;
+      border-radius: 4px;
       transform-origin: left center;
       transform: scaleX(0);
-      transition: transform 0.9s var(--ease-out-expo);
+      transition: transform 0.8s var(--ease-out-expo);
     }
 
     .slide.visible .bar-fill {
@@ -731,11 +619,11 @@
     }
 
     .bar-fill.darwin {
-      background: linear-gradient(90deg, var(--teal-primary), var(--teal-bright));
+      background: var(--teal-dark);
     }
 
     .bar-fill.rosetta {
-      background: #64748b;
+      background: var(--ink-muted);
     }
 
     .bar-val {
@@ -744,32 +632,41 @@
       text-align: right;
     }
 
+    .bar-val.darwin {
+      color: var(--teal-dark);
+    }
+
+    .bar-val.rosetta {
+      color: var(--ink-muted);
+    }
+
     .case-card {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: clamp(0.75rem, 1.5vh, 1.25rem) clamp(0.9rem, 1.5vw, 1.35rem);
+      background: var(--cover-bg);
+      color: var(--cover-text);
+      border-radius: 6px;
+      padding: clamp(0.75rem, 1.4vh, 1.2rem) clamp(0.9rem, 1.4vw, 1.3rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(0.45rem, 1vh, 0.8rem);
-      border: 1px solid #1e293b;
+      gap: clamp(0.45rem, 0.9vh, 0.75rem);
+      border: 1px solid var(--cover-border);
     }
 
     .case-badge {
       font-family: var(--font-mono);
-      font-size: clamp(0.58rem, 0.75vw, 0.7rem);
+      font-size: clamp(0.6rem, 0.75vw, 0.72rem);
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #5eead4;
+      letter-spacing: 0.08em;
+      color: var(--cover-green);
       font-weight: 700;
     }
 
     .case-title {
-      font-size: clamp(0.88rem, 1.32vw, 1.32rem);
+      font-size: clamp(0.88rem, 1.26vw, 1.24rem);
       font-weight: 800;
       color: #ffffff;
       line-height: 1.25;
+      margin-top: 0.3rem;
     }
 
     .case-stat-row {
@@ -779,63 +676,61 @@
     }
 
     .case-pill {
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 0.5rem 0.75rem;
-      font-size: clamp(0.64rem, 0.86vw, 0.88rem);
+      font-size: clamp(0.64rem, 0.84vw, 0.86rem);
       line-height: 1.35;
     }
 
     .case-pill.fail {
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fecaca;
     }
 
     .case-pill.pass {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: rgba(22, 91, 76, 0.45);
+      border: 1px solid rgba(110, 231, 183, 0.5);
       color: #ccfbf1;
     }
 
     .case-mini-code {
       font-family: var(--font-mono);
-      font-size: clamp(0.58rem, 0.78vw, 0.82rem);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-      color: #cbd5e1;
+      font-size: clamp(0.6rem, 0.76vw, 0.8rem);
+      background: var(--cover-surface);
+      border: 1px solid var(--cover-border);
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      color: #e2e8f0;
       line-height: 1.45;
       white-space: pre-wrap;
+      overflow-x: auto;
     }
 
-    .case-mini-code .kw { color: #5eead4; font-weight: 600; }
+    .case-mini-code .kw { color: var(--cover-accent); font-weight: 600; }
     .case-mini-code .cm { color: #94a3b8; }
 
-    /* ===========================================
-       CLOSING 3 PILLARS (SLIDE 8)
-       =========================================== */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(0.7rem, 1.5vw, 1.3rem);
+      gap: clamp(0.7rem, 1.4vw, 1.2rem);
     }
 
     .pillar-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-top: 4px solid var(--teal-primary);
-      border-radius: 12px;
-      padding: clamp(0.85rem, 1.8vh, 1.4rem) clamp(0.9rem, 1.5vw, 1.35rem);
+      border-top: 3px solid var(--teal-dark);
+      border-radius: 6px;
+      padding: clamp(0.85rem, 1.7vh, 1.3rem) clamp(0.9rem, 1.4vw, 1.3rem);
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
 
     .pillar-icon {
-      width: clamp(32px, 3vw, 42px);
-      height: clamp(32px, 3vw, 42px);
-      border-radius: 10px;
+      width: clamp(32px, 2.8vw, 40px);
+      height: clamp(32px, 2.8vw, 40px);
+      border-radius: 6px;
       background: var(--teal-tint);
       color: var(--teal-dark);
       display: flex;
@@ -843,11 +738,12 @@
       justify-content: center;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+      border: 1px solid #a7f3d0;
     }
 
     .pillar-title {
-      font-size: clamp(0.9rem, 1.3vw, 1.28rem);
+      font-size: clamp(0.9rem, 1.22vw, 1.2rem);
       font-weight: 800;
       color: var(--ink-primary);
     }
@@ -858,12 +754,15 @@
       line-height: 1.45;
     }
 
-    /* ===========================================
-       ANIMATIONS & REVEALS
-       =========================================== */
+    .scorecard-link {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
       transition:
         opacity var(--duration-normal) var(--ease-out-expo),
         transform var(--duration-normal) var(--ease-out-expo);
@@ -874,132 +773,200 @@
       transform: translateY(0);
     }
 
-    .delay-1 { transition-delay: 0.08s; }
-    .delay-2 { transition-delay: 0.16s; }
-    .delay-3 { transition-delay: 0.24s; }
-    .delay-4 { transition-delay: 0.32s; }
+    .delay-1 { transition-delay: 0.06s; }
+    .delay-2 { transition-delay: 0.12s; }
+    .delay-3 { transition-delay: 0.18s; }
 
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.18); }
-    }
-
-    .svg-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseDot 2.4s ease-in-out infinite;
-    }
-
-    /* ===========================================
-       NAVIGATION UI & LANGUAGE TOGGLE
-       =========================================== */
     .progress-bar {
       position: fixed;
       top: 0;
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--teal-primary), var(--teal-bright));
+      background: var(--teal-dark);
       z-index: 9999;
       transition: width 0.25s ease;
     }
 
     .top-controls {
       position: fixed;
-      top: 8px;
+      top: 10px;
+      left: 16px;
       right: 16px;
       z-index: 9998;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+
+    .top-controls > * {
+      pointer-events: auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--cover-surface);
+      color: var(--cover-text);
+      border: 1px solid #6e7b8f;
+      border-radius: 6px;
+      padding: 0.34rem 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      border-color: #58a6ff;
+      color: #58a6ff;
     }
 
     .lang-toggle {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 999px;
-      padding: 3px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      background: var(--cover-surface);
+      border: 1px solid #6e7b8f;
+      border-radius: 6px;
+      padding: 2px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: #94a3b8;
+      color: #cbd5e1;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.28rem 0.62rem;
-      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .lang-btn.active {
-      background: var(--teal-primary);
+      background: var(--teal-dark);
       color: #ffffff;
     }
 
     .nav-dots {
       position: fixed;
-      right: 14px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 2px;
       z-index: 9997;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 4px;
     }
 
     .nav-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 24px;
+      height: 24px;
       border: none;
-      background: rgba(100, 116, 139, 0.35);
+      background: transparent;
       cursor: pointer;
-      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 0;
+      border-radius: 4px;
     }
 
-    .nav-dot.active {
-      background: var(--teal-primary);
-      transform: scale(1.4);
+    .nav-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--ink-muted);
+      background: transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-dot.active::after {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
     }
 
     .keyboard-hint {
       position: fixed;
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: #64748b;
-      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #ffffff;
       border: 1px solid var(--border-light);
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
       z-index: 9996;
       pointer-events: none;
     }
 
-    /* Language switching helper */
     html[lang="it"] [data-lang="en"] { display: none !important; }
     html[lang="en"] [data-lang="it"] { display: none !important; }
 
-    /* Mobile swipe hint pill & mobile topbar brand (hidden on desktop & print) */
-    .mobile-scroll-hint,
-    .mobile-topbar-brand {
+    .mobile-scroll-hint {
       display: none;
     }
 
-    /* ===========================================
-       MOBILE & IPHONE RESPONSIVE EXPERIENCE
-       Scoped to @media screen so desktop 16:9 and
-       @media print PDF export stay 100% untouched
-       =========================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bar-fill {
+        transform: scaleX(1) !important;
+        transition: none !important;
+      }
+    }
+
+    @media screen and (max-height: 780px) {
+      :root {
+        --slide-padding: clamp(0.75rem, 1.8vw, 1.6rem);
+        --content-gap: clamp(0.4rem, 1vh, 0.85rem);
+        --title-size: clamp(1.3rem, 3.4vw, 2.5rem);
+        --h2-size: clamp(1.05rem, 2vw, 1.65rem);
+        --body-size: clamp(0.72rem, 0.96vw, 0.92rem);
+      }
+      .slide {
+        padding-top: clamp(2.6rem, 4.8vh, 3.2rem);
+      }
+      .slide-card {
+        height: auto;
+        max-height: min(88vh, 880px);
+      }
+      .flow-svg-wrap svg,
+      .flow-svg-wrap.tall svg {
+        max-height: min(40vh, 360px);
+      }
+    }
+
+    @media screen and (max-height: 600px) {
+      :root {
+        --title-size: clamp(1.15rem, 3vw, 2rem);
+        --body-size: clamp(0.68rem, 0.9vw, 0.84rem);
+      }
+      .nav-dots, .keyboard-hint {
+        display: none;
+      }
+    }
+
     @media screen and (max-width: 900px), screen and (max-height: 540px) {
       html {
         scroll-snap-type: none;
@@ -1020,25 +987,13 @@
       .top-controls {
         position: sticky;
         top: 0;
+        left: auto;
         right: auto;
         width: 100%;
         padding: calc(8px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) 8px calc(14px + env(safe-area-inset-left, 0px));
-        background: rgba(243, 246, 248, 0.92);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: var(--bg-subtle);
         border-bottom: 1px solid var(--border-light);
-        justify-content: space-between;
-      }
-
-      .mobile-topbar-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 0.74rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink-primary);
+        pointer-events: auto;
       }
 
       .slide {
@@ -1063,14 +1018,10 @@
         max-width: 100%;
         height: auto;
         max-height: none;
-        overflow: hidden;
-        border-radius: 16px;
-        padding: 20px 18px;
+        overflow: visible;
+        border-radius: 8px;
+        padding: 18px 16px;
         gap: 14px;
-      }
-
-      .slide-card::before {
-        border-radius: 16px 16px 0 0;
       }
 
       .slide-footer {
@@ -1099,28 +1050,15 @@
 
     @media screen and (max-width: 900px) {
       :root {
-        --title-size: 2.05rem;
-        --h2-size: 1.38rem;
-        --h3-size: 1.05rem;
+        --title-size: 1.95rem;
+        --h2-size: 1.35rem;
+        --h3-size: 1.04rem;
         --body-size: 0.92rem;
-        --small-size: 0.76rem;
-      }
-
-      .kicker {
-        font-size: 0.68rem;
-        letter-spacing: 0.09em;
-      }
-
-      h1 {
-        line-height: 1.12;
-      }
-
-      h2 {
-        line-height: 1.2;
+        --small-size: 0.78rem;
       }
 
       .subtitle, .cover-card .subtitle {
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         line-height: 1.5;
         max-width: none;
       }
@@ -1131,39 +1069,14 @@
         margin-top: 12px;
       }
 
-      .hero-kpi {
-        padding: 14px 16px;
-      }
-
-      .hero-kpi-val {
-        font-size: 1.85rem;
-      }
-
-      .hero-kpi-label {
-        font-size: 0.92rem;
-      }
-
-      .hero-kpi-sub {
-        font-size: 0.8rem;
-      }
+      .hero-kpi { padding: 14px 16px; }
+      .hero-kpi-val { font-size: 1.8rem; }
+      .hero-kpi-label { font-size: 0.92rem; }
+      .hero-kpi-sub { font-size: 0.82rem; }
 
       .split-two {
         grid-template-columns: 1fr;
         gap: 12px;
-      }
-
-      .panel-box {
-        padding: 16px;
-        gap: 10px;
-      }
-
-      .panel-title {
-        font-size: 1.08rem;
-      }
-
-      .panel-points li {
-        font-size: 0.9rem;
-        line-height: 1.48;
       }
 
       .mobile-scroll-hint {
@@ -1171,12 +1084,12 @@
         align-items: center;
         gap: 6px;
         font-family: var(--font-mono);
-        font-size: 0.68rem;
+        font-size: 0.7rem;
         font-weight: 600;
         color: var(--teal-dark);
         background: var(--teal-soft);
-        border: 1px solid var(--teal-border);
-        border-radius: 999px;
+        border: 1px solid #6ee7b7;
+        border-radius: 4px;
         padding: 4px 10px;
         width: fit-content;
       }
@@ -1185,7 +1098,7 @@
         display: block;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        padding: 12px !important;
+        padding: 12px;
       }
 
       .flow-svg-wrap svg, .flow-svg-wrap.tall svg {
@@ -1195,45 +1108,15 @@
         height: auto;
       }
 
-      .flow-steps-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .step-card {
-        padding: 13px 14px;
-        gap: 4px;
-      }
-
-      .step-num {
-        font-size: 0.7rem;
-      }
-
-      .step-title {
-        font-size: 0.96rem;
-      }
-
-      .step-desc {
-        font-size: 0.86rem;
-        line-height: 1.45;
-      }
-
-      .table-wrap {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
       table.exec-table {
         table-layout: auto;
-        min-width: 680px;
+        min-width: 660px;
       }
 
       table.exec-table th, table.exec-table td {
         font-size: 0.82rem;
         line-height: 1.4;
         padding: 10px 12px;
-        white-space: normal;
-        word-break: normal;
       }
 
       table.exec-table th:first-child,
@@ -1245,115 +1128,38 @@
         box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
       }
 
-      table.exec-table th:first-child {
-        z-index: 3;
-      }
+      table.exec-table th:first-child { z-index: 3; }
 
       .results-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
       }
 
-      .results-grid > *,
-      .chart-card,
-      .case-card {
-        min-width: 0;
-        max-width: 100%;
-        overflow: hidden;
-      }
-
-      .chart-card {
-        padding: 16px;
-        gap: 14px;
-      }
-
-      .bar-label-row {
-        font-size: 0.84rem;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .bar-delta {
-        font-size: 0.72rem;
-      }
-
       .bar-row {
-        grid-template-columns: 4rem minmax(0, 1fr) 3.7rem;
-        font-size: 0.78rem;
+        grid-template-columns: 4rem minmax(0, 1fr) 3.8rem;
+        font-size: 0.8rem;
         gap: 8px;
       }
 
-      .bar-track {
-        height: 12px;
-      }
-
-      .case-card {
-        padding: 16px;
-        gap: 12px;
-      }
-
-      .case-title {
-        font-size: 1.02rem;
-      }
-
       .case-mini-code {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         padding: 10px 12px;
-        max-width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
         white-space: pre;
       }
 
       .case-stat-row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: 1fr;
         gap: 8px;
-      }
-
-      .case-pill {
-        font-size: 0.76rem;
-        padding: 9px 10px;
       }
 
       .pillars-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-
-      .pillar-card {
-        padding: 16px;
-        gap: 8px;
-      }
-
-      .pillar-title {
-        font-size: 1.02rem;
-      }
-
-      .pillar-desc {
-        font-size: 0.9rem;
-      }
-
-      .takeaway-strip {
-        font-size: 0.86rem;
-        line-height: 1.48;
-        padding: 12px 14px;
-      }
-
-      .slide-footer {
-        padding-top: 10px;
-        font-size: 0.74rem;
-      }
     }
 
-    @media screen and (max-height: 540px) and (min-width: 901px) {
-      .flow-svg-wrap svg, .flow-svg-wrap.tall svg {
-        max-height: none;
-      }
-    }
-
-    /* Print / PDF support */
     @page {
-      size: 1920px 1080px;
+      size: landscape;
       margin: 0;
     }
 
@@ -1362,16 +1168,17 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .progress-bar, .top-controls, .nav-dots, .keyboard-hint { display: none !important; }
+      .progress-bar, .top-controls, .nav-dots, .keyboard-hint, .skip-link { display: none !important; }
       html, body {
-        width: 1920px;
+        width: 100%;
         height: auto;
         scroll-snap-type: none;
         overflow: visible;
       }
       .slide {
-        width: 1920px;
-        height: 1080px;
+        width: 100%;
+        height: 100vh;
+        padding: 0.4in;
         page-break-after: always;
         break-after: page;
         break-inside: avoid;
@@ -1381,830 +1188,795 @@
         break-after: auto;
       }
       .slide-card {
-        width: 1760px;
-        height: 980px;
-        max-width: 1760px;
-        max-height: 980px;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        box-shadow: none;
       }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .bar-fill { transform: scaleX(1) !important; transition: none !important; }
-      .svg-pulse { animation: none !important; opacity: 1 !important; }
     }
   </style>
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
+  <a class="skip-link" href="#main">
+    <span data-lang="en">Skip to slides</span>
+    <span data-lang="it">Vai alle diapositive</span>
+  </a>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
   <div class="top-controls">
-    <span class="mobile-topbar-brand"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
+    <a class="back-link" href="../">&larr; synchopate.github.io</a>
     <div class="lang-toggle" role="group" aria-label="Language">
-      <button class="lang-btn active" id="btnIt" onclick="setLang('it')">IT</button>
-      <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btnIt" type="button" aria-pressed="false" onclick="setLang('it')">IT</button>
+      <button class="lang-btn active" id="btnEn" type="button" aria-pressed="true" onclick="setLang('en')">EN</button>
     </div>
   </div>
 
   <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
-  <div class="keyboard-hint" id="kbHint">← → / Space · Scroll · IT/EN</div>
+  <div class="keyboard-hint" id="kbHint" aria-hidden="true">&larr; &rarr; / Space &middot; Scroll &middot; IT/EN</div>
 
-  <!-- =========================================================
-       SLIDE 1: COVER — SYNCHOPATE DARWIN
-       ========================================================= -->
-  <section class="slide visible">
-    <div class="slide-card cover-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">SYNCHOPATE · AI EVOLUTIVA VERIFICABILE</span>
-          <span data-lang="en">SYNCHOPATE · VERIFIABLE SELF-EVOLUTIONARY AI</span>
-        </span>
-      </div>
-
-      <div class="slide-body">
-        <h1 class="reveal delay-1">
-          Synchopate Darwin<br />
-          <span class="serif-accent" data-lang="it">L'AI che impara sul campo preservando i pesi base.</span>
-          <span class="serif-accent" data-lang="en">AI that learns in the field with frozen base weights.</span>
-        </h1>
-
-        <p class="subtitle reveal delay-2">
-          <span data-lang="it">I modelli tradizionali sono fotografie congelate nel tempo: per insegnare qualcosa di nuovo bisogna riaddestrarli da capo o sovrascrivere centinaia di milioni di parametri. Synchopate Darwin evolve dall'esperienza reale con soli 10.84M parametri additivi (0.041%), conserva intatto il cervello base al 100% e supera numericamente il baseline RL Rosetta quantizzato su OOD-454 verificabile.</span>
-          <span data-lang="en">Traditional AI models are frozen snapshots: teaching new skills demands costly retraining or hundreds of millions of adapter weights. Synchopate Darwin evolves from real-world experience using just 10.84M additive parameters (0.041%), preserves 100% of its frozen 26.4B base brain, and edges out the quantized Rosetta RL baseline on publicly verifiable OOD-454.</span>
-        </p>
-
-        <div class="hero-kpis reveal delay-3">
-          <div class="hero-kpi">
-            <div class="hero-kpi-val">95.59%</div>
-            <div class="hero-kpi-label" data-lang="it">434 / 454 su OOD-454 Retrial</div>
-            <div class="hero-kpi-label" data-lang="en">434 / 454 Verifiable OOD-454</div>
-            <div class="hero-kpi-sub" data-lang="it">+5 vs Rosetta Q5_K_M (429/454, p=0.359) · -20% errori</div>
-            <div class="hero-kpi-sub" data-lang="en">+5 vs Rosetta Q5_K_M (429/454, p=0.359) · -20% errors</div>
-          </div>
-          <div class="hero-kpi">
-            <div class="hero-kpi-val">36 / 36</div>
-            <div class="hero-kpi-label" data-lang="it">Zero drift su General-36 (4 checkpoint)</div>
-            <div class="hero-kpi-label" data-lang="en">Zero Drift on General-36 (4 Checkpoints)</div>
-            <div class="hero-kpi-sub" data-lang="it">100% su 3 cicli di consolidamento · 36/36 × 4</div>
-            <div class="hero-kpi-sub" data-lang="en">100% across 3 consolidation cycles · 36/36 × 4</div>
-          </div>
-          <div class="hero-kpi">
-            <div class="hero-kpi-val">0.041%</div>
-            <div class="hero-kpi-label" data-lang="it">10.84M param. (21.68 MB BF16)</div>
-            <div class="hero-kpi-label" data-lang="en">10.84M Params (21.68 MB BF16)</div>
-            <div class="hero-kpi-sub" data-lang="it">34.2× meno di Rosetta LoRA · base congelata al 100%</div>
-            <div class="hero-kpi-sub" data-lang="en">34.2× fewer than Rosetta LoRA · 100% frozen base</div>
-          </div>
+  <main id="main" tabindex="-1">
+    <section class="slide visible" aria-labelledby="slide-1-title">
+      <div class="slide-card cover-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">SYNCHOPATE &middot; AI CONTINUA VERIFICABILE</span>
+            <span data-lang="en">SYNCHOPATE &middot; VERIFIABLE CONTINUAL AI</span>
+          </span>
         </div>
-      </div>
 
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">01 / 08</span>
-      </div>
-    </div>
-  </section>
+        <div class="slide-body">
+          <h1 id="slide-1-title" class="reveal delay-1">
+            Synchopate Darwin<br />
+            <span class="headline-accent" data-lang="it">Apprendimento continuo sul campo su pesi base congelati.</span>
+            <span class="headline-accent" data-lang="en">Continual post-deployment learning on frozen base weights.</span>
+          </h1>
 
-  <!-- =========================================================
-       SLIDE 2: THE PROBLEM — WHY AI FORGETS
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">IL LIMITE DELL'AI ATTUALE</span>
-          <span data-lang="en">THE PARADIGM BOTTLENECK</span>
-        </span>
-        <h2>
-          <span data-lang="it">Perché l'AI tradizionale dimentica quando impara</span>
-          <span data-lang="en">Why Traditional AI Forgets When It Learns</span>
-        </h2>
-        <p class="subtitle">
-          <span data-lang="it">Un'analogia semplice: riaddestrare un modello tradizionale è come scrivere una nuova lezione cancellando la lavagna precedente. Synchopate Darwin aggiunge un foglio trasparente dedicato senza cancellare nulla.</span>
-          <span data-lang="en">A simple analogy: retraining traditional AI is like overwriting the same whiteboard. Synchopate Darwin grows compact dedicated micro-circuits in protected additive capacity without erasing a single original weight.</span>
-        </p>
-      </div>
+          <p class="subtitle reveal delay-2">
+            <span data-lang="it">I modelli tradizionali sono istantanee statiche: aggiungere competenze richiede costosi riaddestramenti o centinaia di milioni di parametri. Synchopate Darwin evolve dall&rsquo;esperienza verificata con soli 10.84M parametri additivi (0.041%), mantiene congelato al 100% il modello base e supera numericamente il baseline Rosetta quantizzato su OOD-454.</span>
+            <span data-lang="en">Traditional AI models are static snapshots: teaching new skills demands full retraining or hundreds of millions of adapter weights. Synchopate Darwin evolves from verified execution with 10.84M additive parameters (0.041%), keeps the 26.4B (26.07B GGUF) base model 100% frozen, and outperforms quantized Rosetta numerically on verifiable OOD-454.</span>
+          </p>
 
-      <div class="slide-body">
-        <div class="split-two reveal delay-1">
-          <div class="panel-box panel-old">
-            <span class="panel-tag" data-lang="it">AI STATICA TRADIZIONALE</span>
-            <span class="panel-tag" data-lang="en">TRADITIONAL STATIC AI</span>
-            <div class="panel-title" data-lang="it">Sovrascrive il cervello esistente</div>
-            <div class="panel-title" data-lang="en">Overwrites the Existing Brain</div>
-            <ul class="panel-points">
-              <li data-lang="it"><strong>Dimenticanza catastrofica:</strong> modificare i pesi originali per un nuovo dominio degrada le competenze generali già acquisite.</li>
-              <li data-lang="en"><strong>Catastrophic forgetting:</strong> altering original weights for one domain quietly erodes general reasoning and language quality.</li>
-              <li data-lang="it"><strong>Costi e dati enormi:</strong> servono decine di milioni di token, pipeline RL pesanti e cluster GPU da migliaia di dollari.</li>
-              <li data-lang="en"><strong>Massive data & compute:</strong> requires tens of millions of tokens, heavy RL pipelines, and expensive GPU clusters.</li>
-              <li data-lang="it"><strong>Fotografia ferma:</strong> una volta rilasciato in produzione, il modello non evolve più fino al prossimo riaddestramento completo.</li>
-              <li data-lang="en"><strong>Frozen in production:</strong> once shipped, the model stops improving until the next costly full retraining cycle.</li>
-            </ul>
-          </div>
-
-          <div class="panel-box panel-new">
-            <span class="panel-tag" data-lang="it">SYNCHOPATE DARWIN · EVOLUTIVA</span>
-            <span class="panel-tag" data-lang="en">SYNCHOPATE DARWIN · SELF-EVOLVING</span>
-            <div class="panel-title" data-lang="it">Preserva il cervello e fa crescere nuovi neuroni</div>
-            <div class="panel-title" data-lang="en">Preserves the Brain & Grows New Micro-Neurons</div>
-            <ul class="panel-points">
-              <li data-lang="it"><strong>Cervello base congelato al 100%:</strong> nessun peso originale viene riscritto; zero deriva misurata su General-36 (36/36 × 4 checkpoint).</li>
-              <li data-lang="en"><strong>100% frozen base brain:</strong> zero original weights overwritten; zero measured drift on General-36 (36/36 × 4 checkpoints).</li>
-              <li data-lang="it"><strong>Impara provando da solo:</strong> si esercita su una frazione di casi reali, verifica gli errori sul campo e si corregge senza maestri esterni.</li>
-              <li data-lang="en"><strong>Autonomous field practice:</strong> practices on a fraction of clean tasks, verifies against real environments, and fixes its own mistakes.</li>
-              <li data-lang="it"><strong>Crescita compatta e accumulabile:</strong> nuove competenze si consolidano nel sonno come micro-strutture da pochi MB, pronte a crescere nel tempo.</li>
-              <li data-lang="en"><strong>Compact, stackable growth:</strong> new skills consolidate offline like sleep into compact micro-structures that stack over time.</li>
-            </ul>
+          <div class="hero-kpis reveal delay-3">
+            <div class="hero-kpi">
+              <div class="hero-kpi-val">95.59%</div>
+              <div class="hero-kpi-label" data-lang="it">434 / 454 su OOD-454 Retrial</div>
+              <div class="hero-kpi-label" data-lang="en">434 / 454 Verifiable OOD-454</div>
+              <div class="hero-kpi-sub" data-lang="it">+5 vs Rosetta Q5_K_M (429/454, p=0.3593) &middot; -20% errori</div>
+              <div class="hero-kpi-sub" data-lang="en">+5 vs Rosetta Q5_K_M (429/454, p=0.3593) &middot; -20% errors</div>
+            </div>
+            <div class="hero-kpi">
+              <div class="hero-kpi-val">36 / 36</div>
+              <div class="hero-kpi-label" data-lang="it">Zero deriva su General-36 (4 checkpoint)</div>
+              <div class="hero-kpi-label" data-lang="en">Zero Drift on General-36 (4 Checkpoints)</div>
+              <div class="hero-kpi-sub" data-lang="it">100% su 3 cicli di consolidamento &middot; 36/36 &times; 4</div>
+              <div class="hero-kpi-sub" data-lang="en">100% across 3 consolidation cycles &middot; 36/36 &times; 4</div>
+            </div>
+            <div class="hero-kpi">
+              <div class="hero-kpi-val">0.041%</div>
+              <div class="hero-kpi-label" data-lang="it">10.84M param. (21.68 MB BF16)</div>
+              <div class="hero-kpi-label" data-lang="en">10.84M Params (21.68 MB BF16)</div>
+              <div class="hero-kpi-sub" data-lang="it">34.2&times; meno di Rosetta LoRA &middot; base congelata al 100%</div>
+              <div class="hero-kpi-sub" data-lang="en">34.2&times; fewer than Rosetta LoRA &middot; 100% frozen base</div>
+            </div>
           </div>
         </div>
 
-        <div class="takeaway-strip reveal delay-2">
-          <span data-lang="it"><strong>Idea chiave:</strong> l'intelligenza umana non cancella l'italiano quando impara la cardiologia. <span class="hl">Synchopate Darwin porta lo stesso principio nell'AI</span>: protegge ciò che sa già e alloca nuovi micro-neuroni dedicati solo dove serve.</span>
-          <span data-lang="en"><strong>Key Takeaway:</strong> humans do not erase language when learning cardiology. <span class="hl">Synchopate Darwin brings the same principle to AI</span>: freeze existing mastery and allocate compact new micro-neurons exclusively in protected additive capacity.</span>
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">01 / 08</span>
         </div>
       </div>
+    </section>
 
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">02 / 08</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SLIDE 3: VISUAL EVOLUTIONARY FLOW (PUBLIC-FRIENDLY!)
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">COME IMPARA IL NOSTRO MODELLO</span>
-          <span data-lang="en">HOW OUR MODEL EVOLVES</span>
-        </span>
-        <h2>
-          <span data-lang="it">Il Ciclo Evolutivo di Darwin: Veglia, Sonno, Crescita, Potatura</span>
-          <span data-lang="en">The Darwin Evolutionary Loop: Practice, Sleep, Growth, Pruning</span>
-        </h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="mobile-scroll-hint">
-          <span data-lang="it">↔ Scorri lateralmente lo schema</span>
-          <span data-lang="en">↔ Swipe diagram horizontally</span>
-        </div>
-        <!-- Custom Clean Architectural SVG Diagram (Zero Proprietary Formulas!) -->
-        <div class="flow-svg-wrap reveal delay-1">
-          <svg viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synchopate Darwin evolutionary cycle">
-            <defs>
-              <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#1e6f5c" />
-                <stop offset="100%" stop-color="#0d9488" />
-              </linearGradient>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e6f5c" />
-              </marker>
-              <marker id="arrowReturn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
-              </marker>
-            </defs>
-
-            <!-- Phase banners -->
-            <rect x="20" y="10" width="420" height="24" rx="12" fill="#e2e8f0" />
-            <text data-lang="it" x="230" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">FASE DI VEGLIA · WAKE (ESPERIENZA SUL CAMPO)</text>
-            <text data-lang="en" x="230" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">WAKE PHASE · REAL-WORLD FIELD EXPERIENCE</text>
-
-            <rect x="460" y="10" width="640" height="24" rx="12" fill="#d1fae5" />
-            <text data-lang="it" x="780" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">FASE DI SONNO OFFLINE · SLEEP (CONSOLIDAMENTO NEURALE)</text>
-            <text data-lang="en" x="780" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">OFFLINE SLEEP PHASE · NEURAL CONSOLIDATION</text>
-
-            <!-- Node 1: Practice -->
-            <rect x="20" y="54" width="192" height="114" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
-            <circle cx="48" cy="80" r="13" fill="#0f172a" />
-            <text x="48" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">1</text>
-            <text data-lang="it" x="70" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Esplorazione</text>
-            <text data-lang="en" x="70" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Field Practice</text>
-            <text data-lang="it" x="36" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">Affronta casi reali</text>
-            <text data-lang="en" x="36" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">Solves real tasks</text>
-            <text data-lang="it" x="36" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">e verifica i risultati</text>
-            <text data-lang="en" x="36" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">&amp; verifies live outputs</text>
-            <text data-lang="it" x="36" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1e6f5c">Zero modelli esterni</text>
-            <text data-lang="en" x="36" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1e6f5c">Zero external teacher</text>
-
-            <!-- Arrow 1->2 -->
-            <line x1="212" y1="111" x2="244" y2="111" stroke="#1e6f5c" stroke-width="2.2" marker-end="url(#arrow)" />
-
-            <!-- Node 2: Self-Correction & Memory -->
-            <rect x="248" y="54" width="192" height="114" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
-            <circle cx="276" cy="80" r="13" fill="#0f172a" />
-            <text x="276" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">2</text>
-            <text data-lang="it" x="298" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Auto-Correzione</text>
-            <text data-lang="en" x="298" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Self-Correction</text>
-            <text data-lang="it" x="264" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">Sbaglia, testa in sandbox,</text>
-            <text data-lang="en" x="264" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">Tests failures in sandbox,</text>
-            <text data-lang="it" x="264" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">trova la soluzione valida</text>
-            <text data-lang="en" x="264" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">discovers verified fixes</text>
-            <text data-lang="it" x="264" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1e6f5c">Estrae principi e regole</text>
-            <text data-lang="en" x="264" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1e6f5c">Distills general rules</text>
-
-            <!-- Arrow 2->3 -->
-            <line x1="440" y1="111" x2="472" y2="111" stroke="#1e6f5c" stroke-width="2.2" marker-end="url(#arrow)" />
-
-            <!-- Node 3: Protected Capacity Allocation -->
-            <rect x="476" y="54" width="192" height="114" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" />
-            <circle cx="504" cy="80" r="13" fill="#1e6f5c" />
-            <text x="504" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">3</text>
-            <text data-lang="it" x="526" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Spazio Protetto</text>
-            <text data-lang="en" x="526" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Protected Space</text>
-            <text data-lang="it" x="492" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Isola capacità dedicata</text>
-            <text data-lang="en" x="492" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Allocates isolated capacity</text>
-            <text data-lang="it" x="492" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">dove la cultura generale</text>
-            <text data-lang="en" x="492" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">where existing mastery</text>
-            <text data-lang="it" x="492" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">resta 100% intatta</text>
-            <text data-lang="en" x="492" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">stays 100% intact</text>
-
-            <!-- Arrow 3->4 -->
-            <line x1="668" y1="111" x2="700" y2="111" stroke="#1e6f5c" stroke-width="2.2" marker-end="url(#arrow)" />
-
-            <!-- Node 4: Neurogenesis & Sleep -->
-            <rect x="704" y="54" width="192" height="114" rx="14" fill="#ecfdf5" stroke="#1e6f5c" stroke-width="2.2" />
-            <circle cx="732" cy="80" r="13" fill="#1e6f5c" />
-            <text x="732" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">4</text>
-            <text data-lang="it" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sonno &amp; Crescita</text>
-            <text data-lang="en" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sleep &amp; Growth</text>
-            <text data-lang="it" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Nascono micro-neuroni</text>
-            <text data-lang="en" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Grows micro-neurons</text>
-            <text data-lang="it" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">integrati nel cervello</text>
-            <text data-lang="en" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">natively across depth</text>
-            <circle cx="881" cy="145" r="4.5" fill="#0d9488" class="svg-pulse" />
-            <text data-lang="it" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Cervello base congelato</text>
-            <text data-lang="en" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Base weights 100% frozen</text>
-
-            <!-- Arrow 4->5 -->
-            <line x1="896" y1="111" x2="924" y2="111" stroke="#1e6f5c" stroke-width="2.2" marker-end="url(#arrow)" />
-
-            <!-- Node 5: Pruning & Certification -->
-            <rect x="928" y="54" width="172" height="114" rx="14" fill="url(#tealGrad)" />
-            <circle cx="954" cy="80" r="13" fill="#ffffff" />
-            <text x="954" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#165b4c">5</text>
-            <text data-lang="it" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Potatura</text>
-            <text data-lang="en" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Pruning</text>
-            <text data-lang="it" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Rimuove il superfluo,</text>
-            <text data-lang="en" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Prunes excess neurons,</text>
-            <text data-lang="it" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifica zero drift</text>
-            <text data-lang="en" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifies zero drift</text>
-            <text data-lang="it" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Pronto a rievolvere</text>
-            <text data-lang="en" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Ready for next cycle</text>
-
-            <!-- Continuous Return Loop Arrow -->
-            <path d="M 1014 168 L 1014 218 Q 1014 230 1002 230 L 128 230 Q 116 230 116 218 L 116 174" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrowReturn)" />
-            <rect x="355" y="216" width="410" height="24" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4" />
-            <text data-lang="it" x="560" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#165b4c">CICLO CONTINUO · OGNI GENERAZIONE PARTE PIÙ FORTE</text>
-            <text data-lang="en" x="560" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#165b4c">LIFELONG LOOP · EVERY GENERATION WAKES UP STRONGER</text>
-          </svg>
+    <section class="slide" aria-labelledby="slide-2-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">IL LIMITE DELL&rsquo;AI STATICA</span>
+            <span data-lang="en">THE PARADIGM BOTTLENECK</span>
+          </span>
+          <h2 id="slide-2-title">
+            <span data-lang="it">Perché l&rsquo;AI tradizionale dimentica quando impara</span>
+            <span data-lang="en">Why Traditional AI Forgets When It Learns</span>
+          </h2>
+          <p class="subtitle">
+            <span data-lang="it">Una separazione netta: riaddestrare l&rsquo;AI tradizionale sovrascrive i pesi condivisi, mentre Synchopate Darwin blocca il modello base e isola le nuove competenze in capacità additiva compatta.</span>
+            <span data-lang="en">A clean separation: retraining traditional AI overwrites shared weights, while Synchopate Darwin locks the base model and isolates new domain expertise in compact additive capacity.</span>
+          </p>
         </div>
 
-        <div class="flow-steps-grid reveal delay-2">
-          <div class="step-card">
-            <span class="step-num">STEP 01</span>
-            <div class="step-title" data-lang="it">Pratica sul campo</div>
-            <div class="step-title" data-lang="en">Real-World Practice</div>
-            <p class="step-desc" data-lang="it">Si esercita su una piccola frazione di compiti reali mai visti in esame, verificati sull'ambiente reale.</p>
-            <p class="step-desc" data-lang="en">Practices on a small slice of clean real-world tasks verified directly against real execution tools.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 02</span>
-            <div class="step-title" data-lang="it">Memoria strutturata</div>
-            <div class="step-title" data-lang="en">Structured Memory</div>
-            <p class="step-desc" data-lang="it">Non copia a memoria: distilla errori corretti, procedure, analogie e principi generali riutilizzabili.</p>
-            <p class="step-desc" data-lang="en">No rote memorization: distills verified corrections, procedures, analogies, and general principles.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 03</span>
-            <div class="step-title" data-lang="it">Capacità isolata e protetta</div>
-            <div class="step-title" data-lang="en">Protected Additive Space</div>
-            <p class="step-desc" data-lang="it">Alloca nuova capacità separata così che le competenze pre-esistenti non vengano mai alterate.</p>
-            <p class="step-desc" data-lang="en">Allocates isolated additive capacity so pre-existing general capabilities remain completely untouched.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 04</span>
-            <div class="step-title" data-lang="it">Sonno di consolidamento</div>
-            <div class="step-title" data-lang="en">Offline Sleep Cycle</div>
-            <p class="step-desc" data-lang="it">Digerisce le esperienze in micro-neuroni collegati in profondità dentro la rete, senza toccare i pesi base.</p>
-            <p class="step-desc" data-lang="en">Digests experience into deep micro-neurons embedded across the network with 100% frozen base weights.</p>
-          </div>
-          <div class="step-card step-cycle">
-            <span class="step-num">STEP 05</span>
-            <div class="step-title" data-lang="it">Potatura e verifica</div>
-            <div class="step-title" data-lang="en">Prune &amp; Verify</div>
-            <p class="step-desc" data-lang="it">Pota il superfluo, verifica zero interferenze su General-36 e promuove la nuova versione solo se supera i gate.</p>
-            <p class="step-desc" data-lang="en">Prunes excess capacity, verifies zero interference on General-36, and promotes the evolved brain only after passing gates.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">03 / 08</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SLIDE 4: INSIDE THE BRAIN — ZERO FORGETTING ANATOMY
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">DENTRO IL CERVELLO EVOLUTO</span>
-          <span data-lang="en">INSIDE THE EVOLVED ARCHITECTURE</span>
-        </span>
-        <h2>
-          <span data-lang="it">Come coesistono cultura generale e nuove super-competenze</span>
-          <span data-lang="en">How General Intelligence and New Specialist Mastery Coexist</span>
-        </h2>
-        <p class="subtitle">
-          <span data-lang="it">Nessun router esterno fragile, nessun prompt truccato: i nuovi micro-neuroni vivono nativamente dentro lo stesso file del modello e si accendono solo quando riconoscono il nuovo dominio.</span>
-          <span data-lang="en">No brittle external routers, no prompt hacks: new micro-neurons live natively inside the single model file and wake up only when the specialized domain appears.</span>
-        </p>
-      </div>
-
-      <div class="slide-body">
-        <div class="mobile-scroll-hint">
-          <span data-lang="it">↔ Scorri lateralmente lo schema</span>
-          <span data-lang="en">↔ Swipe diagram horizontally</span>
-        </div>
-        <div class="flow-svg-wrap tall reveal delay-1" style="padding: clamp(0.7rem, 1.5vh, 1.3rem);">
-          <svg viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-path brain diagram">
-            <defs>
-              <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-              </marker>
-              <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e6f5c" />
-              </marker>
-            </defs>
-
-            <!-- PATH A: GENERAL CULTURE -->
-            <rect x="16" y="14" width="1068" height="134" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6" />
-            <text data-lang="it" x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">SCENARIO A · COMPITO GENERICO (LINGUA, CULTURA, RAGIONAMENTO GENERALE)</text>
-            <text data-lang="en" x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">SCENARIO A · GENERAL TASK (LANGUAGE, KNOWLEDGE, EVERYDAY REASONING)</text>
-
-            <rect x="36" y="54" width="190" height="74" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
-            <text data-lang="it" x="131" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Domanda Generica</text>
-            <text data-lang="en" x="131" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">General Query</text>
-            <text data-lang="it" x="131" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#64748b">Storia, logica, coding base</text>
-            <text data-lang="en" x="131" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#64748b">QA, logic, standard coding</text>
-
-            <line x1="226" y1="80" x2="294" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrGray)" />
-            <line x1="226" y1="106" x2="294" y2="114" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
-
-            <!-- Base Brain A -->
-            <rect x="300" y="52" width="440" height="38" rx="8" fill="#0f172a" />
-            <text data-lang="it" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Cervello Base Congelato (100% Intatto · Tutti i Layer)</text>
-            <text data-lang="en" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Brain (100% Intact · Full Depth)</text>
-
-            <!-- Dedicated additive capacity A (OFF) -->
-            <rect x="300" y="98" width="440" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="1.5" />
-            <text data-lang="it" x="520" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#94a3b8">Micro-Neuroni Dedicati: INATTIVI SU GENERAL-36 (36/36 × 4)</text>
-            <text data-lang="en" x="520" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#94a3b8">Dedicated Micro-Neurons: INACTIVE ON GENERAL-36 (36/36 × 4)</text>
-
-            <line x1="740" y1="71" x2="824" y2="88" stroke="#475569" stroke-width="2.2" marker-end="url(#arrGray)" />
-            <line x1="740" y1="115" x2="788" y2="115" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
-            <text x="798" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#94a3b8">×</text>
-
-            <rect x="832" y="54" width="232" height="74" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8" />
-            <text data-lang="it" x="948" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Output 100% Intatto</text>
-            <text data-lang="en" x="948" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">100% Intact Output</text>
-            <text data-lang="it" x="948" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#165b4c">36 / 36 Cultura Generale</text>
-            <text data-lang="en" x="948" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#165b4c">36 / 36 General Culture</text>
-
-            <!-- PATH B: LEARNED SPECIALIST DOMAIN -->
-            <rect x="16" y="166" width="1068" height="140" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" />
-            <text data-lang="it" x="36" y="190" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">SCENARIO B · DOMINIO APPRESO (ES. REVERSE ENGINEERING BINARIO AVANZATO)</text>
-            <text data-lang="en" x="36" y="190" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">SCENARIO B · LEARNED SPECIALIST DOMAIN (E.G. BINARY REVERSE ENGINEERING)</text>
-
-            <rect x="36" y="206" width="190" height="78" rx="10" fill="#ffffff" stroke="#1e6f5c" stroke-width="1.8" />
-            <text data-lang="it" x="131" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Sfida Specialistica</text>
-            <text data-lang="en" x="131" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Specialist Task</text>
-            <text data-lang="it" x="131" y="260" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">Binari x86_64, ARM64, CVE</text>
-            <text data-lang="en" x="131" y="260" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">x86_64, ARM64, Real CVEs</text>
-
-            <line x1="226" y1="230" x2="294" y2="226" stroke="#0f172a" stroke-width="2" marker-end="url(#arrGray)" />
-            <line x1="226" y1="262" x2="294" y2="268" stroke="#1e6f5c" stroke-width="2.4" marker-end="url(#arrTeal)" />
-
-            <!-- Base Brain B -->
-            <rect x="300" y="204" width="440" height="38" rx="8" fill="#0f172a" />
-            <text data-lang="it" x="520" y="228" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Cervello Base Congelato (Ragionamento &amp; Struttura)</text>
-            <text data-lang="en" x="520" y="228" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Brain (Core Reasoning &amp; Structure)</text>
-
-            <!-- Active pervasive micro-connections -->
-            <line x1="380" y1="252" x2="380" y2="242" stroke="#10b981" stroke-width="2.4" />
-            <line x1="470" y1="252" x2="470" y2="242" stroke="#10b981" stroke-width="2.4" />
-            <line x1="560" y1="252" x2="560" y2="242" stroke="#10b981" stroke-width="2.4" />
-            <line x1="650" y1="252" x2="650" y2="242" stroke="#10b981" stroke-width="2.4" />
-
-            <!-- Dedicated additive capacity B (ACTIVE) -->
-            <rect x="300" y="252" width="440" height="36" rx="8" fill="#1e6f5c" />
-            <circle cx="320" cy="270" r="4.5" fill="#5eead4" class="svg-pulse" />
-            <text data-lang="it" x="530" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Micro-Neuroni Dedicati: ATTIVI SU TUTTA LA PROFONDITÀ</text>
-            <text data-lang="en" x="530" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Dedicated Micro-Neurons: ACTIVE ACROSS FULL DEPTH</text>
-
-            <line x1="740" y1="224" x2="824" y2="240" stroke="#0f172a" stroke-width="2" marker-end="url(#arrGray)" />
-            <line x1="740" y1="270" x2="824" y2="254" stroke="#1e6f5c" stroke-width="2.8" marker-end="url(#arrTeal)" />
-
-            <rect x="832" y="206" width="232" height="78" rx="10" fill="#165b4c" />
-            <text data-lang="it" x="948" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Output Evoluto</text>
-            <text data-lang="en" x="948" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Evolved Output</text>
-            <text data-lang="it" x="948" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">95.59% · +5 vs Rosetta</text>
-            <text data-lang="en" x="948" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">95.59% · +5 vs Rosetta</text>
-          </svg>
-        </div>
-
-        <div class="takeaway-strip reveal delay-2">
-          <span data-lang="it"><strong>Perché funziona davvero:</strong> intervenire lungo tutta la profondità del ragionamento interno (e non solo sull'ultimo strato in uscita) permette ai micro-neuroni dedicati di <span class="hl">guidare la strategia di soluzione</span> mantenendo i pesi originali bloccati al 100%.</span>
-          <span data-lang="en"><strong>Why it works:</strong> integrating compact micro-neurons across the entire reasoning depth rather than patching only the final output lets Darwin <span class="hl">elevate deep problem-solving strategy</span> while keeping 100% of original weights locked.</span>
-        </div>
-      </div>
-
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">04 / 08</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SLIDE 5: TECHNIQUES COMPARISON TABLE (MATCHING SLIDE 1!)
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">CAMBIO DI PARADIGMA ENTERPRISE</span>
-          <span data-lang="en">ENTERPRISE AI PARADIGM SHIFT</span>
-        </span>
-        <h2>
-          <span data-lang="it">Tecniche di Adattamento AI a Confronto vs. Synchopate Darwin</span>
-          <span data-lang="en">Traditional AI Adaptation vs. Synchopate Darwin</span>
-        </h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="mobile-scroll-hint">
-          <span data-lang="it">↔ Scorri la tabella per confrontare</span>
-          <span data-lang="en">↔ Swipe table horizontally to compare</span>
-        </div>
-        <div class="table-wrap reveal delay-1">
-          <table class="exec-table">
-            <thead>
-              <tr>
-                <th style="width: 15%;"><span data-lang="it">Dimensione</span><span data-lang="en">Dimension</span></th>
-                <th style="width: 20%;">Full Fine-Tuning</th>
-                <th style="width: 20%;">RL / GRPO</th>
-                <th style="width: 18%;">PEFT / LoRA</th>
-                <th style="width: 27%;" class="darwin-col"><span data-lang="it">Synchopate Darwin (AI Evolutiva)</span><span data-lang="en">Synchopate Darwin (Self-Evolutionary AI)</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Meccanismo</span><span data-lang="en">Mechanism</span></td>
-                <td><span data-lang="it">Sovrascrive tutti i pesi del modello</span><span data-lang="en">Overwrites all model weights</span></td>
-                <td><span data-lang="it">Rollout RL (full-weight o LoRA estesa)</span><span data-lang="en">RL rollouts (full-weight or broad LoRA)</span></td>
-                <td><span data-lang="it">Matrici statiche a basso rango esterne</span><span data-lang="en">Static low-rank adapter matrices</span></td>
-                <td class="darwin-col"><span data-lang="it">Capacità additiva protetta + crescita e potatura pervasiva</span><span data-lang="en">Protected additive capacity + pervasive micro-growth &amp; pruning</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Ciclo Operativo</span><span data-lang="en">Operating Cycle</span></td>
-                <td><span data-lang="it">Una tantum (batch offline)</span><span data-lang="en">One-off offline batch</span></td>
-                <td><span data-lang="it">Una tantum (pipeline RL pesante)</span><span data-lang="en">One-off heavy RL pipeline</span></td>
-                <td><span data-lang="it">Semi-statico per singolo task</span><span data-lang="en">Semi-static per isolated task</span></td>
-                <td class="darwin-col"><span data-lang="it">Apprendimento continuo a cicli di veglia e sonno</span><span data-lang="en">Continuous lifelong wake-and-sleep evolution</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Dimenticanza</span><span data-lang="en">Forgetting</span></td>
-                <td><span class="txt-danger" data-lang="it">Perdita critica sui compiti generali</span><span class="txt-danger" data-lang="en">Critical loss on general tasks</span></td>
-                <td><span class="txt-amber" data-lang="it">Medio-alta (deriva cumulativa)</span><span class="txt-amber" data-lang="en">Medium-high cumulative drift</span></td>
-                <td><span data-lang="it">Interferenza quando si fondono più adattatori</span><span data-lang="en">Interference across adapter merges</span></td>
-                <td class="darwin-col"><span class="txt-teal" data-lang="it">Zero deriva misurata su General-36 (36/36 × 4 checkpoint)</span><span class="txt-teal" data-lang="en">Zero measured drift on General-36 (36/36 × 4 checkpoints)</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Dati Richiesti</span><span data-lang="en">Data Required</span></td>
-                <td><span data-lang="it">Milioni di esempi curati</span><span data-lang="en">Millions of curated samples</span></td>
-                <td><span data-lang="it">Intero dataset + decine di milioni di token</span><span data-lang="en">Full dataset &amp; tens of millions of tokens</span></td>
-                <td><span data-lang="it">Migliaia di esempi etichettati</span><span data-lang="en">Thousands of labeled samples</span></td>
-                <td class="darwin-col"><span data-lang="it">Frazione ridotta di casi puliti, auto-verificati, zero maestri esterni</span><span data-lang="en">Small clean slice, self-verified in field, zero external teacher</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Impronta &amp; Costo</span><span data-lang="en">Cost &amp; Footprint</span></td>
-                <td><span data-lang="it">Cluster GPU · scala centinaia di k$ / M$</span><span data-lang="en">GPU clusters · $100k–$M scale</span></td>
-                <td><span data-lang="it">Cluster GPU · decine/centinaia di k$</span><span data-lang="en">GPU clusters · tens to hundreds of $k</span></td>
-                <td><span data-lang="it">Singola GPU · scala male su molti domini</span><span data-lang="en">Single GPU · poor multi-domain scaling</span></td>
-                <td class="darwin-col"><span data-lang="it">Decine di dollari di consolidamento · solo 0.041% (21.68 MB)</span><span data-lang="en">Tens of dollars consolidation · 0.041% additive delta (21.68 MB)</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Componibilità</span><span data-lang="en">Composability</span></td>
-                <td><span data-lang="it">Riaddestramento completo da zero</span><span data-lang="en">Full retraining from scratch</span></td>
-                <td><span data-lang="it">Riscrive centinaia di MB ogni ciclo</span><span data-lang="en">Rewrites hundreds of MBs each run</span></td>
-                <td><span data-lang="it">Adattatori frammentati e separati</span><span data-lang="en">Fragmented separate adapters</span></td>
-                <td class="darwin-col"><span data-lang="it">Competenze cumulabili nativamente nel tempo sullo stesso modello</span><span data-lang="en">Stackable native skills accumulated inside one unified model</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="takeaway-strip reveal delay-2">
-          <span data-lang="it"><strong>Impatto strategico:</strong> Synchopate Darwin trasforma il modello AI da <span class="hl">software statico che invecchia</span> a <span class="hl">asset vivo che accumula valore</span> ad ogni ciclo operativo, con costi di aggiornamento di ordini di grandezza inferiori.</span>
-          <span data-lang="en"><strong>Strategic Impact:</strong> Synchopate Darwin transforms AI from a <span class="hl">depreciating static snapshot</span> into a <span class="hl">compounding living asset</span> that accumulates verified expertise at a fraction of traditional RL cost.</span>
-        </div>
-      </div>
-
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">05 / 08</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SLIDE 6: CERTIFIED HEAD-TO-HEAD — DARWIN VS ROSETTA
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">SCORECARD PUBBLICA VERIFICABILE OOD-454 · 454 BINARI MAI VISTI · HARNESS IDENTICO</span>
-          <span data-lang="en">PUBLICLY AUDITABLE OOD-454 SCORECARD · 454 UNSEEN BINARIES · IDENTICAL HARNESS</span>
-        </span>
-        <h2>
-          <span data-lang="it">Testa a Testa Verificabile: Synchopate Darwin vs. Rosetta</span>
-          <span data-lang="en">Auditable Head-to-Head: Synchopate Darwin vs. Rosetta</span>
-        </h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="mobile-scroll-hint">
-          <span data-lang="it">↔ Scorri la tabella per confrontare</span>
-          <span data-lang="en">↔ Swipe table horizontally to compare</span>
-        </div>
-        <div class="table-wrap reveal delay-1">
-          <table class="exec-table">
-            <thead>
-              <tr>
-                <th style="width: 24%;"><span data-lang="it">Metrica Verificabile</span><span data-lang="en">Auditable Metric</span></th>
-                <th style="width: 22%;"><span data-lang="it">Modello Base (Monza)</span><span data-lang="en">Base Backbone (Monza)</span></th>
-                <th style="width: 25%;">Rosetta (Rank-32 LoRA RL)</th>
-                <th style="width: 29%;" class="darwin-col">Synchopate Darwin v7.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Approccio &amp; Delta Parametri</span><span data-lang="en">Method &amp; Param Delta</span></td>
-                <td><span data-lang="it">Base congelata (0 param.)</span><span data-lang="en">Frozen base (0 delta)</span></td>
-                <td><span data-lang="it">LoRA rank-32 (371.1M · 1.41% · 1.48 GB FP32 · Chandelkar 2026)</span><span data-lang="en">Rank-32 LoRA (371.1M · 1.41% · 1.48 GB FP32 · Chandelkar 2026)</span></td>
-                <td class="darwin-col"><span data-lang="it">Base congelata + 10.84M (0.041% · 21.68 MB) · 34.2× meno di Rosetta</span><span data-lang="en">Frozen base + 10.84M (0.041% · 21.68 MB) · 34.2× fewer than Rosetta</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Dati di Addestramento</span><span data-lang="en">Training Data Scope</span></td>
-                <td><span data-lang="it">Pre-training standard</span><span data-lang="en">Standard pre-training</span></td>
-                <td><span data-lang="it">5.908 task · RL 4 stadi (incl. teacher Stage 2)</span><span data-lang="en">5,908 tasks · 4-stage RL (incl. teacher Stage 2)</span></td>
-                <td class="darwin-col"><span data-lang="it">952 task puliti (~6× meno) · zero stadio teacher</span><span data-lang="en">952 clean tasks (~6× smaller) · zero teacher stage</span></td>
-              </tr>
-              <tr class="highlight-row">
-                <td class="dim-col"><span data-lang="it">OOD-454 Retrial (2-Turn) &amp; Errori</span><span data-lang="en">OOD-454 Retrial (2-Turn) &amp; Errors</span></td>
-                <td>425 / 454 (93.61%) · 29 err</td>
-                <td>429 / 454 (94.49%) · 25 err</td>
-                <td class="darwin-col"><span class="txt-teal">434 / 454 (95.59%) · 20 err (-20%) · p=0.359 vs Ros. · p=0.078 vs Base</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Single-Shot Pass 1</span><span data-lang="en">Single-Shot Pass 1</span></td>
-                <td>384 / 454 (84.58%)</td>
-                <td><strong>397 / 454 (87.44%)</strong></td>
-                <td class="darwin-col">383 / 454 (84.36%) · p=0.098 vs Rosetta (390 in streaming)</td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">Auto-Riparazione Cieca</span><span data-lang="en">Blind Self-Repair Rate</span></td>
-                <td><span data-lang="it">42 / 70 (60.00%) · 1 perso</span><span data-lang="en">42 / 70 (60.00%) · 1 regressed</span></td>
-                <td><span data-lang="it">36 / 57 (63.16%) · 4 persi</span><span data-lang="en">36 / 57 (63.16%) · 4 regressed</span></td>
-                <td class="darwin-col"><span class="txt-teal" data-lang="it">51 / 71 (71.83%) · 0 task validi persi</span><span class="txt-teal" data-lang="en">51 / 71 (71.83%) · 0 valid tasks regressed</span></td>
-              </tr>
-              <tr>
-                <td class="dim-col"><span data-lang="it">General-36 &amp; Programmi Unici</span><span data-lang="en">General-36 &amp; Unique Programs</span></td>
-                <td>36/36 · 192 / 219</td>
-                <td>36/36 · 196 / 219</td>
-                <td class="darwin-col"><span class="txt-teal">36/36 (100%) · 200 / 219 (91.32%)</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="takeaway-strip reveal delay-2">
-          <span data-lang="it"><strong>Trasparenza di parità:</strong> test su harness quantizzato GGUF identico (<code>Monza-RS-v3-Ultimate</code> + Darwin BF16 vs <code>rosetta-baseline-q5km</code>, 2-turn CEGAR, greedy T=0; Rosetta arXiv:2612.12500 riporta 95.59% non quantizzato a 3-turn). Su Pass 1 guida Rosetta (397 vs 383); su Retrial <span class="hl">Darwin v7.1 raggiunge parità statistica / +5 task (434 vs 429, p=0.359)</span> con <strong>34.2× meno parametri</strong> della LoRA di Rosetta (~2.434× vs RL full-weight) e 0 regressioni.</span>
-          <span data-lang="en"><strong>Parity Disclosure:</strong> matched quantized GGUF harness (<code>Monza-RS-v3-Ultimate</code> + Darwin BF16 vs <code>rosetta-baseline-q5km</code>, 2-turn CEGAR, greedy T=0; Rosetta arXiv:2612.12500 reports 95.59% unquantized at 3-turn repair). Rosetta leads Pass 1 (397 vs 383); on Retrial <span class="hl">Darwin v7.1 reaches statistical parity / +5 numerical lead (434 vs 429, p=0.359)</span> at <strong>34.2× fewer trainable params</strong> than Rosetta LoRA (~2,434× vs full-weight RL) with zero Turn-0 regressions.</span>
-        </div>
-      </div>
-
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">06 / 08</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SLIDE 7: SPLIT-BY-SPLIT VICTORY & REAL-WORLD PROOF
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">DETTAGLIO DEI 4 SPLIT OOD-454 &amp; PROVA REALE SUL CAMPO</span>
-          <span data-lang="en">4-SPLIT OOD-454 BREAKDOWN &amp; REAL-WORLD PROOF</span>
-        </span>
-        <h2>
-          <span data-lang="it">100% Perfetto su Crash Parity e Leadership su ARM64 Cross-ISA</span>
-          <span data-lang="en">Perfect 100% on Crash Parity &amp; Leadership on ARM64 Cross-ISA</span>
-        </h2>
-      </div>
-
-      <div class="slide-body">
-        <div class="results-grid reveal delay-1">
-          <!-- Left: Animated 4-split bar chart -->
-          <div class="chart-card">
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span>crash_parity · 60 <span data-lang="it">binari vulnerabili</span><span data-lang="en">vulnerable binaries</span></span>
-                <span class="bar-delta">+5.00% vs Rosetta</span>
-              </div>
-              <div class="bar-row">
-                <strong style="color: var(--teal-dark);">Darwin</strong>
-                <div class="bar-track"><div class="bar-fill darwin" style="width: 100%;"></div></div>
-                <span class="bar-val" style="color: var(--teal-dark);">100.0%</span>
-              </div>
-              <div class="bar-row">
-                <span style="color: var(--ink-muted);">Rosetta</span>
-                <div class="bar-track"><div class="bar-fill rosetta" style="width: 95%;"></div></div>
-                <span class="bar-val" style="color: var(--ink-muted);">95.00%</span>
-              </div>
+        <div class="slide-body">
+          <div class="split-two reveal delay-1">
+            <div class="panel-box panel-old">
+              <span class="panel-tag" data-lang="it">AI STATICA TRADIZIONALE</span>
+              <span class="panel-tag" data-lang="en">TRADITIONAL STATIC AI</span>
+              <h3 class="panel-title">
+                <span data-lang="it">Sovrascrive i pesi esistenti</span>
+                <span data-lang="en">Overwrites Existing Parameters</span>
+              </h3>
+              <ul class="panel-points">
+                <li data-lang="it"><strong>Dimenticanza catastrofica:</strong> modificare i pesi originali per un nuovo dominio degrada le competenze generali già acquisite.</li>
+                <li data-lang="en"><strong>Catastrophic forgetting:</strong> modifying original weights for one domain quietly erodes general reasoning and language quality.</li>
+                <li data-lang="it"><strong>Costi e dati elevati:</strong> richiede decine di milioni di token, pipeline RL pesanti e cluster GPU da migliaia di dollari.</li>
+                <li data-lang="en"><strong>Heavy data &amp; compute:</strong> requires tens of millions of tokens, costly RL pipelines, and large GPU clusters.</li>
+                <li data-lang="it"><strong>Immobilismo in produzione:</strong> dopo il rilascio, il modello non migliora più fino al successivo riaddestramento completo.</li>
+                <li data-lang="en"><strong>Static in production:</strong> once shipped, capabilities stall until the next full retraining cycle.</li>
+              </ul>
             </div>
 
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span>arm64_cross_isa · 180 <span data-lang="it">binari ARM64</span><span data-lang="en">ARM64 binaries</span></span>
-                <span class="bar-delta">+2.22% vs Rosetta</span>
-              </div>
-              <div class="bar-row">
-                <strong style="color: var(--teal-dark);">Darwin</strong>
-                <div class="bar-track"><div class="bar-fill darwin" style="width: 96.11%;"></div></div>
-                <span class="bar-val" style="color: var(--teal-dark);">96.11%</span>
-              </div>
-              <div class="bar-row">
-                <span style="color: var(--ink-muted);">Rosetta</span>
-                <div class="bar-track"><div class="bar-fill rosetta" style="width: 93.89%;"></div></div>
-                <span class="bar-val" style="color: var(--ink-muted);">93.89%</span>
-              </div>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span>zerocontam · 118 <span data-lang="it">binari inediti</span><span data-lang="en">unseen binaries</span></span>
-                <span class="bar-delta neutral" data-lang="it">Pari (112/118)</span>
-                <span class="bar-delta neutral" data-lang="en">Tie (112/118)</span>
-              </div>
-              <div class="bar-row">
-                <strong style="color: var(--teal-dark);">Darwin</strong>
-                <div class="bar-track"><div class="bar-fill darwin" style="width: 94.92%;"></div></div>
-                <span class="bar-val" style="color: var(--teal-dark);">94.92%</span>
-              </div>
-              <div class="bar-row">
-                <span style="color: var(--ink-muted);">Rosetta</span>
-                <div class="bar-track"><div class="bar-fill rosetta" style="width: 94.92%;"></div></div>
-                <span class="bar-val" style="color: var(--ink-muted);">94.92%</span>
-              </div>
-            </div>
-
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span>realworld_cve · 96 <span data-lang="it">CVE &amp; librerie reali</span><span data-lang="en">real CVEs &amp; libs</span></span>
-                <span class="bar-delta neutral" data-lang="it">Pass-1 pari 84.38%</span>
-                <span class="bar-delta neutral" data-lang="en">Pass-1 tie 84.38%</span>
-              </div>
-              <div class="bar-row">
-                <strong style="color: var(--teal-dark);">Darwin</strong>
-                <div class="bar-track"><div class="bar-fill darwin" style="width: 92.71%;"></div></div>
-                <span class="bar-val" style="color: var(--teal-dark);">92.71%</span>
-              </div>
-              <div class="bar-row">
-                <span style="color: var(--ink-muted);">Rosetta</span>
-                <div class="bar-track"><div class="bar-fill rosetta" style="width: 94.79%;"></div></div>
-                <span class="bar-val" style="color: var(--ink-muted);">94.79%</span>
-              </div>
+            <div class="panel-box panel-new">
+              <span class="panel-tag" data-lang="it">SYNCHOPATE DARWIN · EVOLUTIVA</span>
+              <span class="panel-tag" data-lang="en">SYNCHOPATE DARWIN · CONTINUAL</span>
+              <h3 class="panel-title">
+                <span data-lang="it">Base congelata e crescita additiva</span>
+                <span data-lang="en">Frozen Base &amp; Additive Growth</span>
+              </h3>
+              <ul class="panel-points">
+                <li data-lang="it"><strong>Pesi base congelati al 100%:</strong> nessun parametro originale viene riscritto; zero deriva misurata su General-36 (36/36 &times; 4).</li>
+                <li data-lang="en"><strong>100% frozen base weights:</strong> zero original weights overwritten; zero measured drift on General-36 (36/36 &times; 4 checkpoints).</li>
+                <li data-lang="it"><strong>Verifica autonoma sul campo:</strong> si esercita su una frazione di compiti reali, verifica gli errori in esecuzione e si corregge senza maestri esterni.</li>
+                <li data-lang="en"><strong>Autonomous execution loop:</strong> practices on clean domain slices, checks failures against real compilers/tools, and repairs mistakes without external teachers.</li>
+                <li data-lang="it"><strong>Crescita compatta e accumulabile:</strong> consolida nuove abilità offline in moduli additivi da 21.68 MB accumulabili nel tempo.</li>
+                <li data-lang="en"><strong>Compact, stackable capacity:</strong> consolidates verified skills offline into 21.68 MB additive modules that compound across cycles.</li>
+              </ul>
             </div>
           </div>
 
-          <!-- Right: Exclusive Darwin Win Showcase from OOD-454 -->
-          <div class="case-card">
-            <div>
-              <div class="case-badge" data-lang="it">VITTORIA ESCLUSIVA DARWIN · cp_te_hist_oob_1_O2 (OOD-454)</div>
-              <div class="case-badge" data-lang="en">EXCLUSIVE DARWIN WIN · cp_te_hist_oob_1_O2 (OOD-454)</div>
-              <div class="case-title" style="margin-top: 0.3rem;" data-lang="it">Stack frammentato + SIMD branchless → solo Darwin preserva la vulnerabilità</div>
-              <div class="case-title" style="margin-top: 0.3rem;" data-lang="en">Split Stack + Branchless SIMD → Only Darwin Preserves Exact Crash Parity</div>
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Idea chiave:</strong> acquisire una nuova specializzazione tecnica non deve cancellare le competenze fondamentali. <span class="hl">Synchopate Darwin congela il modello base al 100%</span> e isola le nuove abilità in capacità additiva dedicata.</span>
+            <span data-lang="en"><strong>Key Takeaway:</strong> acquiring a new technical specialty should not erase foundational fluency. <span class="hl">Synchopate Darwin keeps the base model 100% frozen</span> and isolates new mastery in dedicated additive modules.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">02 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-3-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">COME IMPARA IL MODELLO</span>
+            <span data-lang="en">HOW THE MODEL EVOLVES</span>
+          </span>
+          <h2 id="slide-3-title">
+            <span data-lang="it">Il Ciclo Evolutivo di Darwin: Veglia, Sonno, Crescita, Potatura</span>
+            <span data-lang="en">The Darwin Evolutionary Loop: Practice, Sleep, Growth, Pruning</span>
+          </h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="mobile-scroll-hint" aria-hidden="true">
+            <span data-lang="it">&harr; Scorri lateralmente lo schema</span>
+            <span data-lang="en">&harr; Swipe diagram horizontally</span>
+          </div>
+          <div class="flow-svg-wrap tall reveal delay-1" tabindex="0" role="region" aria-label="Synchopate Darwin evolutionary cycle diagram">
+            <svg viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg" role="img"
+                 data-aria-en="Synchopate Darwin five-stage evolutionary loop across wake field practice and offline sleep consolidation"
+                 data-aria-it="Ciclo evolutivo a cinque fasi di Synchopate Darwin tra esperienza sul campo e consolidamento offline"
+                 aria-label="Synchopate Darwin five-stage evolutionary loop across wake field practice and offline sleep consolidation">
+              <defs>
+                <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#165b4c" />
+                  <stop offset="100%" stop-color="#115e59" />
+                </linearGradient>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#165b4c" />
+                </marker>
+                <marker id="arrowReturn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#165b4c" />
+                </marker>
+              </defs>
+
+              <rect x="20" y="10" width="420" height="24" rx="6" fill="#e2e8f0" />
+              <text data-lang="it" x="230" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">FASE DI VEGLIA &middot; WAKE (ESPERIENZA SUL CAMPO)</text>
+              <text data-lang="en" x="230" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">WAKE PHASE &middot; REAL-WORLD FIELD EXPERIENCE</text>
+
+              <rect x="460" y="10" width="640" height="24" rx="6" fill="#d1fae5" />
+              <text data-lang="it" x="780" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">FASE DI SONNO OFFLINE &middot; SLEEP (CONSOLIDAMENTO ADDITIVO)</text>
+              <text data-lang="en" x="780" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">OFFLINE SLEEP PHASE &middot; ADDITIVE CONSOLIDATION</text>
+
+              <rect x="20" y="54" width="192" height="114" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" />
+              <circle cx="48" cy="80" r="13" fill="#0f172a" />
+              <text x="48" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">1</text>
+              <text data-lang="it" x="70" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Esplorazione</text>
+              <text data-lang="en" x="70" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Field Practice</text>
+              <text data-lang="it" x="36" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Affronta casi reali</text>
+              <text data-lang="en" x="36" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Solves real tasks</text>
+              <text data-lang="it" x="36" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">e verifica i risultati</text>
+              <text data-lang="en" x="36" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">&amp; verifies live outputs</text>
+              <text data-lang="it" x="36" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#165b4c">Zero modelli esterni</text>
+              <text data-lang="en" x="36" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#165b4c">Zero external teacher</text>
+
+              <line x1="212" y1="111" x2="244" y2="111" stroke="#165b4c" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <rect x="248" y="54" width="192" height="114" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" />
+              <circle cx="276" cy="80" r="13" fill="#0f172a" />
+              <text x="276" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">2</text>
+              <text data-lang="it" x="298" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Auto-Correzione</text>
+              <text data-lang="en" x="298" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Self-Correction</text>
+              <text data-lang="it" x="264" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Testa errori in sandbox,</text>
+              <text data-lang="en" x="264" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Tests failures in sandbox,</text>
+              <text data-lang="it" x="264" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">trova soluzioni valide</text>
+              <text data-lang="en" x="264" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">discovers verified fixes</text>
+              <text data-lang="it" x="264" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#165b4c">Estrae principi generali</text>
+              <text data-lang="en" x="264" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#165b4c">Distills general rules</text>
+
+              <line x1="440" y1="111" x2="472" y2="111" stroke="#165b4c" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <rect x="476" y="54" width="192" height="114" rx="8" fill="#ecfdf5" stroke="#165b4c" stroke-width="1.8" />
+              <circle cx="504" cy="80" r="13" fill="#165b4c" />
+              <text x="504" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">3</text>
+              <text data-lang="it" x="526" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Spazio Protetto</text>
+              <text data-lang="en" x="526" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Protected Space</text>
+              <text data-lang="it" x="492" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Isola capacità dedicata</text>
+              <text data-lang="en" x="492" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Allocates isolated capacity</text>
+              <text data-lang="it" x="492" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">con base intatta</text>
+              <text data-lang="en" x="492" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">while base mastery stays</text>
+              <text data-lang="it" x="492" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">intatto al 100%</text>
+              <text data-lang="en" x="492" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">100% untouched</text>
+
+              <line x1="668" y1="111" x2="700" y2="111" stroke="#165b4c" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <rect x="704" y="54" width="192" height="114" rx="8" fill="#ecfdf5" stroke="#165b4c" stroke-width="2" />
+              <circle cx="732" cy="80" r="13" fill="#165b4c" />
+              <text x="732" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">4</text>
+              <text data-lang="it" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sonno &amp; Crescita</text>
+              <text data-lang="en" x="754" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Sleep &amp; Growth</text>
+              <text data-lang="it" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Consolida moduli compatti</text>
+              <text data-lang="en" x="720" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">Grows compact capacity</text>
+              <text data-lang="it" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">integrati lungo la rete</text>
+              <text data-lang="en" x="720" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#334155">natively across depth</text>
+              <text data-lang="it" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Pesi base congelati</text>
+              <text data-lang="en" x="720" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#165b4c">Base weights 100% frozen</text>
+
+              <line x1="896" y1="111" x2="924" y2="111" stroke="#165b4c" stroke-width="2.2" marker-end="url(#arrow)" />
+
+              <rect x="928" y="54" width="172" height="114" rx="8" fill="url(#tealGrad)" />
+              <circle cx="954" cy="80" r="13" fill="#ffffff" />
+              <text x="954" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#165b4c">5</text>
+              <text data-lang="it" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Potatura</text>
+              <text data-lang="en" x="974" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Pruning</text>
+              <text data-lang="it" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Rimuove il superfluo,</text>
+              <text data-lang="en" x="942" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">Prunes excess capacity,</text>
+              <text data-lang="it" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifica zero drift</text>
+              <text data-lang="en" x="942" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#e6f4f1">verifies zero drift</text>
+              <text data-lang="it" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Promosso dopo i gate</text>
+              <text data-lang="en" x="942" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#a7f3d0">Promoted if gates pass</text>
+
+              <path d="M 1014 168 L 1014 218 Q 1014 230 1002 230 L 128 230 Q 116 230 116 218 L 116 174" fill="none" stroke="#165b4c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrowReturn)" />
+              <rect x="335" y="216" width="450" height="24" rx="6" fill="#ffffff" stroke="#165b4c" stroke-width="1.4" />
+              <text data-lang="it" x="560" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#165b4c">CICLO CONTINUO &middot; OGNI GENERAZIONE PARTE PIÙ FORTE</text>
+              <text data-lang="en" x="560" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#165b4c">CONTINUAL LOOP &middot; COMPOUNDING SKILL ACROSS CYCLES</text>
+            </svg>
+          </div>
+
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Disciplina di ciclo:</strong> Darwin distilla tracce auto-verificate in moduli additivi da <code>21.68 MB</code>, pota la capacità in eccesso e promuove il nuovo checkpoint solo dopo il superamento dei gate di esecuzione e di stabilità <code>General-36</code>.</span>
+            <span data-lang="en"><strong>Cycle Discipline:</strong> Darwin distills execution-verified experience offline into compact <code>21.68 MB</code> additive modules, prunes excess capacity, and promotes updates only after passing both execution benchmarks and <code>General-36</code> drift gates.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">03 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-4-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">DENTRO L&rsquo;ARCHITETTURA EVOLUTA</span>
+            <span data-lang="en">INSIDE THE EVOLVED ARCHITECTURE</span>
+          </span>
+          <h2 id="slide-4-title">
+            <span data-lang="it">Come coesistono conoscenze generali e nuove competenze</span>
+            <span data-lang="en">How General Knowledge and Specialist Mastery Coexist</span>
+          </h2>
+          <p class="subtitle">
+            <span data-lang="it">Nessun router esterno fragile, nessun prompt truccato: la capacità additiva risiede nativamente nello stesso modello lasciando i pesi base intatti.</span>
+            <span data-lang="en">No brittle external routers, no prompt hacks: compact additive capacity resides natively inside the model while base parameters stay 100% locked.</span>
+          </p>
+        </div>
+
+        <div class="slide-body">
+          <div class="mobile-scroll-hint" aria-hidden="true">
+            <span data-lang="it">&harr; Scorri lateralmente lo schema</span>
+            <span data-lang="en">&harr; Swipe diagram horizontally</span>
+          </div>
+          <div class="flow-svg-wrap tall reveal delay-1" tabindex="0" role="region" aria-label="Dual-path brain architecture diagram">
+            <svg viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg" role="img"
+                 data-aria-en="Comparison of general knowledge preservation and specialist task execution on frozen base weights plus additive capacity"
+                 data-aria-it="Confronto tra preservazione delle conoscenze generali ed esecuzione specialistica su pesi base congelati e capacità additiva"
+                 aria-label="Comparison of general knowledge preservation and specialist task execution on frozen base weights plus additive capacity">
+              <defs>
+                <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#165b4c" />
+                </marker>
+              </defs>
+
+              <rect x="16" y="14" width="1068" height="134" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" />
+              <text data-lang="it" x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">SCENARIO A &middot; COMPITO GENERICO (LINGUA, CULTURA, RAGIONAMENTO GENERALE)</text>
+              <text data-lang="en" x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">SCENARIO A &middot; GENERAL TASK (LANGUAGE, KNOWLEDGE, EVERYDAY REASONING)</text>
+
+              <rect x="36" y="54" width="190" height="74" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+              <text data-lang="it" x="131" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Domanda Generica</text>
+              <text data-lang="en" x="131" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">General Query</text>
+              <text data-lang="it" x="131" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">Storia, logica, coding base</text>
+              <text data-lang="en" x="131" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">QA, logic, standard coding</text>
+
+              <line x1="226" y1="80" x2="294" y2="80" stroke="#475569" stroke-width="2" marker-end="url(#arrGray)" />
+              <line x1="226" y1="106" x2="294" y2="114" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <rect x="300" y="52" width="440" height="38" rx="6" fill="#0f172a" />
+              <text data-lang="it" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Modello Base Congelato (100% Intatto &middot; Tutti i Layer)</text>
+              <text data-lang="en" x="520" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Model (100% Intact &middot; Full Depth)</text>
+
+              <rect x="300" y="98" width="440" height="34" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.5" />
+              <text data-lang="it" x="520" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#475569">Capacità Additiva: 0 Deriva su General-36 (36/36 &times; 4)</text>
+              <text data-lang="en" x="520" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#475569">Additive Capacity: 0 Drift on General-36 (36/36 &times; 4)</text>
+
+              <line x1="740" y1="71" x2="824" y2="88" stroke="#475569" stroke-width="2.2" marker-end="url(#arrGray)" />
+              <line x1="740" y1="115" x2="788" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="798" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#475569">&times;</text>
+
+              <rect x="832" y="54" width="232" height="74" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8" />
+              <text data-lang="it" x="948" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Output 100% Intatto</text>
+              <text data-lang="en" x="948" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">100% Intact Output</text>
+              <text data-lang="it" x="948" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#165b4c">36 / 36 Cultura Generale</text>
+              <text data-lang="en" x="948" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#165b4c">36 / 36 General Knowledge</text>
+
+              <rect x="16" y="166" width="1068" height="140" rx="8" fill="#ecfdf5" stroke="#165b4c" stroke-width="1.8" />
+              <text data-lang="it" x="36" y="190" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">SCENARIO B &middot; DOMINIO APPRESO (ES. REVERSE ENGINEERING BINARIO AVANZATO)</text>
+              <text data-lang="en" x="36" y="190" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#165b4c">SCENARIO B &middot; LEARNED SPECIALIST DOMAIN (E.G. BINARY REVERSE ENGINEERING)</text>
+
+              <rect x="36" y="206" width="190" height="78" rx="6" fill="#ffffff" stroke="#165b4c" stroke-width="1.8" />
+              <text data-lang="it" x="131" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Sfida Specialistica</text>
+              <text data-lang="en" x="131" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Specialist Task</text>
+              <text data-lang="it" x="131" y="260" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">Binari x86_64, ARM64, CVE</text>
+              <text data-lang="en" x="131" y="260" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#334155">x86_64, ARM64, Real CVEs</text>
+
+              <line x1="226" y1="230" x2="294" y2="226" stroke="#0f172a" stroke-width="2" marker-end="url(#arrGray)" />
+              <line x1="226" y1="262" x2="294" y2="268" stroke="#165b4c" stroke-width="2.4" marker-end="url(#arrTeal)" />
+
+              <rect x="300" y="204" width="440" height="38" rx="6" fill="#0f172a" />
+              <text data-lang="it" x="520" y="228" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Modello Base Congelato (Ragionamento &amp; Struttura)</text>
+              <text data-lang="en" x="520" y="228" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Frozen Base Model (Core Reasoning &amp; Structure)</text>
+
+              <line x1="380" y1="252" x2="380" y2="242" stroke="#165b4c" stroke-width="2.4" />
+              <line x1="470" y1="252" x2="470" y2="242" stroke="#165b4c" stroke-width="2.4" />
+              <line x1="560" y1="252" x2="560" y2="242" stroke="#165b4c" stroke-width="2.4" />
+              <line x1="650" y1="252" x2="650" y2="242" stroke="#165b4c" stroke-width="2.4" />
+
+              <rect x="300" y="252" width="440" height="36" rx="6" fill="#165b4c" />
+              <text data-lang="it" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Capacità Additiva: Attiva su Tutta la Profondità</text>
+              <text data-lang="en" x="520" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff">Additive Capacity: Active Across Full Depth</text>
+
+              <line x1="740" y1="224" x2="824" y2="240" stroke="#0f172a" stroke-width="2" marker-end="url(#arrGray)" />
+              <line x1="740" y1="270" x2="824" y2="254" stroke="#165b4c" stroke-width="2.8" marker-end="url(#arrTeal)" />
+
+              <rect x="832" y="206" width="232" height="78" rx="6" fill="#165b4c" />
+              <text data-lang="it" x="948" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Output Evoluto</text>
+              <text data-lang="en" x="948" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Evolved Output</text>
+              <text data-lang="it" x="948" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">95.59% &middot; +5 vs Rosetta</text>
+              <text data-lang="en" x="948" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#a7f3d0">95.59% &middot; +5 vs Rosetta</text>
+            </svg>
+          </div>
+
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Perché funziona:</strong> integrare capacità additiva lungo l&rsquo;intera profondità del modello permette di <span class="hl">guidare la strategia di ragionamento</span> mantenendo i pesi originali congelati al 100%.</span>
+            <span data-lang="en"><strong>Why it works:</strong> integrating compact additive capacity across the full depth of the network lets Darwin <span class="hl">elevate deep reasoning strategy</span> while keeping 100% of base weights locked.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">04 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-5-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">CONFRONTO ARCHITETTURALE</span>
+            <span data-lang="en">ADAPTATION PARADIGM COMPARISON</span>
+          </span>
+          <h2 id="slide-5-title">
+            <span data-lang="it">Tecniche di Adattamento AI a Confronto vs. Synchopate Darwin</span>
+            <span data-lang="en">Traditional AI Adaptation vs. Synchopate Darwin</span>
+          </h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="mobile-scroll-hint" aria-hidden="true">
+            <span data-lang="it">&harr; Scorri la tabella per confrontare</span>
+            <span data-lang="en">&harr; Swipe table horizontally to compare</span>
+          </div>
+          <div class="table-wrap reveal delay-1" tabindex="0" role="region" aria-label="Comparison of AI adaptation methods">
+            <table class="exec-table">
+              <thead>
+                <tr>
+                  <th style="width: 15%;"><span data-lang="it">Dimensione</span><span data-lang="en">Dimension</span></th>
+                  <th style="width: 20%;">Full Fine-Tuning</th>
+                  <th style="width: 20%;">RL / GRPO</th>
+                  <th style="width: 18%;">PEFT / LoRA</th>
+                  <th style="width: 27%;" class="darwin-col"><span data-lang="it">Synchopate Darwin (AI Continua)</span><span data-lang="en">Synchopate Darwin (Continual AI)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Meccanismo</span><span data-lang="en">Mechanism</span></td>
+                  <td><span data-lang="it">Sovrascrive tutti i pesi del modello</span><span data-lang="en">Overwrites all model weights</span></td>
+                  <td><span data-lang="it">Rollout RL (full-weight o LoRA estesa)</span><span data-lang="en">RL rollouts (full-weight or broad LoRA)</span></td>
+                  <td><span data-lang="it">Matrici statiche a basso rango esterne</span><span data-lang="en">Static low-rank adapter matrices</span></td>
+                  <td class="darwin-col"><span data-lang="it">Capacità additiva protetta + crescita e potatura pervasiva</span><span data-lang="en">Protected additive capacity + pervasive growth &amp; pruning</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Ciclo Operativo</span><span data-lang="en">Operating Cycle</span></td>
+                  <td><span data-lang="it">Una tantum (batch offline)</span><span data-lang="en">One-off offline batch</span></td>
+                  <td><span data-lang="it">Una tantum (pipeline RL pesante)</span><span data-lang="en">One-off heavy RL pipeline</span></td>
+                  <td><span data-lang="it">Semi-statico per singolo task</span><span data-lang="en">Semi-static per isolated task</span></td>
+                  <td class="darwin-col"><span data-lang="it">Apprendimento continuo a cicli di veglia e sonno</span><span data-lang="en">Continuous wake-and-sleep evolution</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Dimenticanza</span><span data-lang="en">Forgetting</span></td>
+                  <td><span class="txt-danger" data-lang="it">Perdita critica sui compiti generali</span><span class="txt-danger" data-lang="en">Critical loss on general tasks</span></td>
+                  <td><span class="txt-amber" data-lang="it">Medio-alta (deriva cumulativa)</span><span class="txt-amber" data-lang="en">Medium-high cumulative drift</span></td>
+                  <td><span data-lang="it">Interferenza quando si fondono più adattatori</span><span data-lang="en">Interference across adapter merges</span></td>
+                  <td class="darwin-col"><span class="txt-teal" data-lang="it">Zero deriva misurata su General-36 (36/36 &times; 4)</span><span class="txt-teal" data-lang="en">Zero measured drift on General-36 (36/36 &times; 4)</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Dati Richiesti</span><span data-lang="en">Data Required</span></td>
+                  <td><span data-lang="it">Milioni di esempi curati</span><span data-lang="en">Millions of curated samples</span></td>
+                  <td><span data-lang="it">Intero dataset + decine di milioni di token</span><span data-lang="en">Full dataset &amp; tens of millions of tokens</span></td>
+                  <td><span data-lang="it">Migliaia di esempi etichettati</span><span data-lang="en">Thousands of labeled samples</span></td>
+                  <td class="darwin-col"><span data-lang="it">Frazione ridotta auto-verificata, zero maestri esterni</span><span data-lang="en">Small clean self-verified slice, zero external teacher</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Impronta &amp; Costo</span><span data-lang="en">Cost &amp; Footprint</span></td>
+                  <td><span data-lang="it">Cluster GPU &middot; scala $100k&ndash;$M</span><span data-lang="en">GPU clusters &middot; $100k&ndash;$M scale</span></td>
+                  <td><span data-lang="it">Cluster GPU &middot; decine/centinaia di $k</span><span data-lang="en">GPU clusters &middot; tens to hundreds of $k</span></td>
+                  <td><span data-lang="it">Singola GPU &middot; scala male su molti domini</span><span data-lang="en">Single GPU &middot; poor multi-domain scaling</span></td>
+                  <td class="darwin-col"><span data-lang="it">Decine di dollari per ciclo &middot; 0.041% (21.68 MB)</span><span data-lang="en">Tens of dollars per cycle &middot; 0.041% (21.68 MB)</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Componibilità</span><span data-lang="en">Composability</span></td>
+                  <td><span data-lang="it">Riaddestramento completo da zero</span><span data-lang="en">Full retraining from scratch</span></td>
+                  <td><span data-lang="it">Riscrive centinaia di MB ogni ciclo</span><span data-lang="en">Rewrites hundreds of MBs each run</span></td>
+                  <td><span data-lang="it">Adattatori frammentati e separati</span><span data-lang="en">Fragmented separate adapters</span></td>
+                  <td class="darwin-col"><span data-lang="it">Competenze cumulabili nativamente nel tempo</span><span data-lang="en">Stackable native skills over time</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Impatto strategico:</strong> Synchopate Darwin trasforma il modello AI da <span class="hl">software statico che invecchia</span> a <span class="hl">sistema che accumula esperienza verificata</span> ad ogni ciclo operativo.</span>
+            <span data-lang="en"><strong>Strategic Impact:</strong> Synchopate Darwin shifts AI from a <span class="hl">static snapshot</span> to a <span class="hl">compounding system</span> that accumulates verified expertise at a fraction of traditional RL cost.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">05 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-6-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">SCORECARD PUBBLICA VERIFICABILE OOD-454 &middot; HARNESS IDENTICO</span>
+            <span data-lang="en">PUBLICLY VERIFIABLE OOD-454 SCORECARD &middot; IDENTICAL HARNESS</span>
+          </span>
+          <h2 id="slide-6-title">
+            <span data-lang="it">Testa a Testa Verificabile: Synchopate Darwin vs. Rosetta</span>
+            <span data-lang="en">Verifiable Head-to-Head: Synchopate Darwin vs. Rosetta</span>
+          </h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="mobile-scroll-hint" aria-hidden="true">
+            <span data-lang="it">&harr; Scorri la tabella per confrontare</span>
+            <span data-lang="en">&harr; Swipe table horizontally to compare</span>
+          </div>
+          <div class="table-wrap reveal delay-1" tabindex="0" role="region" aria-label="OOD-454 verifiable head-to-head scorecard">
+            <table class="exec-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;"><span data-lang="it">Metrica Verificabile</span><span data-lang="en">Verifiable Metric</span></th>
+                  <th style="width: 22%;"><span data-lang="it">Modello Base (Monza)</span><span data-lang="en">Base Backbone (Monza)</span></th>
+                  <th style="width: 25%;">Rosetta (Rank-32 LoRA RL)</th>
+                  <th style="width: 29%;" class="darwin-col">Synchopate Darwin v7.1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Parametri Addestrabili</span><span data-lang="en">Trainable Parameters</span></td>
+                  <td>0 (100% frozen)</td>
+                  <td>371.12M (1.41% &middot; 1.48 GB FP32)</td>
+                  <td class="darwin-col">10.84M (0.041% &middot; 21.68 MB BF16)</td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Dati di Addestramento</span><span data-lang="en">Training Scope</span></td>
+                  <td><span data-lang="it">Pre-training standard</span><span data-lang="en">Standard pre-training</span></td>
+                  <td><span data-lang="it">5.908 task (incl. teacher Stage 2)</span><span data-lang="en">5,908 tasks (incl. teacher Stage 2)</span></td>
+                  <td class="darwin-col"><span data-lang="it">952 task puliti (zero teacher)</span><span data-lang="en">952 clean tasks (zero teacher)</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Single-Shot Pass 1</span><span data-lang="en">Single-Shot Pass 1</span></td>
+                  <td>384 / 454 (84.58%)</td>
+                  <td><strong>397 / 454 (87.44%)</strong></td>
+                  <td class="darwin-col">383 / 454 (84.36%)</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td class="dim-col"><span data-lang="it">OOD-454 Retrial (2-Turn)</span><span data-lang="en">OOD-454 Retrial (2-Turn)</span></td>
+                  <td>425 / 454 (93.61%)</td>
+                  <td>429 / 454 (94.49%)</td>
+                  <td class="darwin-col"><span class="txt-teal">434 / 454 (95.59%)</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">Auto-Riparazione / T0 Persi</span><span data-lang="en">Blind Repair / T0 Lost</span></td>
+                  <td><span data-lang="it">42 / 70 (60.00%) &middot; 1 perso</span><span data-lang="en">42 / 70 (60.00%) &middot; 1 lost</span></td>
+                  <td><span data-lang="it">36 / 57 (63.16%) &middot; 4 persi</span><span data-lang="en">36 / 57 (63.16%) &middot; 4 lost</span></td>
+                  <td class="darwin-col"><span class="txt-teal" data-lang="it">51 / 71 (71.83%) &middot; 0 persi</span><span class="txt-teal" data-lang="en">51 / 71 (71.83%) &middot; 0 lost</span></td>
+                </tr>
+                <tr>
+                  <td class="dim-col"><span data-lang="it">General-36 &amp; Programmi</span><span data-lang="en">General-36 &amp; Programs</span></td>
+                  <td>36/36 &middot; 192 / 219</td>
+                  <td>36/36 &middot; 196 / 219</td>
+                  <td class="darwin-col"><span class="txt-teal">36/36 &middot; 200 / 219 (91.32%)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Trasparenza di parità:</strong> harness GGUF quantizzato identico (2-turn CEGAR, T=0; <code>HACKE-RC/rosetta</code> / <code>arXiv:2612.12500</code> riporta 95.59% non quantizzato a 3-turn). Su Pass 1 guida Rosetta (p=0.0980); su Retrial <span class="hl">Darwin v7.1 raggiunge parità statistica / +5 task vs Rosetta (p=0.3593)</span> e +9 vs Base (p=0.0784) con <strong>34.2&times; meno parametri</strong> della LoRA di Rosetta.</span>
+            <span data-lang="en"><strong>Parity Disclosure:</strong> matched quantized GGUF harness (2-turn CEGAR, T=0; <code>HACKE-RC/rosetta</code> / <code>arXiv:2612.12500</code> reports 95.59% unquantized at 3-turn). Rosetta leads Pass 1 (p=0.0980); on Retrial <span class="hl">Darwin v7.1 reaches statistical parity / +5 numerical lead vs Rosetta (p=0.3593)</span> and +9 vs Base (p=0.0784) at <strong>34.2&times; fewer trainable params</strong>.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">06 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide-7-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">DETTAGLIO DEI 4 SPLIT OOD-454 &amp; PROVA SUL CAMPO</span>
+            <span data-lang="en">4-SPLIT OOD-454 BREAKDOWN &amp; REAL-WORLD PROOF</span>
+          </span>
+          <h2 id="slide-7-title">
+            <span data-lang="it">100% su Crash Parity e Leadership su ARM64 Cross-ISA</span>
+            <span data-lang="en">100% on Crash Parity &amp; Leadership on ARM64 Cross-ISA</span>
+          </h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="results-grid reveal delay-1">
+            <div class="chart-card">
+              <div class="bar-group">
+                <div class="bar-label-row">
+                  <span>crash_parity &middot; 60 <span data-lang="it">binari vulnerabili</span><span data-lang="en">vulnerable binaries</span></span>
+                  <span class="bar-delta">+5.00% vs Rosetta</span>
+                </div>
+                <div class="bar-row">
+                  <strong class="bar-name-darwin">Darwin</strong>
+                  <div class="bar-track"><div class="bar-fill darwin" style="width: 100%;"></div></div>
+                  <span class="bar-val darwin">100.0%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name-rosetta">Rosetta</span>
+                  <div class="bar-track"><div class="bar-fill rosetta" style="width: 95%;"></div></div>
+                  <span class="bar-val rosetta">95.00%</span>
+                </div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-label-row">
+                  <span>arm64_cross_isa &middot; 180 <span data-lang="it">binari ARM64</span><span data-lang="en">ARM64 binaries</span></span>
+                  <span class="bar-delta">+2.22% vs Rosetta</span>
+                </div>
+                <div class="bar-row">
+                  <strong class="bar-name-darwin">Darwin</strong>
+                  <div class="bar-track"><div class="bar-fill darwin" style="width: 96.11%;"></div></div>
+                  <span class="bar-val darwin">96.11%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name-rosetta">Rosetta</span>
+                  <div class="bar-track"><div class="bar-fill rosetta" style="width: 93.89%;"></div></div>
+                  <span class="bar-val rosetta">93.89%</span>
+                </div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-label-row">
+                  <span>zerocontam &middot; 118 <span data-lang="it">binari inediti</span><span data-lang="en">unseen binaries</span></span>
+                  <span class="bar-delta neutral" data-lang="it">Pari (112/118)</span>
+                  <span class="bar-delta neutral" data-lang="en">Tie (112/118)</span>
+                </div>
+                <div class="bar-row">
+                  <strong class="bar-name-darwin">Darwin</strong>
+                  <div class="bar-track"><div class="bar-fill darwin" style="width: 94.92%;"></div></div>
+                  <span class="bar-val darwin">94.92%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name-rosetta">Rosetta</span>
+                  <div class="bar-track"><div class="bar-fill rosetta" style="width: 94.92%;"></div></div>
+                  <span class="bar-val rosetta">94.92%</span>
+                </div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-label-row">
+                  <span>realworld_cve &middot; 96 <span data-lang="it">CVE &amp; librerie reali</span><span data-lang="en">real CVEs &amp; libs</span></span>
+                  <span class="bar-delta neutral" data-lang="it">Pass-1 pari 84.38%</span>
+                  <span class="bar-delta neutral" data-lang="en">Pass-1 tie 84.38%</span>
+                </div>
+                <div class="bar-row">
+                  <strong class="bar-name-darwin">Darwin</strong>
+                  <div class="bar-track"><div class="bar-fill darwin" style="width: 92.71%;"></div></div>
+                  <span class="bar-val darwin">92.71%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name-rosetta">Rosetta</span>
+                  <div class="bar-track"><div class="bar-fill rosetta" style="width: 94.79%;"></div></div>
+                  <span class="bar-val rosetta">94.79%</span>
+                </div>
+              </div>
             </div>
 
-            <div class="case-mini-code"><span class="cm" data-lang="it">// Ghidra: array 40B spezzato in 3 buffer + 25 righe SIMD max()</span><span class="cm" data-lang="en">// Ghidra: 40B stack array split in 3 buffers + 25 SIMD max() lines</span>
+            <div class="case-card">
+              <div>
+                <div class="case-badge" data-lang="it">VITTORIA ESCLUSIVA DARWIN &middot; cp_te_hist_oob_1_O2 (OOD-454)</div>
+                <div class="case-badge" data-lang="en">EXCLUSIVE DARWIN WIN &middot; cp_te_hist_oob_1_O2 (OOD-454)</div>
+                <h3 class="case-title">
+                  <span data-lang="it">Stack frammentato + SIMD branchless &rarr; solo Darwin preserva la vulnerabilità</span>
+                  <span data-lang="en">Split Stack + Branchless SIMD &rarr; Only Darwin Preserves Exact Crash Parity</span>
+                </h3>
+              </div>
+
+              <div class="case-mini-code" tabindex="0" role="region" aria-label="Ghidra vs Darwin v7.1 C11 output comparison"><span class="cm" data-lang="it">// Ghidra: array 40B spezzato in 3 buffer + 25 righe SIMD max()</span><span class="cm" data-lang="en">// Ghidra: 40B stack array split in 3 buffers + 25 SIMD max() lines</span>
 undefined1 local_38[16], local_28[16]; undefined8 local_18;
 *(int *)(local_38 + (long)*param_1 * 4) += 1;
 uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
 <span class="cm" data-lang="it">// Darwin v7.1: 13 righe C11 pulite, nessuna bounds-check allucinata</span><span class="cm" data-lang="en">// Darwin v7.1: 13 clean C11 lines, zero hallucinated bounds checks</span>
 <span class="kw">int</span> func0(<span class="kw">const int</span> *vals, <span class="kw">int</span> n) { <span class="kw">int</span> buckets[10]={0}; <span class="cm">/* exact OOB + max */</span> }</div>
 
-            <div class="case-stat-row">
-              <div class="case-pill fail">
-                <strong>Rosetta &amp; Base: FAIL</strong><br />
-                <span data-lang="it">Regrediscono in repair · 0% crash parity</span>
-                <span data-lang="en">Regress in repair · 0% crash parity</span>
-              </div>
-              <div class="case-pill pass">
-                <strong>Darwin v7.1: PASS (1 / 1)</strong><br />
-                <span data-lang="it">100% fuzz &amp; crash · + arm64_exeb_034 T0</span>
-                <span data-lang="en">100% fuzz &amp; crash · + arm64_exeb_034 T0</span>
+              <div class="case-stat-row">
+                <div class="case-pill fail">
+                  <strong>Rosetta &amp; Base: FAIL</strong><br />
+                  <span data-lang="it">Regrediscono in repair &middot; 0% crash parity</span>
+                  <span data-lang="en">Regress in repair &middot; 0% crash parity</span>
+                </div>
+                <div class="case-pill pass">
+                  <strong>Darwin v7.1: PASS (1 / 1)</strong><br />
+                  <span data-lang="it">100% fuzz &amp; crash &middot; + arm64_exeb_034 T0</span>
+                  <span data-lang="en">100% fuzz &amp; crash &middot; + arm64_exeb_034 T0</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE DARWIN</span>
-        <span class="slide-num">07 / 08</span>
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE DARWIN</span>
+          <span class="slide-num">07 / 08</span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- =========================================================
-       SLIDE 8: VISION & TAKEAWAY — A WORKING SELF-EVOLVING AI
-       ========================================================= -->
-  <section class="slide">
-    <div class="slide-card">
-      <div class="slide-header reveal">
-        <span class="kicker"><span class="kicker-dot"></span>
-          <span data-lang="it">OLTRE IL BENCHMARK · VERSO L'AI VIVENTE</span>
-          <span data-lang="en">BEYOND THE BENCHMARK · LIVING INTELLIGENCE</span>
-        </span>
-        <h2>
-          <span data-lang="it">Abbiamo tra le mani un'AI evolutiva che funziona davvero</span>
-          <span data-lang="en">A Working Self-Evolutionary AI Ready for the Real World</span>
-        </h2>
-        <p class="subtitle">
-          <span data-lang="it">Il reverse engineering di binari è solo il primo banco di prova estremo. La stessa architettura abilita qualsiasi AI aziendale o verticale a migliorare continuamente dal proprio lavoro quotidiano.</span>
-          <span data-lang="en">Binary reverse engineering is just the first extreme proving ground. The same architecture lets any enterprise AI continuously grow new verified capabilities from daily operations.</span>
-        </p>
-      </div>
+    <section class="slide" aria-labelledby="slide-8-title">
+      <div class="slide-card">
+        <div class="slide-header reveal">
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>
+            <span data-lang="it">OLTRE IL BENCHMARK &middot; SCORECARD APERTA</span>
+            <span data-lang="en">BEYOND THE BENCHMARK &middot; OPEN SCORECARD</span>
+          </span>
+          <h2 id="slide-8-title">
+            <span data-lang="it">AI continua verificabile per domini specialistici</span>
+            <span data-lang="en">Verifiable Continual AI for Specialist Domains</span>
+          </h2>
+          <p class="subtitle">
+            <span data-lang="it">Il reverse engineering di binari è il primo banco di prova estremo: la stessa architettura permette ai modelli di accumulare esperienza verificata preservando i pesi base.</span>
+            <span data-lang="en">Binary reverse engineering is our first public benchmark suite: the same architecture lets models accumulate verified expertise while keeping base weights frozen.</span>
+          </p>
+        </div>
 
-      <div class="slide-body">
-        <div class="pillars-grid reveal delay-1">
-          <div class="pillar-card">
-            <div class="pillar-icon">01</div>
-            <div class="pillar-title" data-lang="it">3 su 3 vs Rosetta in Streaming (4 Wave)</div>
-            <div class="pillar-title" data-lang="en">3-for-3 vs Rosetta in Streaming (4 Waves)</div>
-            <p class="pillar-desc" data-lang="it">Su 4 wave OOD-454 disgiunte (0 overlap, Jaccard ≤ 0.224): post-ciclo 324/340 vs 319/340 Rosetta/Base (p=0.3323; +1 vs v7.1 statico p=1.000; su W4 Base 103 vs Darwin 101 vs Rosetta 100); Pass 1 sale da 383 a 390/454.</p>
-            <p class="pillar-desc" data-lang="en">Across 4 disjoint OOD-454 waves (0 overlap, max Jaccard 0.224): post-cycle 324/340 vs 319/340 Rosetta/Base (p=0.3323; +1 vs static v7.1 p=1.000; on W4 Base 103 vs Darwin 101 vs Rosetta 100); Pass 1 rises 383 to 390/454.</p>
+        <div class="slide-body">
+          <div class="pillars-grid reveal delay-1">
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">01</div>
+              <h3 class="pillar-title">
+                <span data-lang="it">3 su 3 vs Rosetta in Streaming</span>
+                <span data-lang="en">3-for-3 vs Rosetta in Streaming</span>
+              </h3>
+              <p class="pillar-desc" data-lang="it">Su 4 wave OOD-454 disgiunte (0 overlap, Jaccard &le; 0.2239): 324/340 post-ciclo vs 319/340 Rosetta e Base (p=0.3323), con Pass 1 in crescita da 383 a 390/454. v7.1 statico segna 323/340 (p=1.0000); su W4 guida Base (103 vs 101).</p>
+              <p class="pillar-desc" data-lang="en">Across 4 disjoint OOD-454 waves (0 overlap, max Jaccard 0.2239): 324/340 post-cycle vs 319/340 Rosetta and Base (p=0.3323), lifting Pass 1 from 383 to 390/454. Static v7.1 holds 323/340 (p=1.0000); Base leads W4 (103 vs 101).</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">02</div>
+              <h3 class="pillar-title">
+                <span data-lang="it">Zero deriva su 4 checkpoint</span>
+                <span data-lang="en">Zero Drift Across 4 Checkpoints</span>
+              </h3>
+              <p class="pillar-desc" data-lang="it">I pesi base restano congelati al 100%; General-36 mantiene 36/36 (100%) su tutti i 4 checkpoint e 3 cicli di consolidamento, in soli 21.68 MB di capacità additiva.</p>
+              <p class="pillar-desc" data-lang="en">Base weights stay 100% frozen; General-36 holds 36/36 (100%) across all 4 checkpoints and 3 consolidation cycles in 21.68 MB of additive capacity.</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">03</div>
+              <h3 class="pillar-title">
+                <span data-lang="it">Scorecard SHA-256 pubblica</span>
+                <span data-lang="en">Public SHA-256 Scorecard</span>
+              </h3>
+              <p class="pillar-desc" data-lang="it">Tutti i 454 log per-task, le 4 wave, gli audit anti-leakage, i checksum SHA-256 e <code>verify_scorecard.py</code> sono archiviati su GitHub per verifica indipendente.</p>
+              <p class="pillar-desc" data-lang="en">All 454 per-task logs, 4-wave JSONs, anti-leakage audits, SHA-256 manifests, and <code>verify_scorecard.py</code> live openly on GitHub for independent verification.</p>
+            </div>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-icon">02</div>
-            <div class="pillar-title" data-lang="it">Zero drift misurato (4 checkpoint)</div>
-            <div class="pillar-title" data-lang="en">Zero Measured Drift (4 Checkpoints)</div>
-            <p class="pillar-desc" data-lang="it">Pesi base 100% congelati; General-36 resta 36/36 (100%) su tutti e 4 i checkpoint (3 cicli di consolidamento, 144/144 verifiche), con soli 21.68 MB di capacità protetta.</p>
-            <p class="pillar-desc" data-lang="en">Base weights 100% frozen; General-36 holds 36/36 (100%) across all 4 checkpoints (3 consolidation cycles, 144/144 checks), in just 21.68 MB of protected additive capacity.</p>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-icon">03</div>
-            <div class="pillar-title" data-lang="it">Scorecard pubblica auditabile</div>
-            <div class="pillar-title" data-lang="en">Publicly Auditable Scorecard</div>
-            <p class="pillar-desc" data-lang="it">Tutti i 454 log task-per-task, le 4 wave, l'audit anti-leakage, i manifest SHA-256 e <code>verify_scorecard.py</code> sono archiviati su GitHub (audit pubblico, non certificazione terza).</p>
-            <p class="pillar-desc" data-lang="en">All 454 per-task logs, 4-wave JSONs, anti-leakage audits, SHA-256 manifests, and <code>verify_scorecard.py</code> live openly on GitHub (publicly auditable scorecard, not third-party certification).</p>
+
+          <div class="takeaway-strip reveal delay-2">
+            <span data-lang="it"><strong>Scorecard SHA-256:</strong> <a class="scorecard-link" href="https://github.com/synchopate/darwin-ood454-scorecard">github.com/synchopate/darwin-ood454-scorecard</a> &middot; <a class="scorecard-link" href="../">synchopate.github.io</a> &mdash; <span class="hl">434/454 (95.59%)</span>, <span class="hl">324/340 post-ciclo</span>, <span class="hl">36/36 &times; 4</span>.</span>
+            <span data-lang="en"><strong>SHA-256 Scorecard:</strong> <a class="scorecard-link" href="https://github.com/synchopate/darwin-ood454-scorecard">github.com/synchopate/darwin-ood454-scorecard</a> &middot; <a class="scorecard-link" href="../">synchopate.github.io</a> &mdash; <span class="hl">434/454 (95.59%)</span>, <span class="hl">324/340 post-cycle</span>, <span class="hl">36/36 &times; 4</span>.</span>
           </div>
         </div>
 
-        <div class="takeaway-strip reveal delay-2">
-          <span data-lang="it"><strong>Scorecard SHA-256:</strong> <a href="https://github.com/synchopate/darwin-ood454-scorecard" style="color: var(--teal-dark); font-weight: 700; text-decoration: underline;">https://github.com/synchopate/darwin-ood454-scorecard</a> &middot; <a href="../" style="color: var(--teal-dark); font-weight: 600;">https://synchopate.github.io/</a> &mdash; <span class="hl">434/454 (95.59%)</span>, <span class="hl">324/340 post-ciclo</span>, <span class="hl">36/36 × 4</span>.</span>
-          <span data-lang="en"><strong>SHA-256 Scorecard:</strong> <a href="https://github.com/synchopate/darwin-ood454-scorecard" style="color: var(--teal-dark); font-weight: 700; text-decoration: underline;">https://github.com/synchopate/darwin-ood454-scorecard</a> &middot; <a href="../" style="color: var(--teal-dark); font-weight: 600;">https://synchopate.github.io/</a> &mdash; <span class="hl">434/454 (95.59%)</span>, <span class="hl">324/340 post-cycle</span>, <span class="hl">36/36 × 4</span>.</span>
+        <div class="slide-footer">
+          <span class="brand-mark"><span class="brand-badge" aria-hidden="true"></span> SYNCHOPATE &middot; DARWIN CONTINUAL AI</span>
+          <span class="slide-num">08 / 08</span>
         </div>
       </div>
-
-      <div class="slide-footer">
-        <span class="brand-mark"><span class="brand-badge"></span> SYNCHOPATE · DARWIN SELF-EVOLUTIONARY AI</span>
-        <span class="slide-num">08 / 08</span>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <script>
-    /* ===========================================
-       LANGUAGE SWITCHER (IT / EN)
-       =========================================== */
+    const TITLES = {
+      en: "Synchopate Darwin — Verifiable Continual AI",
+      it: "Synchopate Darwin — AI Continua Verificabile"
+    };
+
     function setLang(lang) {
-      document.documentElement.setAttribute("lang", lang);
-      document.getElementById("btnIt").classList.toggle("active", lang === "it");
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      try { localStorage.setItem("darwin_deck_lang", lang); } catch (_) {}
+      const activeLang = lang === "it" ? "it" : "en";
+      document.documentElement.setAttribute("lang", activeLang);
+      document.title = TITLES[activeLang];
+
+      const btnIt = document.getElementById("btnIt");
+      const btnEn = document.getElementById("btnEn");
+      btnIt.classList.toggle("active", activeLang === "it");
+      btnEn.classList.toggle("active", activeLang === "en");
+      btnIt.setAttribute("aria-pressed", activeLang === "it" ? "true" : "false");
+      btnEn.setAttribute("aria-pressed", activeLang === "en" ? "true" : "false");
+
+      document.querySelectorAll("svg[data-aria-en][data-aria-it]").forEach((svg) => {
+        const label = svg.getAttribute(activeLang === "it" ? "data-aria-it" : "data-aria-en");
+        if (label) svg.setAttribute("aria-label", label);
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((el) => {
+        const isShown = el.getAttribute("data-lang") === activeLang;
+        el.setAttribute("aria-hidden", isShown ? "false" : "true");
+      });
+
+      try { localStorage.setItem("darwin_deck_lang", activeLang); } catch (_) {}
     }
 
     (function initLang() {
@@ -2225,9 +1997,6 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
       setLang(navLang.startsWith("it") ? "it" : "en");
     })();
 
-    /* ===========================================
-       SLIDE PRESENTATION CONTROLLER
-       =========================================== */
     class SlidePresentation {
       constructor() {
         this.slides = Array.from(document.querySelectorAll(".slide"));
@@ -2244,9 +2013,17 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
         this.updateChrome(0);
       }
 
+      isCompactMode() {
+        return window.matchMedia("(max-width: 900px), (max-height: 540px)").matches;
+      }
+
+      prefersReducedMotion() {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
+
       setupMobileScrollProgress() {
         window.addEventListener("scroll", () => {
-          if (!window.matchMedia("(max-width: 900px), (max-height: 540px)").matches) return;
+          if (!this.isCompactMode()) return;
           const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
           this.progressBar.style.width = `${pct}%`;
@@ -2257,8 +2034,9 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
         this.navDotsContainer.innerHTML = "";
         this.dots = this.slides.map((_, idx) => {
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.className = "nav-dot" + (idx === 0 ? " active" : "");
-          btn.setAttribute("aria-label", `Slide ${idx + 1}`);
+          btn.setAttribute("aria-label", `Slide ${idx + 1} of ${this.slides.length}`);
           btn.addEventListener("click", () => this.goTo(idx));
           this.navDotsContainer.appendChild(btn);
           return btn;
@@ -2283,6 +2061,26 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
 
       setupKeyboardNav() {
         document.addEventListener("keydown", (e) => {
+          if (this.isCompactMode()) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+          const target = e.target;
+          if (target && target instanceof Element) {
+            const tag = target.tagName;
+            if (["BUTTON", "A", "INPUT", "SELECT", "TEXTAREA", "SUMMARY", "DETAILS"].includes(tag) || target.isContentEditable) {
+              return;
+            }
+            const scrollable = target.closest(".table-wrap, .flow-svg-wrap, .case-mini-code, .slide-body");
+            if (scrollable && scrollable !== target.closest(".slide")) {
+              const isHorizArrow = e.key === "ArrowLeft" || e.key === "ArrowRight";
+              const isVertScroll = e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === " ";
+              if (isHorizArrow && scrollable.scrollWidth > scrollable.clientWidth) return;
+              if (isVertScroll && scrollable.scrollHeight > scrollable.clientHeight) return;
+            }
+          }
+
+          if (e.key === " " && e.shiftKey) return;
+
           if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) {
             e.preventDefault();
             this.goTo(Math.min(this.slides.length - 1, this.currentSlide + 1));
@@ -2300,14 +2098,12 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
       }
 
       setupTouchNav() {
-        const isCompactMobile = () =>
-          window.matchMedia("(max-width: 900px), (max-height: 540px)").matches;
         document.addEventListener("touchstart", (e) => {
-          if (isCompactMobile()) return;
+          if (this.isCompactMode()) return;
           this.touchStartY = e.touches[0].clientY;
         }, { passive: true });
         document.addEventListener("touchend", (e) => {
-          if (isCompactMobile()) return;
+          if (this.isCompactMode()) return;
           const dy = this.touchStartY - e.changedTouches[0].clientY;
           if (Math.abs(dy) > 48) {
             this.goTo(dy > 0
@@ -2318,7 +2114,10 @@ uVar3 = ~-(uint)((int)local_38._0_4_ &lt; (int)local_28._0_4_) &amp; ...;
       }
 
       goTo(idx) {
-        this.slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+        this.slides[idx].scrollIntoView({
+          behavior: this.prefersReducedMotion() ? "auto" : "smooth",
+          block: "start"
+        });
         this.updateChrome(idx);
       }
 
